@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "249636283820",
+    "project_id": "zeina-ecommerce",
+    "storage_bucket": "zeina-ecommerce.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:249636283820:android:3e74f76d5e60015bca4609",
+        "android_client_info": {
+          "package_name": "com.meemdtt.zeinaUser"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkMrM6Fuq3o1m7BmyG8QzN-pKQEkNaGRc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

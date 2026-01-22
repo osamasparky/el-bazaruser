@@ -77,10 +77,13 @@ extension ConvertInt on num {
 
     if (cur != null && rateCheck) value = value * cur.rate;
     final sym = (cur?.symbol ?? '').replaceAll(RegExp('[,.]+'), '');
+    // escape single quotes in the symbol and name so they can be used as
+    // literal text in ICU number patterns (single quote is the ICU escape)
+    final escapedSym = sym.replaceAll("'", "''");
 
-    final name = cur == null ? '' : ' ${cur.name}';
+    final name = cur == null ? '' : " '${cur.name.replaceAll("'", "''")}'";
 
-    final pattern = useSymbol ? _pattern(sym) : '##,##,##,##,##0$name';
+    final pattern = useSymbol ? _pattern(escapedSym) : "##,##,##,##,##0$name";
 
     return NumberFormat.currency(
       decimalDigits: this is int ? 0 : 2,
@@ -117,9 +120,12 @@ extension ConvertInt on num {
   String _pattern(String symbol) {
     final onLeft = locate<SharedPreferences>().getBool(PrefKeys.currencyOnLeft) ?? true;
 
+    // remove dots from symbol, then escape single quotes so symbol is treated
+    // as literal text in the ICU pattern (use single-quotes around literals)
     symbol = symbol.replaceAll('.', '');
+    final escaped = symbol.replaceAll("'", "''");
 
-    final pattern = onLeft ? '$symbol##,##,##,##,##0' : '##,##,##,##,##0$symbol';
+    final pattern = onLeft ? "'$escaped'##,##,##,##,##0" : "##,##,##,##,##0'$escaped'";
 
     return pattern;
   }

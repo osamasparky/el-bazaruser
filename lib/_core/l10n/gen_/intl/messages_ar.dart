@@ -32,7 +32,9 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m5(status) => "الشحنة ${status} يوم";
 
-  static String m6(currency) => "المبلغ بالـ ${currency}";
+  static String m6(state) => "بنوصّل حاليًا في ${state}";
+
+  static String m7(currency) => "المبلغ بالـ ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -45,9 +47,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "Welcome": MessageLookupByLibrary.simpleMessage("أهلًا بيك"),
     "acceptAndContinue": MessageLookupByLibrary.simpleMessage("موافق، كمّل"),
+    "addDeliveryAddressFirst": MessageLookupByLibrary.simpleMessage(
+      "ضيف عنوان التوصيل عشان تكمّل",
+    ),
     "add_address": MessageLookupByLibrary.simpleMessage("ضيف عنوان"),
     "add_to_cart": MessageLookupByLibrary.simpleMessage("ضيف للسلة"),
     "address": MessageLookupByLibrary.simpleMessage("العنوان بالتفصيل"),
+    "addressDetails": MessageLookupByLibrary.simpleMessage("العنوان بالتفصيل"),
+    "addressDetailsHint": MessageLookupByLibrary.simpleMessage(
+      "الشارع، العمارة، الدور، الشقة",
+    ),
     "address_name": MessageLookupByLibrary.simpleMessage("اسم العنوان"),
     "all": MessageLookupByLibrary.simpleMessage("عرض الكل"),
     "all_order": MessageLookupByLibrary.simpleMessage("كل الطلبات"),
@@ -124,7 +133,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "coupon_code": MessageLookupByLibrary.simpleMessage("كود الخصم"),
     "create_account": MessageLookupByLibrary.simpleMessage("اعمل حساب"),
-    "create_billing": MessageLookupByLibrary.simpleMessage("ضيف عنوان فاتورة"),
+    "create_billing": MessageLookupByLibrary.simpleMessage("ضيف عنوان"),
     "create_ticket": MessageLookupByLibrary.simpleMessage("طلب دعم جديد"),
     "createdAt": MessageLookupByLibrary.simpleMessage("التاريخ"),
     "currency": MessageLookupByLibrary.simpleMessage("العملة"),
@@ -134,6 +143,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "days": MessageLookupByLibrary.simpleMessage("يوم"),
     "deal_of_the_day": MessageLookupByLibrary.simpleMessage("عروض النهارده"),
     "deleted": MessageLookupByLibrary.simpleMessage("اتمسح"),
+    "deliveryAddress": MessageLookupByLibrary.simpleMessage("عنوان التوصيل"),
     "deliveryDuration": m1,
     "deposit": MessageLookupByLibrary.simpleMessage("إيداع"),
     "depositFailed": MessageLookupByLibrary.simpleMessage("الإيداع ماتمّش"),
@@ -198,6 +208,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "fromRedeeming": MessageLookupByLibrary.simpleMessage(
       "لما تستبدل المكافأة دي.",
     ),
+    "fromYourAccountNote": MessageLookupByLibrary.simpleMessage(
+      "جبناها من حسابك، وتقدر تعدّلها للطلب ده",
+    ),
+    "fullName": MessageLookupByLibrary.simpleMessage("الاسم بالكامل"),
     "full_details": MessageLookupByLibrary.simpleMessage("كل التفاصيل"),
     "full_name": MessageLookupByLibrary.simpleMessage("الاسم"),
     "getStarted": MessageLookupByLibrary.simpleMessage("يلا نبدأ"),
@@ -347,6 +361,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pending": MessageLookupByLibrary.simpleMessage("مستني"),
     "phone": MessageLookupByLibrary.simpleMessage("رقم الموبايل"),
     "pickImage": MessageLookupByLibrary.simpleMessage("اختار صورة"),
+    "pickOnMap": MessageLookupByLibrary.simpleMessage("حدّد على الخريطة"),
     "point": MessageLookupByLibrary.simpleMessage("نقطة"),
     "points": MessageLookupByLibrary.simpleMessage("نقطة"),
     "postBalance": MessageLookupByLibrary.simpleMessage("الرصيد بعدها"),
@@ -490,6 +505,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "visit_store": MessageLookupByLibrary.simpleMessage("زور المتجر"),
     "waOrder": MessageLookupByLibrary.simpleMessage("اطلب على واتساب"),
     "wallet": MessageLookupByLibrary.simpleMessage("المحفظة"),
+    "weDeliverIn": m6,
     "welcomeToElBazar": MessageLookupByLibrary.simpleMessage(
       "أهلًا بيك في البازار",
     ),
@@ -497,7 +513,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("المفضلة"),
     "withdraw": MessageLookupByLibrary.simpleMessage("اسحب"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("مبلغ السحب"),
-    "withdrawAmountIn": m6,
+    "withdrawAmountIn": m7,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("عمليات السحب"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage("بيانات السحب"),
     "withdrawLimit": MessageLookupByLibrary.simpleMessage("حدود السحب"),
@@ -510,6 +526,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "write_a_review": MessageLookupByLibrary.simpleMessage("قيّم المنتج"),
     "yes": MessageLookupByLibrary.simpleMessage("أيوه"),
     "youWillGet": MessageLookupByLibrary.simpleMessage("هتاخد"),
+    "yourDetails": MessageLookupByLibrary.simpleMessage("بياناتك"),
     "your_coupon": MessageLookupByLibrary.simpleMessage("كود الخصم"),
     "your_order_placement_was_successful": MessageLookupByLibrary.simpleMessage(
       "تمام! طلبك اتسجّل وبنجهّزه",

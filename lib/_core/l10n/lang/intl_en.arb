@@ -367,5 +367,16 @@
   "codeSentTo": "We sent a code to {email}",
   "newPassTitle": "New password",
   "newPassHint": "Pick a password you do not use anywhere else",
-  "saveAndLogin": "Save"
+  "saveAndLogin": "Save",
+  "discountPercent": "{percent}% off",
+  "searchProductOrStore": "Search products or stores",
+  "yourDetails": "Your details",
+  "fromYourAccountNote": "From your account. You can change them for this order.",
+  "deliveryAddress": "Delivery address",
+  "fullName": "Full name",
+  "weDeliverIn": "We deliver in {state}",
+  "addressDetails": "Address details",
+  "addressDetailsHint": "Street, building, floor, apartment",
+  "addDeliveryAddressFirst": "Add your delivery address to continue",
+  "pickOnMap": "Pick on the map"
 }

@@ -2908,6 +2908,91 @@ class TR {
       args: [],
     );
   }
+
+  /// `Your details`
+  String get yourDetails {
+    return Intl.message(
+      'Your details',
+      name: 'yourDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From your account. You can change them for this order.`
+  String get fromYourAccountNote {
+    return Intl.message(
+      'From your account. You can change them for this order.',
+      name: 'fromYourAccountNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delivery address`
+  String get deliveryAddress {
+    return Intl.message(
+      'Delivery address',
+      name: 'deliveryAddress',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Full name`
+  String get fullName {
+    return Intl.message('Full name', name: 'fullName', desc: '', args: []);
+  }
+
+  /// `We deliver in {state}`
+  String weDeliverIn(Object state) {
+    return Intl.message(
+      'We deliver in $state',
+      name: 'weDeliverIn',
+      desc: '',
+      args: [state],
+    );
+  }
+
+  /// `Address details`
+  String get addressDetails {
+    return Intl.message(
+      'Address details',
+      name: 'addressDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Street, building, floor, apartment`
+  String get addressDetailsHint {
+    return Intl.message(
+      'Street, building, floor, apartment',
+      name: 'addressDetailsHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add your delivery address to continue`
+  String get addDeliveryAddressFirst {
+    return Intl.message(
+      'Add your delivery address to continue',
+      name: 'addDeliveryAddressFirst',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick on the map`
+  String get pickOnMap {
+    return Intl.message(
+      'Pick on the map',
+      name: 'pickOnMap',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

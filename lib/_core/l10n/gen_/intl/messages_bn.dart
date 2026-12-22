@@ -28,7 +28,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m5(status) => "প্যাকেজ ছিল ${status} চালু";
 
-  static String m6(currency) => "${currency} in এ এমাউন্ট উইথড্র করুন";
+  static String m7(currency) => "${currency} in এ এমাউন্ট উইথড্র করুন";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -568,7 +568,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("ইচ্ছার তালিকা"),
     "withdraw": MessageLookupByLibrary.simpleMessage("প্রত্যাহার"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("উইথড্র এমাউন্ট"),
-    "withdrawAmountIn": m6,
+    "withdrawAmountIn": m7,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage(
       "ইতিহাস প্রত্যাহার",
     ),

@@ -32,7 +32,9 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m5(status) => "Package was ${status} on";
 
-  static String m6(currency) => "Withdraw amount in ${currency}";
+  static String m6(state) => "We deliver in ${state}";
+
+  static String m7(currency) => "Withdraw amount in ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -47,9 +49,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "acceptAndContinue": MessageLookupByLibrary.simpleMessage(
       "Accept and continue",
     ),
+    "addDeliveryAddressFirst": MessageLookupByLibrary.simpleMessage(
+      "Add your delivery address to continue",
+    ),
     "add_address": MessageLookupByLibrary.simpleMessage("Add New Address"),
     "add_to_cart": MessageLookupByLibrary.simpleMessage("Add To Cart"),
     "address": MessageLookupByLibrary.simpleMessage("Street name"),
+    "addressDetails": MessageLookupByLibrary.simpleMessage("Address details"),
+    "addressDetailsHint": MessageLookupByLibrary.simpleMessage(
+      "Street, building, floor, apartment",
+    ),
     "address_name": MessageLookupByLibrary.simpleMessage("Address name"),
     "all": MessageLookupByLibrary.simpleMessage("See All"),
     "all_order": MessageLookupByLibrary.simpleMessage("All Order"),
@@ -158,6 +167,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "days": MessageLookupByLibrary.simpleMessage("days"),
     "deal_of_the_day": MessageLookupByLibrary.simpleMessage("Deal of the Day"),
     "deleted": MessageLookupByLibrary.simpleMessage("Deleted"),
+    "deliveryAddress": MessageLookupByLibrary.simpleMessage("Delivery address"),
     "deliveryDuration": m1,
     "deposit": MessageLookupByLibrary.simpleMessage("Deposit"),
     "depositFailed": MessageLookupByLibrary.simpleMessage("Deposit Failed"),
@@ -236,6 +246,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "fromRedeeming": MessageLookupByLibrary.simpleMessage(
       "from redeeming this reward.",
     ),
+    "fromYourAccountNote": MessageLookupByLibrary.simpleMessage(
+      "From your account. You can change them for this order.",
+    ),
+    "fullName": MessageLookupByLibrary.simpleMessage("Full name"),
     "full_details": MessageLookupByLibrary.simpleMessage("Full Details"),
     "full_name": MessageLookupByLibrary.simpleMessage("Name"),
     "getStarted": MessageLookupByLibrary.simpleMessage("Get started"),
@@ -399,6 +413,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "pending": MessageLookupByLibrary.simpleMessage("Pending"),
     "phone": MessageLookupByLibrary.simpleMessage("Phone"),
     "pickImage": MessageLookupByLibrary.simpleMessage("Pick Image"),
+    "pickOnMap": MessageLookupByLibrary.simpleMessage("Pick on the map"),
     "point": MessageLookupByLibrary.simpleMessage("Point"),
     "points": MessageLookupByLibrary.simpleMessage("points"),
     "postBalance": MessageLookupByLibrary.simpleMessage("Post Balance"),
@@ -562,6 +577,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "visit_store": MessageLookupByLibrary.simpleMessage("Visit Store"),
     "waOrder": MessageLookupByLibrary.simpleMessage("Whatsapp Order"),
     "wallet": MessageLookupByLibrary.simpleMessage("Wallet"),
+    "weDeliverIn": m6,
     "welcomeToElBazar": MessageLookupByLibrary.simpleMessage(
       "Welcome to El-Bazar",
     ),
@@ -569,7 +585,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("Wishlist"),
     "withdraw": MessageLookupByLibrary.simpleMessage("Withdraw"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("Withdraw Amount"),
-    "withdrawAmountIn": m6,
+    "withdrawAmountIn": m7,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Withdraw History"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Withdraw Information",
@@ -584,6 +600,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "write_a_review": MessageLookupByLibrary.simpleMessage("Write A Review"),
     "yes": MessageLookupByLibrary.simpleMessage("Yes"),
     "youWillGet": MessageLookupByLibrary.simpleMessage("You will get"),
+    "yourDetails": MessageLookupByLibrary.simpleMessage("Your details"),
     "your_coupon": MessageLookupByLibrary.simpleMessage("Your coupon"),
     "your_order_placement_was_successful": MessageLookupByLibrary.simpleMessage(
       "Your Order Placement Was Successful",

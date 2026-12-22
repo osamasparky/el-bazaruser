@@ -212,7 +212,7 @@
   "success": "تمام",
   "updated": "اتحفظ",
   "deleted": "اتمسح",
-  "create_billing": "ضيف عنوان فاتورة",
+  "create_billing": "ضيف عنوان",
   "address_name": "اسم العنوان",
   "apply_at_checkout": "الخصم هيتطبق وإنت بتكمّل الطلب",
   "enter_tracking_id": "اكتب رقم الطلب",
@@ -369,5 +369,14 @@
   "newPassHint": "اختار كلمة سر مش مستخدمها في حتة تانية",
   "saveAndLogin": "احفظ",
   "discountPercent": "خصم {percent}%",
-  "searchProductOrStore": "دوّر على منتج أو متجر"
+  "searchProductOrStore": "دوّر على منتج أو متجر",
+  "yourDetails": "بياناتك",
+  "fromYourAccountNote": "جبناها من حسابك، وتقدر تعدّلها للطلب ده",
+  "deliveryAddress": "عنوان التوصيل",
+  "fullName": "الاسم بالكامل",
+  "weDeliverIn": "بنوصّل حاليًا في {state}",
+  "addressDetails": "العنوان بالتفصيل",
+  "addressDetailsHint": "الشارع، العمارة، الدور، الشقة",
+  "addDeliveryAddressFirst": "ضيف عنوان التوصيل عشان تكمّل",
+  "pickOnMap": "حدّد على الخريطة"
 }

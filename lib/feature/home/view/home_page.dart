@@ -20,6 +20,7 @@ import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/feature/store/view/local/store_showcase.dart';
 import 'package:zeina/feature/user_dash/provider/user_dash_provider.dart';
 import 'package:zeina/routes/routes.dart';
+import 'package:zeina/themes/eb_tokens.dart';
 import 'package:zeina/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -57,75 +58,53 @@ class HomePage extends HookConsumerWidget {
         },
         child: Scaffold(
           appBar: KAppBar(
-            leadingWidth: 50,
-            leading: Row(
-              children: [
-                const SizedBox(width: 10),
-                if (isLoggedIn)
-                  InkWell(
-                    borderRadius: BorderRadius.circular(100),
-                    onTap: user == null ? null : () => RouteNames.userProfile.pushNamed(context),
-                    child: HeroWidget(
-                      tag: user?.image ?? 'user',
-                      child: ClipRRect(
+            leadingWidth: 64,
+            leading: Padding(
+              padding: const EdgeInsetsDirectional.only(start: 12),
+              child: Center(
+                child: isLoggedIn
+                    ? InkWell(
                         borderRadius: BorderRadius.circular(100),
-                        child: HostedImage.square(
-                          user?.image ?? 'user',
-                          dimension: 40,
-                          errorIcon: Icons.person,
+                        onTap: user == null ? null : () => RouteNames.userProfile.pushNamed(context),
+                        child: HeroWidget(
+                          tag: user?.image ?? 'user',
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(100),
+                            child: HostedImage.square(
+                              user?.image ?? 'user',
+                              dimension: 44,
+                              errorIcon: Icons.person,
+                            ),
+                          ),
                         ),
+                      )
+                    : IconButton(
+                        onPressed: () => RouteNames.login.goNamed(context),
+                        icon: const Icon(Icons.person_outline_rounded),
+                        tooltip: tr.login,
                       ),
-                    ),
-                  )
-                else
-                  SizedBox.square(
-                    dimension: 40,
-                    child: IconButton.filled(
-                      onPressed: () {
-                        RouteNames.login.goNamed(context);
-                      },
-                      icon: Icon(
-                        Icons.login,
-                        color: context.colors.onPrimary,
-                      ),
-                      tooltip: tr.login,
-                    ),
-                  ),
-              ],
+              ),
             ),
-            title: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  isLoggedIn ? '${tr.hello} ${user?.name ?? 'user'},' : '${tr.hello_guest},',
-                  style: context.textTheme.bodyLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                Text(
-                  DateTime.now().welcomeMassage(context),
-                  style: context.textTheme.bodyLarge,
-                ),
-              ],
+            title: Image.asset(
+              context.isDark ? Assets.logo.logoDark.path : Assets.logo.logoWhite.path,
+              height: 40,
+              semanticLabel: 'El-Bazar',
             ),
             actions: [
-              IconButton.outlined(
-                onPressed: () {
-                  showDialog(
-                    context: context,
-                    builder: (context) => const SearchDialog(),
-                  );
-                },
-                icon: const Icon(Icons.search),
-              ),
-              IconButton.outlined(
+              IconButton(
+                tooltip: tr.cart,
                 onPressed: () => RouteNames.carts.goNamed(context),
                 icon: badges.Badge(
                   showBadge: cartList.value?.isNotEmpty ?? false,
-                  child: const Icon(Icons.shopping_basket),
+                  badgeStyle: const badges.BadgeStyle(badgeColor: EbColors.pink),
+                  badgeContent: Text(
+                    '${cartList.value?.listData.length ?? ''}',
+                    style: context.textTheme.labelSmall?.copyWith(color: EbColors.ink, fontWeight: FontWeight.w700),
+                  ),
+                  child: const Icon(Icons.shopping_cart_outlined),
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
             ],
           ),
           body: SafeArea(
@@ -142,7 +121,49 @@ class HomePage extends HookConsumerWidget {
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const SizedBox(height: 5),
+                          //! greeting + search pill :---------------------
+                          Padding(
+                            padding: const EdgeInsetsDirectional.fromSTEB(16, 4, 16, 12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  isLoggedIn ? '${tr.hello} ${user?.name ?? ''}' : tr.hello_guest,
+                                  style: context.textTheme.bodyMedium?.copyWith(color: context.colors.onSurfaceVariant),
+                                ),
+                                const SizedBox(height: 8),
+                                Material(
+                                  color: context.colors.surfaceContainerHigh,
+                                  borderRadius: BorderRadius.circular(999),
+                                  child: InkWell(
+                                    borderRadius: BorderRadius.circular(999),
+                                    onTap: () => showDialog(
+                                      context: context,
+                                      builder: (context) => const SearchDialog(),
+                                    ),
+                                    child: SizedBox(
+                                      height: 50,
+                                      child: Row(
+                                        children: [
+                                          const SizedBox(width: 16),
+                                          Icon(Icons.search_rounded, color: context.colors.onSurfaceVariant),
+                                          const SizedBox(width: 10),
+                                          Expanded(
+                                            child: Text(
+                                              tr.searchProductOrStore,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: context.textTheme.bodyLarge?.copyWith(color: context.colors.onSurfaceVariant),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
 
                           //! image slider :-------------------------------
                           if (homeData.isSliderNotEmpty) ImageSlider(banners: homeData.banners.bannersData),
@@ -180,8 +201,10 @@ class HomePage extends HookConsumerWidget {
                           if (homeData.flash != null) ...[
                             Container(
                               decoration: BoxDecoration(
-                                color: context.colors.secondaryContainer.withOpacity(0.1),
+                                color: EbColors.ivory,
+                                borderRadius: BorderRadius.circular(22),
                               ),
+                              margin: const EdgeInsets.symmetric(horizontal: 12),
                               padding: defaultPadding.copyWith(bottom: 20, top: 5),
                               child: Column(
                                 children: [

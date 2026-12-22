@@ -29,7 +29,7 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m5(status) => "Gói là ${status} trên";
 
-  static String m6(currency) => "Rút số tiền trong ${currency}";
+  static String m7(currency) => "Rút số tiền trong ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -597,7 +597,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("Danh sách mong muốn"),
     "withdraw": MessageLookupByLibrary.simpleMessage("Rút"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("Rút tiền"),
-    "withdrawAmountIn": m6,
+    "withdrawAmountIn": m7,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Rút tiền lịch sử"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Rút thông tin",

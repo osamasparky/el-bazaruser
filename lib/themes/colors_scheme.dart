@@ -1,61 +1,63 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:zeina/themes/eb_tokens.dart';
 
+/// El-Bazar colours. The primary and secondary colours still come from the
+/// server settings when they are set; the El-Bazar tokens are the fallback.
+/// Text on a light colour (cyan, pink, gold) is charcoal, never white.
 class IGenColorScheme {
   const IGenColorScheme._();
 
-  static Color? _calculateONColor(Color? color) {
-    if (color == null) return null;
-    return color.computeLuminance() > 0.5
-        ? const Color(0xff14100e)
-        : const Color(0xffffece7);
-  }
+  static Color _onColor(Color color) => color.computeLuminance() > 0.35 ? EbColors.ink : EbColors.onInk;
 
   static ColorScheme scheme(bool isLight, [Color? primary, Color? secondary]) {
-    final primaryColor = primary ?? const Color(0xfffea34c);
-    final onPrimaryColor =
-        _calculateONColor(primary) ?? const Color(0xff14100e);
+    final primaryColor = primary ?? EbColors.cyan;
+    Color secondaryColor = secondary ?? EbColors.pink;
 
-    Color secondaryColor = secondary ?? const Color(0xff1f7f7b);
-
-    if (secondaryColor.computeLuminance() < 0.5) {
-      if (!isLight) {
-        secondaryColor = secondaryColor.blend(Colors.white, 10);
-      }
+    if (secondaryColor.computeLuminance() < 0.5 && !isLight) {
+      secondaryColor = secondaryColor.blend(Colors.white, 10);
     }
-    final onSecondaryColor =
-        _calculateONColor(secondary) ?? const Color(0xff14100e);
+
+    final onPrimaryColor = _onColor(primaryColor);
+    final onSecondaryColor = _onColor(secondaryColor);
+
     return ColorScheme(
       brightness: isLight ? Brightness.light : Brightness.dark,
       primary: primaryColor,
-      onPrimary: const Color(0xffffffff),
-      primaryContainer: secondaryColor,
-      onPrimaryContainer: onSecondaryColor,
+      onPrimary: onPrimaryColor,
+      primaryContainer: isLight ? EbColors.cyanTint : primaryColor.withValues(alpha: .24),
+      onPrimaryContainer: isLight ? EbColors.ink : const Color(0xffececec),
       secondary: secondaryColor,
       onSecondary: onSecondaryColor,
-      secondaryContainer: secondaryColor,
-      onSecondaryContainer: onSecondaryColor,
-      tertiary: primaryColor,
-      onTertiary: onPrimaryColor,
-      tertiaryContainer: const Color(0xff94b291),
-      onTertiaryContainer: const Color(0xff0d0f0c),
-      error: isLight ? const Color(0xffb00020) : const Color(0xFFC0304B),
-      onError: const Color(0xFFFFF0F3),
-      errorContainer: const Color(0xFF009721),
-      onErrorContainer: Colors.white,
-      surface: isLight ? const Color(0xFFFFFFFF) : const Color(0xFF021111),
-      onSurface: isLight ? const Color(0xff090909) : const Color(0xffececec),
-      outline: isLight ? const Color(0xFFBDBDBD) : const Color(0xff797979),
-      outlineVariant:
-          isLight ? const Color(0xFF595959) : const Color(0xFF5D5D5D),
+      secondaryContainer: isLight ? EbColors.pinkTint : secondaryColor.withValues(alpha: .24),
+      onSecondaryContainer: isLight ? EbColors.ink : const Color(0xffececec),
+      tertiary: EbColors.gold,
+      onTertiary: EbColors.ink,
+      tertiaryContainer: isLight ? EbColors.goldTint : EbColors.gold.withValues(alpha: .24),
+      onTertiaryContainer: isLight ? EbColors.ink : const Color(0xffececec),
+      error: isLight ? EbColors.danger : const Color(0xFFE5675F),
+      onError: EbColors.onInk,
+      // Kept as the "success" colour the app already uses errorContainer for.
+      errorContainer: const Color(0xFF1E7B45),
+      onErrorContainer: EbColors.onInk,
+      surface: isLight ? EbColors.ground : const Color(0xFF1C1B1A),
+      onSurface: isLight ? EbColors.ink : const Color(0xffececec),
+      surfaceContainerLowest: isLight ? EbColors.ground : const Color(0xFF161514),
+      surfaceContainerLow: isLight ? EbColors.ivory : const Color(0xFF232120),
+      surfaceContainer: isLight ? EbColors.ivory : const Color(0xFF282625),
+      surfaceContainerHigh: isLight ? EbColors.navOpen : const Color(0xFF2E2C2A),
+      surfaceContainerHighest: isLight ? EbColors.line : const Color(0xFF353331),
+      onSurfaceVariant: isLight ? EbColors.inkSoft : const Color(0xffbdb8b4),
+      outline: isLight ? EbColors.controlLine : const Color(0xff8b8683),
+      // The app uses outlineVariant for secondary text and icons, so it stays dark.
+      outlineVariant: isLight ? EbColors.inkSoft : const Color(0xFF9A9591),
       shadow: const Color(0xff000000),
       scrim: const Color(0xff000000),
-      inverseSurface:
-          isLight ? const Color(0xff090808) : const Color(0xFFFFFFFF),
-      onInverseSurface:
-          isLight ? const Color(0xffececec) : const Color(0xff090909),
+      inverseSurface: isLight ? EbColors.ink : EbColors.ground,
+      onInverseSurface: isLight ? EbColors.onInk : EbColors.ink,
       inversePrimary: primaryColor,
-      surfaceTint: isLight ? const Color(0xffffffff) : const Color(0xff000000),
+      // Some widgets paint with surfaceTint (the round campaign tab), so it stays a real colour.
+      surfaceTint: isLight ? EbColors.ground : const Color(0xff000000),
     );
   }
 }

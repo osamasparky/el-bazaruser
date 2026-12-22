@@ -98,19 +98,19 @@ class Insets {
 class Corners {
   const Corners._();
 
-  /// 3
+  /// 8
   static const BorderRadius smBorder = BorderRadius.all(smRadius);
-  static const double sm = 3;
+  static const double sm = 8;
   static const Radius smRadius = Radius.circular(sm);
 
-  /// 5
+  /// 14
   static const BorderRadius medBorder = BorderRadius.all(medRadius);
-  static const double med = 5;
+  static const double med = 14;
   static const Radius medRadius = Radius.circular(med);
 
-  /// 10
+  /// 22
   static const BorderRadius lgBorder = BorderRadius.all(lgRadius);
-  static const double lg = 10;
+  static const double lg = 22;
   static const Radius lgRadius = Radius.circular(lg);
 }
 

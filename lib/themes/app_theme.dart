@@ -1,6 +1,7 @@
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/themes/colors_scheme.dart';
+import 'package:zeina/themes/eb_tokens.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -28,13 +29,13 @@ class AppTheme {
       style: _mainTheme(isLight).filledButtonTheme.style?.copyWith(
         backgroundColor: WidgetStateProperty.resolveWith((states) {
           if (states.isDisabled) {
-            return _color(isLight).onSurface.withOpacity(0.2);
+            return _color(isLight).onSurface.withValues(alpha: 0.12);
           }
           return null;
         }),
         foregroundColor: WidgetStateProperty.resolveWith((states) {
           if (states.isDisabled) {
-            return _color(isLight).onSurface.withOpacity(0.5);
+            return _color(isLight).onSurface.withValues(alpha: 0.5);
           }
           return null;
         }),
@@ -44,8 +45,11 @@ class AppTheme {
 
   SnackBarThemeData _snackBarTheme(bool isLight) {
     return SnackBarThemeData(
-      backgroundColor: isLight ? const Color(0xFFF3FFFE) : const Color(0xFF061C1B),
-      actionTextColor: _color(isLight).onSurface,
+      backgroundColor: isLight ? EbColors.ink : EbColors.ground,
+      contentTextStyle: _ThemeFlex.textTheme.bodyMedium?.copyWith(
+        color: isLight ? EbColors.onInk : EbColors.ink,
+      ),
+      actionTextColor: isLight ? EbColors.cyan : EbColors.ink,
     );
   }
 
@@ -57,137 +61,131 @@ class AppTheme {
   ColorScheme _color(bool isLight) => IGenColorScheme.scheme(isLight, primaryColor, secondaryColor);
 }
 
+/// El-Bazar look: Cairo, pill buttons 50px high, fields with radius 16,
+/// cards with radius 22, a thin line and no shadow, white surfaces.
 class _ThemeFlex {
   _ThemeFlex(this.primaryColor, this.secondaryColor);
 
   final Color? primaryColor;
   final Color? secondaryColor;
 
-  int _blendLvl(bool isLight) => isLight ? 4 : 7;
-  String? _fontFamily() => GoogleFonts.notoSans().fontFamily;
-
   static FlexSubThemesData _subTheme(bool isLight) {
     return FlexSubThemesData(
-      blendOnLevel: isLight ? 10 : 20,
-      blendOnColors: isLight ? false : true,
+      blendOnLevel: 0,
+      blendOnColors: false,
       useMaterial3Typography: true,
       useM2StyleDividerInM3: true,
-      thinBorderWidth: 0.5,
+      thinBorderWidth: 1,
+      thickBorderWidth: 1.5,
       splashType: FlexSplashType.inkSparkle,
-      defaultRadius: Corners.med,
-      sliderValueTinted: true,
-      sliderTrackHeight: 3,
+      defaultRadius: EbRadius.md,
+      buttonMinSize: const Size(64, 50),
+      filledButtonRadius: EbRadius.pill,
+      elevatedButtonRadius: EbRadius.pill,
+      elevatedButtonElevation: 0,
+      outlinedButtonRadius: EbRadius.pill,
+      outlinedButtonOutlineSchemeColor: SchemeColor.primary,
+      textButtonRadius: EbRadius.pill,
+      toggleButtonsRadius: EbRadius.pill,
+      segmentedButtonRadius: EbRadius.pill,
+      inputDecoratorRadius: EbRadius.md,
+      inputDecoratorBorderType: FlexInputBorderType.outline,
       inputDecoratorIsFilled: false,
+      inputDecoratorUnfocusedHasBorder: true,
       inputDecoratorUnfocusedBorderIsColored: false,
+      inputDecoratorBorderWidth: 1,
+      inputDecoratorFocusedBorderWidth: 2,
+      cardRadius: EbRadius.lg,
+      cardElevation: 0,
+      cardBorderSchemeColor: SchemeColor.surfaceContainerHighest,
+      cardBorderWidth: 1,
+      chipRadius: EbRadius.pill,
       fabUseShape: true,
-      chipRadius: Corners.med,
+      fabRadius: EbRadius.pill,
+      popupMenuRadius: EbRadius.md,
       popupMenuElevation: 2.0,
+      dialogRadius: EbRadius.lg,
+      dialogElevation: 0,
+      bottomSheetRadius: EbRadius.lg,
+      bottomSheetElevation: 0,
+      snackBarRadius: EbRadius.md,
+      snackBarElevation: 0,
       alignedDropdown: true,
       useInputDecoratorThemeInDialogs: true,
       tabBarIndicatorWeight: 2,
       tabBarDividerColor: const Color(0x00000000),
       drawerIndicatorSchemeColor: SchemeColor.primary,
-      drawerIndicatorOpacity: 0.2,
-      drawerSelectedItemSchemeColor: SchemeColor.primary,
-      bottomNavigationBarElevation: 2.0,
-      bottomNavigationBarShowUnselectedLabels: false,
-      navigationBarLabelBehavior: NavigationDestinationLabelBehavior.onlyShowSelected,
+      drawerIndicatorOpacity: 1,
+      drawerSelectedItemSchemeColor: SchemeColor.onPrimary,
+      appBarBackgroundSchemeColor: SchemeColor.surface,
+      appBarForegroundSchemeColor: SchemeColor.onSurface,
+      appBarScrolledUnderElevation: 0,
+      bottomNavigationBarElevation: 0,
+      bottomNavigationBarShowUnselectedLabels: true,
+      navigationBarElevation: 0,
+      navigationBarIndicatorSchemeColor: SchemeColor.primary,
+      navigationBarIndicatorOpacity: 1,
+      navigationBarSelectedIconSchemeColor: SchemeColor.onPrimary,
+      navigationBarSelectedLabelSchemeColor: SchemeColor.onSurface,
+      navigationBarUnselectedIconSchemeColor: SchemeColor.onSurface,
+      navigationBarUnselectedLabelSchemeColor: SchemeColor.onSurfaceVariant,
+      navigationBarLabelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
     );
   }
 
   ThemeData get lightTheme => FlexThemeData.light(
         colorScheme: IGenColorScheme.scheme(true, primaryColor, secondaryColor),
-        surfaceMode: FlexSurfaceMode.levelSurfacesLowScaffold,
-        blendLevel: _blendLvl(false),
-        bottomAppBarElevation: 1.0,
-        tooltipsMatchBackground: true,
-        subThemesData: _subTheme(false),
-        visualDensity: FlexColorScheme.comfortablePlatformDensity,
-        useMaterial3: true,
-        swapLegacyOnMaterial3: true,
-        fontFamily: _fontFamily(),
-        textTheme: textTheme,
-      );
-
-  ThemeData get darkTheme => FlexThemeData.dark(
-        colorScheme: IGenColorScheme.scheme(false, primaryColor, secondaryColor),
-        surfaceMode: FlexSurfaceMode.levelSurfacesLowScaffold,
-        blendLevel: _blendLvl(true),
-        bottomAppBarElevation: 1.0,
+        surfaceMode: FlexSurfaceMode.level,
+        blendLevel: 0,
+        scaffoldBackground: EbColors.ground,
+        appBarElevation: 0,
+        bottomAppBarElevation: 0,
         tooltipsMatchBackground: true,
         subThemesData: _subTheme(true),
         visualDensity: FlexColorScheme.comfortablePlatformDensity,
         useMaterial3: true,
         swapLegacyOnMaterial3: true,
+        fontFamily: _fontFamily,
         textTheme: textTheme,
+        primaryTextTheme: textTheme,
       );
 
-  static final TextStyle _primaryFont = GoogleFonts.getFont('Rubik');
-  static final TextStyle _secondaryFont = GoogleFonts.getFont('Roboto');
+  ThemeData get darkTheme => FlexThemeData.dark(
+        colorScheme: IGenColorScheme.scheme(false, primaryColor, secondaryColor),
+        surfaceMode: FlexSurfaceMode.level,
+        blendLevel: 0,
+        appBarElevation: 0,
+        bottomAppBarElevation: 0,
+        tooltipsMatchBackground: true,
+        subThemesData: _subTheme(false),
+        visualDensity: FlexColorScheme.comfortablePlatformDensity,
+        useMaterial3: true,
+        swapLegacyOnMaterial3: true,
+        fontFamily: _fontFamily,
+        textTheme: textTheme,
+        primaryTextTheme: textTheme,
+      );
+
+  /// Cairo carries Arabic and Latin. No letter spacing anywhere: it breaks
+  /// joined Arabic letters.
+  static final TextStyle _font = GoogleFonts.cairo();
+  static String? get _fontFamily => _font.fontFamily;
 
   static TextTheme textTheme = TextTheme(
-    displayLarge: _primaryFont.copyWith(
-      fontSize: 98,
-      fontWeight: FontWeight.w300,
-      letterSpacing: -1.5,
-    ),
-    displayMedium: _primaryFont.copyWith(
-      fontSize: 61,
-      fontWeight: FontWeight.w300,
-      letterSpacing: -0.5,
-    ),
-    displaySmall: _primaryFont.copyWith(
-      fontSize: 49,
-      fontWeight: FontWeight.w400,
-    ),
-    headlineMedium: _primaryFont.copyWith(
-      fontSize: 35,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0.25,
-    ),
-    headlineSmall: _primaryFont.copyWith(
-      fontSize: 24,
-      fontWeight: FontWeight.w400,
-    ),
-    titleLarge: _primaryFont.copyWith(
-      fontSize: 19,
-      fontWeight: FontWeight.w500,
-      letterSpacing: 0.15,
-    ),
-    titleMedium: _primaryFont.copyWith(
-      fontSize: 16,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0.15,
-    ),
-    titleSmall: _primaryFont.copyWith(
-      fontSize: 14,
-      fontWeight: FontWeight.w500,
-      letterSpacing: 0.1,
-    ),
-    bodyLarge: _secondaryFont.copyWith(
-      fontSize: 15,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0.5,
-    ),
-    bodyMedium: _secondaryFont.copyWith(
-      fontSize: 14,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0.25,
-    ),
-    labelLarge: _primaryFont.copyWith(
-      fontSize: 16,
-      fontWeight: FontWeight.w500,
-      letterSpacing: 1.25,
-    ),
-    bodySmall: _secondaryFont.copyWith(
-      fontSize: 12,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 0.4,
-    ),
-    labelSmall: _secondaryFont.copyWith(
-      fontSize: 10,
-      fontWeight: FontWeight.w400,
-      letterSpacing: 1.5,
-    ),
+    displayLarge: _font.copyWith(fontSize: 57, fontWeight: FontWeight.w700, height: 1.25),
+    displayMedium: _font.copyWith(fontSize: 45, fontWeight: FontWeight.w700, height: 1.25),
+    displaySmall: _font.copyWith(fontSize: 36, fontWeight: FontWeight.w700, height: 1.3),
+    headlineLarge: _font.copyWith(fontSize: 32, fontWeight: FontWeight.w700, height: 1.3),
+    headlineMedium: _font.copyWith(fontSize: 28, fontWeight: FontWeight.w700, height: 1.3),
+    headlineSmall: _font.copyWith(fontSize: 24, fontWeight: FontWeight.w700, height: 1.35),
+    titleLarge: _font.copyWith(fontSize: 20, fontWeight: FontWeight.w700, height: 1.4),
+    titleMedium: _font.copyWith(fontSize: 16, fontWeight: FontWeight.w600, height: 1.45),
+    titleSmall: _font.copyWith(fontSize: 14, fontWeight: FontWeight.w600, height: 1.45),
+    bodyLarge: _font.copyWith(fontSize: 15, fontWeight: FontWeight.w400, height: 1.6),
+    bodyMedium: _font.copyWith(fontSize: 14, fontWeight: FontWeight.w400, height: 1.6),
+    bodySmall: _font.copyWith(fontSize: 12, fontWeight: FontWeight.w400, height: 1.5),
+    labelLarge: _font.copyWith(fontSize: 15, fontWeight: FontWeight.w700, height: 1.3),
+    labelMedium: _font.copyWith(fontSize: 13, fontWeight: FontWeight.w600, height: 1.3),
+    labelSmall: _font.copyWith(fontSize: 11, fontWeight: FontWeight.w500, height: 1.3),
   );
 }

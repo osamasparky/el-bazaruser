@@ -53,25 +53,34 @@ class NavigationRoot extends HookConsumerWidget {
               width: context.width,
               child: Scaffold(
                 body: IgnorePointer(ignoring: showDrawer.value, child: child),
-                bottomNavigationBar: NavigationBar(
-                  selectedIndex: index.value,
-                  destinations: [
-                    for (var i = 0; i < _destinations().length; i++)
-                      NavButton(
-                        count: cartCount,
-                        destination: _destinations()[i],
-                        index: i,
-                        selectedIndex: index.value,
-                        onPressed: () {
-                          if (_destinations()[i].isDrawerButton) {
-                            showDrawer.value = !showDrawer.value;
-                          } else {
-                            index.value = i;
-                            RouteNames.nestedRoutes[i].push(context);
-                          }
-                        },
-                      ),
-                  ],
+                bottomNavigationBar: DecoratedBox(
+                  decoration: BoxDecoration(
+                    border: Border(top: BorderSide(color: context.colors.surfaceContainerHighest)),
+                  ),
+                  child: NavigationBar(
+                    height: 72,
+                    backgroundColor: context.colors.surface,
+                    surfaceTintColor: Colors.transparent,
+                    indicatorColor: Colors.transparent,
+                    selectedIndex: index.value,
+                    destinations: [
+                      for (var i = 0; i < _destinations().length; i++)
+                        NavButton(
+                          count: cartCount,
+                          destination: _destinations()[i],
+                          index: i,
+                          selectedIndex: index.value,
+                          onPressed: () {
+                            if (_destinations()[i].isDrawerButton) {
+                              showDrawer.value = !showDrawer.value;
+                            } else {
+                              index.value = i;
+                              RouteNames.nestedRoutes[i].push(context);
+                            }
+                          },
+                        ),
+                    ],
+                  ),
                 ),
               ),
             )

@@ -4,7 +4,7 @@ class Endpoints {
   static String? betaBaseUrl;
 
   // base url
-  static const String baseUrl = "https://app-zeina.com/api";
+  static const String baseUrl = "https://el-bazar.net/api";
 
   static final String baseApiUrl = betaBaseUrl ?? baseUrl;
 

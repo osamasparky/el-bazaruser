@@ -4,7 +4,8 @@ class Endpoints {
   static String? betaBaseUrl;
 
   // base url
-  static const String baseUrl = "https://el-bazar.net/api";
+  // Override for local testing: --dart-define=API_BASE=http://127.0.0.1:8088/api
+  static const String baseUrl = String.fromEnvironment('API_BASE', defaultValue: "https://el-bazar.net/api");
 
   static final String baseApiUrl = betaBaseUrl ?? baseUrl;
 

@@ -14,6 +14,7 @@ class CheckoutModel {
     this.inputs = const {},
     this.zones = const [],
     this.isWallet = false,
+    this.contact = const {},
   });
 
   static CheckoutModel empty = const CheckoutModel(
@@ -33,6 +34,10 @@ class CheckoutModel {
   final List<ShippingZone> zones;
   final bool isWallet;
 
+  /// Signed-in customer's name / email / phone for this order
+  /// (contact_name, contact_email, contact_phone); the server puts them on the address.
+  final Map<String, String> contact;
+
   CheckoutModel copyWith({
     String? couponCode,
     ValueGetter<PaymentData?>? payment,
@@ -43,6 +48,7 @@ class CheckoutModel {
     Map<String, dynamic>? inputs,
     List<ShippingZone>? zones,
     bool? isWallet,
+    Map<String, String>? contact,
   }) {
     return CheckoutModel(
       billingAddress: billingAddress ?? this.billingAddress,
@@ -54,6 +60,7 @@ class CheckoutModel {
       inputs: inputs ?? this.inputs,
       zones: zones ?? this.zones,
       isWallet: isWallet ?? this.isWallet,
+      contact: contact ?? this.contact,
     );
   }
 
@@ -95,6 +102,7 @@ class CheckoutModel {
       },
     );
     result.addAll({'wallet_payment': isWallet ? 1 : 0});
+    result.addAll(contact);
 
     return result.removeNullAndEmpty();
   }

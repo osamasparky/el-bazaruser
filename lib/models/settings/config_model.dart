@@ -21,6 +21,7 @@ class ConfigModel {
     required this.offlinePaymentMethods,
     required this.defaultCurrency,
     required this.zones,
+    this.deliveryArea,
   });
 
   factory ConfigModel.fromJson(String source) => ConfigModel.fromMap(json.decode(source));
@@ -54,6 +55,7 @@ class ConfigModel {
         map['manual_payment_methods']?['data']?.map((x) => PaymentData.fromMap(x)),
       ),
       zones: ShippingZone.fromList(map['shipping_zones']),
+      deliveryArea: DeliveryArea.fromMap(map['delivery_area']),
     );
   }
 
@@ -72,6 +74,17 @@ class ConfigModel {
   final List<ShippingData> shippingData;
   final List<SocialIcon> socialContacts;
   final List<ShippingZone> zones;
+
+  /// The one area El-Bazar delivers to; null when the server has none set.
+  final DeliveryArea? deliveryArea;
+
+  Country? get areaCountry => countries.firstWhereOrNull((c) => c.id == deliveryArea?.countryId);
+  CountryState? get areaState => areaCountry?.states.firstWhereOrNull((s) => s.id == deliveryArea?.stateId);
+
+  /// The governorate's cities, or empty when there is no delivery area.
+  List<StateCity> get areaCities => areaState?.cities ?? const [];
+  StateCity? get areaDefaultCity =>
+      areaCities.firstWhereOrNull((c) => c.id == deliveryArea?.cityId) ?? areaCities.firstOrNull;
 
   List<ShippingData> get validShipping {
     return shippingData.where((x) => x.priceConfigs.isNotEmpty || x.isFreeShipping).toList();
@@ -110,6 +123,7 @@ class ConfigModel {
         ],
       },
       'shipping_zones': {'data': zones.map((e) => e.toMap()).toList()},
+      if (deliveryArea != null) 'delivery_area': deliveryArea!.toMap(),
     };
     return data;
   }
@@ -332,4 +346,23 @@ class Coupon {
         'discount': discount,
         'discount_type': discountType,
       };
+}
+
+/// Country, governorate and default city ids from the server (config/elbazar.php).
+class DeliveryArea {
+  const DeliveryArea({required this.countryId, required this.stateId, this.cityId});
+
+  static DeliveryArea? fromMap(dynamic map) {
+    if (map is! Map) return null;
+    final country = int.tryParse('${map['country_id']}');
+    final state = int.tryParse('${map['state_id']}');
+    if (country == null || state == null) return null;
+    return DeliveryArea(countryId: country, stateId: state, cityId: int.tryParse('${map['city_id']}'));
+  }
+
+  final int countryId;
+  final int stateId;
+  final int? cityId;
+
+  Map<String, dynamic> toMap() => {'country_id': countryId, 'state_id': stateId, 'city_id': cityId};
 }

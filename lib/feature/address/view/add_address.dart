@@ -12,6 +12,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import 'delivery_area_fields.dart';
 import 'map_view.dart';
 
 class AddAddressView extends HookConsumerWidget {
@@ -25,6 +26,7 @@ class AddAddressView extends HookConsumerWidget {
     final billAddressCtrl = useCallback(() => ref.read(addressCtrlProvider(address).notifier));
 
     final countries = ref.watch(settingsProvider.select((v) => v?.countries ?? []));
+    final hasArea = DeliveryAreaFields.hasDeliveryArea(ref);
 
     final formKey = useMemoized(GlobalKey<FormBuilderState>.new);
 
@@ -74,66 +76,26 @@ class AddAddressView extends HookConsumerWidget {
                   boxShadow: [
                     BoxShadow(
                       blurRadius: 6,
-                      color: context.colors.primaryContainer.withOpacity(context.isDark ? 0.3 : 0.06),
+                      color: context.colors.primaryContainer.withOpacity(context.isDark ? 0.3 : 0.1),
                       offset: const Offset(0, 0),
                     ),
                   ],
                 ),
-                padding: defaultPadding,
+                padding: defaultPaddingAll,
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    KTextField(
-                      name: 'first_name',
-                      initialValue: billAddress.firstName,
-                      textInputAction: TextInputAction.next,
-                      autofillHints: AutoFillHintList.firstName,
-                      keyboardType: TextInputType.name,
-                      title: tr.first_name,
-                      hinText: tr.first_name,
+                    Text(tr.address_name),
+                    const Gap(10),
+                    FormBuilderTextField(
+                      name: 'address_name',
+                      initialValue: billAddress.addressName,
                       validator: FormBuilderValidators.required(),
-                    ),
-                    const Gap(15),
-                    KTextField(
-                      name: 'last_name',
-                      initialValue: billAddress.lastName,
-                      textInputAction: TextInputAction.next,
-                      autofillHints: AutoFillHintList.lastName,
-                      keyboardType: TextInputType.name,
-                      title: tr.last_name,
-                      hinText: tr.last_name,
-                      validator: FormBuilderValidators.required(),
-                    ),
-                    const Gap(15),
-                    KTextField(
-                      name: 'phone',
-                      initialValue: billAddress.phone,
-                      textInputAction: TextInputAction.next,
-                      keyboardType: TextInputType.phone,
-                      autofillHints: AutoFillHintList.phone,
-                      title: tr.phone,
-                      hinText: tr.phone,
-                      validator: FormBuilderValidators.compose(
-                        [
-                          FormBuilderValidators.required(),
-                        ],
+                      textInputAction: TextInputAction.done,
+                      decoration: InputDecoration(
+                        hintText: context.tr.egHomeOffice,
                       ),
-                    ),
-                    const Gap(15),
-                    KTextField(
-                      name: 'email',
-                      initialValue: billAddress.email,
-                      textInputAction: TextInputAction.next,
-                      keyboardType: TextInputType.emailAddress,
-                      autofillHints: AutoFillHintList.email,
-                      title: tr.email,
-                      hinText: tr.email,
-                      validator: FormBuilderValidators.compose(
-                        [
-                          FormBuilderValidators.required(),
-                          FormBuilderValidators.email(),
-                        ],
-                      ),
-                    ),
+                    )
                   ],
                 ),
               ),
@@ -160,8 +122,8 @@ class AddAddressView extends HookConsumerWidget {
                       textInputAction: TextInputAction.next,
                       autofillHints: AutoFillHintList.address,
                       keyboardType: TextInputType.streetAddress,
-                      title: tr.streetName,
-                      hinText: tr.streetName,
+                      title: tr.addressDetails,
+                      hinText: tr.addressDetailsHint,
                       validator: FormBuilderValidators.required(),
                       suffix: IconButton(
                         style: IconButton.styleFrom(
@@ -184,7 +146,7 @@ class AddAddressView extends HookConsumerWidget {
                                     'latitude': '${latLng.latitude}',
                                     'longitude': '${latLng.longitude}',
                                   },
-                                  if (code != null) ...{
+                                  if (code != null && !hasArea) ...{
                                     'country_id': countries.firstWhereOrNull((e) => e.code == code)?.id,
                                   },
                                 });
@@ -241,119 +203,81 @@ class AddAddressView extends HookConsumerWidget {
                       ],
                     ),
                     const Gap(15),
-                    FormBuilderDropdown<int>(
-                      name: 'country_id',
-                      initialValue: billAddress.country?.id,
-                      decoration: InputDecoration(
-                        hintText: context.tr.selectCountry,
-                      ),
-                      onChanged: (value) {
-                        final state = formKey.currentState!;
-                        state.patchValue({'state_id': null, 'city_id': null});
-                        billAddressCtrl().setCountry(
-                          countries.firstWhereOrNull((e) => e.id == value),
-                        );
-                      },
-                      items: [
-                        ...countries.map(
-                          (e) => DropdownMenuItem(
-                            value: e.id,
-                            child: Text(e.name),
-                          ),
+                    if (hasArea)
+                      DeliveryAreaFields(initialCityId: billAddress.city?.id)
+                    else ...[
+                      FormBuilderDropdown<int>(
+                        name: 'country_id',
+                        initialValue: billAddress.country?.id,
+                        decoration: InputDecoration(
+                          hintText: context.tr.selectCountry,
                         ),
-                      ],
-                      validator: FormBuilderValidators.required(),
-                    ),
-                    const Gap(15),
-                    FormBuilderDropdown<int>(
-                      name: 'state_id',
-                      initialValue: billAddress.state?.id,
-                      decoration: InputDecoration(
-                        hintText: context.tr.selectState,
+                        onChanged: (value) {
+                          final state = formKey.currentState!;
+                          state.patchValue({'state_id': null, 'city_id': null});
+                          billAddressCtrl().setCountry(
+                            countries.firstWhereOrNull((e) => e.id == value),
+                          );
+                        },
+                        items: [
+                          ...countries.map(
+                            (e) => DropdownMenuItem(
+                              value: e.id,
+                              child: Text(e.name),
+                            ),
+                          ),
+                        ],
+                        validator: FormBuilderValidators.required(),
                       ),
-                      onChanged: (value) {
-                        final state = formKey.currentState!;
-                        state.patchValue({'city_id': null});
+                      const Gap(15),
+                      FormBuilderDropdown<int>(
+                        name: 'state_id',
+                        initialValue: billAddress.state?.id,
+                        decoration: InputDecoration(
+                          hintText: context.tr.selectState,
+                        ),
+                        onChanged: (value) {
+                          final state = formKey.currentState!;
+                          state.patchValue({'city_id': null});
 
-                        billAddressCtrl().setState(
-                          billAddress.country?.states.firstWhereOrNull((e) => e.id == value),
-                        );
-                      },
-                      items: [
-                        ...?billAddress.country?.states.map(
-                          (e) => DropdownMenuItem(
-                            value: e.id,
-                            child: Text(e.name),
+                          billAddressCtrl().setState(
+                            billAddress.country?.states.firstWhereOrNull((e) => e.id == value),
+                          );
+                        },
+                        items: [
+                          ...?billAddress.country?.states.map(
+                            (e) => DropdownMenuItem(
+                              value: e.id,
+                              child: Text(e.name),
+                            ),
                           ),
-                        ),
-                      ],
-                      validator: FormBuilderValidators.required(),
-                    ),
-                    const Gap(15),
-                    FormBuilderDropdown<int>(
-                      name: 'city_id',
-                      initialValue: billAddress.city?.id,
-                      decoration: InputDecoration(
-                        hintText: context.tr.selectCity,
+                        ],
+                        validator: FormBuilderValidators.required(),
                       ),
-                      onChanged: (value) {
-                        billAddressCtrl().setCity(
-                          billAddress.state?.cities.firstWhereOrNull((e) => e.id == value),
-                        );
-                      },
-                      items: [
-                        ...?billAddress.state?.cities.map(
-                          (e) => DropdownMenuItem(
-                            value: e.id,
-                            child: Text(e.name),
+                      const Gap(15),
+                      FormBuilderDropdown<int>(
+                        name: 'city_id',
+                        initialValue: billAddress.city?.id,
+                        decoration: InputDecoration(
+                          hintText: context.tr.selectCity,
+                        ),
+                        onChanged: (value) {
+                          billAddressCtrl().setCity(
+                            billAddress.state?.cities.firstWhereOrNull((e) => e.id == value),
+                          );
+                        },
+                        items: [
+                          ...?billAddress.state?.cities.map(
+                            (e) => DropdownMenuItem(
+                              value: e.id,
+                              child: Text(e.name),
+                            ),
                           ),
-                        ),
-                      ],
-                      validator: FormBuilderValidators.required(),
-                    ),
-                    const Gap(15),
-                    KTextField(
-                      name: 'zip',
-                      initialValue: billAddress.zipCode,
-                      textInputAction: TextInputAction.next,
-                      autofillHints: AutoFillHintList.zip,
-                      keyboardType: TextInputType.streetAddress,
-                      title: tr.zip_code,
-                      hinText: tr.zip_code,
-                      validator: FormBuilderValidators.required(),
-                    ),
-                    const Gap(15),
-                  ],
-                ),
-              ),
-              const Gap(20),
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: defaultRadius,
-                  color: context.colors.surface,
-                  boxShadow: [
-                    BoxShadow(
-                      blurRadius: 6,
-                      color: context.colors.primaryContainer.withOpacity(context.isDark ? 0.3 : 0.1),
-                      offset: const Offset(0, 0),
-                    ),
-                  ],
-                ),
-                padding: defaultPaddingAll,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(tr.address_name),
-                    const Gap(10),
-                    FormBuilderTextField(
-                      name: 'address_name',
-                      initialValue: billAddress.addressName,
-                      validator: FormBuilderValidators.required(),
-                      textInputAction: TextInputAction.done,
-                      decoration: InputDecoration(
-                        hintText: context.tr.egHomeOffice,
+                        ],
+                        validator: FormBuilderValidators.required(),
                       ),
-                    )
+                    ],
+                    const Gap(15),
                   ],
                 ),
               ),

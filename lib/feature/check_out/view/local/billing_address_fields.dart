@@ -1,4 +1,5 @@
 import 'package:collection/collection.dart';
+import 'package:zeina/feature/address/view/delivery_area_fields.dart';
 import 'package:zeina/feature/address/view/map_view.dart';
 import 'package:zeina/feature/check_out/controller/checkout_ctrl.dart';
 import 'package:zeina/feature/settings/provider/settings_provider.dart';
@@ -16,6 +17,22 @@ class BillingAddressFields extends HookConsumerWidget {
     final checkout = ref.watch(checkoutCtrlProvider);
     final checkoutCtrl = useCallback(() => ref.read(checkoutCtrlProvider.notifier));
     final countries = ref.watch(settingsProvider.select((v) => v?.countries ?? []));
+    final hasArea = DeliveryAreaFields.hasDeliveryArea(ref);
+
+    // Fixed delivery area: keep Egypt / the governorate / the default city on the
+    // order so shipping and the order body have them without asking.
+    useEffect(() {
+      if (!hasArea) return null;
+      final config = ref.read(settingsProvider);
+      Future.microtask(
+        () => checkoutCtrl().copyWithAddress(
+          country: () => config?.areaCountry,
+          cState: () => config?.areaState,
+          city: () => checkout.billingAddress?.city ?? config?.areaDefaultCity,
+        ),
+      );
+      return null;
+    }, [hasArea]);
 
     return Column(
       children: [
@@ -48,24 +65,14 @@ class BillingAddressFields extends HookConsumerWidget {
                 autofillHints: AutoFillHintList.firstName,
                 textInputAction: TextInputAction.next,
                 validator: FormBuilderValidators.required(),
-                hinText: tr.first_name,
-                title: tr.first_name,
-              ),
-              const SizedBox(height: 15),
-              KTextField(
-                name: 'last_name',
-                title: tr.last_name,
-                hinText: tr.last_name,
-                keyboardType: TextInputType.name,
-                autofillHints: AutoFillHintList.lastName,
-                textInputAction: TextInputAction.next,
-                validator: FormBuilderValidators.required(),
+                hinText: tr.fullName,
+                title: tr.fullName,
               ),
               const SizedBox(height: 15),
               KTextField(
                 name: 'phone',
                 title: tr.phone,
-                hinText: tr.phone,
+                hinText: '01XXXXXXXXX',
                 keyboardType: TextInputType.phone,
                 autofillHints: AutoFillHintList.phone,
                 textInputAction: TextInputAction.next,
@@ -116,8 +123,8 @@ class BillingAddressFields extends HookConsumerWidget {
                 textInputAction: TextInputAction.next,
                 autofillHints: AutoFillHintList.address,
                 keyboardType: TextInputType.streetAddress,
-                title: tr.streetName,
-                hinText: tr.streetName,
+                title: tr.addressDetails,
+                hinText: tr.addressDetailsHint,
                 validator: FormBuilderValidators.required(),
                 suffix: IconButton(
                   style: IconButton.styleFrom(
@@ -140,7 +147,7 @@ class BillingAddressFields extends HookConsumerWidget {
                               'latitude': '${latLng.latitude}',
                               'longitude': '${latLng.longitude}',
                             },
-                            if (code != null) ...{
+                            if (code != null && !hasArea) ...{
                               'country_id': countries.firstWhereOrNull((e) => e.code == code)?.id,
                             },
                           });
@@ -196,83 +203,81 @@ class BillingAddressFields extends HookConsumerWidget {
                   ],
                 ),
               ),
-              FormBuilderDropdown<int>(
-                name: 'country_id',
-                decoration: InputDecoration(
-                  hintText: tr.selectCountry,
-                ),
-                onChanged: (value) {
-                  final state = formKey.currentState!;
-                  state.patchValue({'state_id': null, 'city_id': null});
-                  checkoutCtrl().copyWithAddress(
-                    country: () => countries.firstWhereOrNull((e) => e.id == value),
-                  );
-                },
-                items: [
-                  ...countries.map(
-                    (e) => DropdownMenuItem(
-                      value: e.id,
-                      child: Text(e.name),
-                    ),
-                  ),
-                ],
-                validator: FormBuilderValidators.required(),
-              ),
               const Gap(15),
-              FormBuilderDropdown<int>(
-                name: 'state_id',
-                decoration: InputDecoration(
-                  hintText: tr.selectState,
+              if (hasArea)
+                DeliveryAreaFields(
+                  initialCityId: checkout.billingAddress?.city?.id,
+                  onCityChanged: (city) => checkoutCtrl().copyWithAddress(city: () => city),
+                )
+              else ...[
+                FormBuilderDropdown<int>(
+                  name: 'country_id',
+                  decoration: InputDecoration(
+                    hintText: tr.selectCountry,
+                  ),
+                  onChanged: (value) {
+                    final state = formKey.currentState!;
+                    state.patchValue({'state_id': null, 'city_id': null});
+                    checkoutCtrl().copyWithAddress(
+                      country: () => countries.firstWhereOrNull((e) => e.id == value),
+                    );
+                  },
+                  items: [
+                    ...countries.map(
+                      (e) => DropdownMenuItem(
+                        value: e.id,
+                        child: Text(e.name),
+                      ),
+                    ),
+                  ],
+                  validator: FormBuilderValidators.required(),
                 ),
-                onChanged: (value) {
-                  final state = formKey.currentState!;
-                  state.patchValue({'city_id': null});
+                const Gap(15),
+                FormBuilderDropdown<int>(
+                  name: 'state_id',
+                  decoration: InputDecoration(
+                    hintText: tr.selectState,
+                  ),
+                  onChanged: (value) {
+                    final state = formKey.currentState!;
+                    state.patchValue({'city_id': null});
 
-                  checkoutCtrl().copyWithAddress(
-                    cState: () => checkout.billingAddress?.country?.states.firstWhereOrNull((e) => e.id == value),
-                  );
-                },
-                items: [
-                  ...?checkout.billingAddress?.country?.states.map(
-                    (e) => DropdownMenuItem(
-                      value: e.id,
-                      child: Text(e.name),
+                    checkoutCtrl().copyWithAddress(
+                      cState: () => checkout.billingAddress?.country?.states.firstWhereOrNull((e) => e.id == value),
+                    );
+                  },
+                  items: [
+                    ...?checkout.billingAddress?.country?.states.map(
+                      (e) => DropdownMenuItem(
+                        value: e.id,
+                        child: Text(e.name),
+                      ),
                     ),
-                  ),
-                ],
-                validator: FormBuilderValidators.required(),
-              ),
-              const Gap(15),
-              FormBuilderDropdown<int>(
-                name: 'city_id',
-                decoration: InputDecoration(
-                  hintText: tr.selectCity,
+                  ],
+                  validator: FormBuilderValidators.required(),
                 ),
-                onChanged: (value) {
-                  checkoutCtrl().copyWithAddress(
-                    city: () => checkout.billingAddress?.state?.cities.firstWhereOrNull((e) => e.id == value),
-                  );
-                },
-                items: [
-                  ...?checkout.billingAddress?.state?.cities.map(
-                    (e) => DropdownMenuItem(
-                      value: e.id,
-                      child: Text(e.name),
-                    ),
+                const Gap(15),
+                FormBuilderDropdown<int>(
+                  name: 'city_id',
+                  decoration: InputDecoration(
+                    hintText: tr.selectCity,
                   ),
-                ],
-                validator: FormBuilderValidators.required(),
-              ),
-              const Gap(15),
-              KTextField(
-                name: 'zip',
-                textInputAction: TextInputAction.next,
-                autofillHints: AutoFillHintList.zip,
-                keyboardType: TextInputType.streetAddress,
-                title: tr.zip_code,
-                hinText: tr.zip_code,
-                validator: FormBuilderValidators.required(),
-              ),
+                  onChanged: (value) {
+                    checkoutCtrl().copyWithAddress(
+                      city: () => checkout.billingAddress?.state?.cities.firstWhereOrNull((e) => e.id == value),
+                    );
+                  },
+                  items: [
+                    ...?checkout.billingAddress?.state?.cities.map(
+                      (e) => DropdownMenuItem(
+                        value: e.id,
+                        child: Text(e.name),
+                      ),
+                    ),
+                  ],
+                  validator: FormBuilderValidators.required(),
+                ),
+              ],
               const Gap(15),
             ],
           ),

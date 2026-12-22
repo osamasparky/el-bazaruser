@@ -45,8 +45,9 @@ class AddressCard extends StatelessWidget {
         padding: defaultPaddingAll,
         child: billing == null
             ? Text(
-                tr.choose_address,
+                tr.addDeliveryAddressFirst,
                 style: context.textTheme.titleMedium,
+                textAlign: TextAlign.center,
               )
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,7 +57,7 @@ class AddressCard extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          billing.fullName,
+                          billing.addressName.isNotEmpty ? billing.addressName : billing.fullName,
                           style: context.textTheme.titleLarge,
                         ),
                       ),
@@ -78,35 +79,17 @@ class AddressCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  if (billing.phone != null) const SizedBox(height: 8),
+                  const Gap(4),
+
                   Text(
-                    billing.phone ?? '',
+                    billing.address,
                     style: context.textTheme.bodyLarge,
                   ).removeIfEmpty(),
-                  Text(
-                    billing.email,
-                    style: context.textTheme.bodyLarge,
-                  ).removeIfEmpty(),
-                  const Gap(8),
-                  if (billing.country != null)
+                  if (billing.city != null || billing.state != null)
                     Text(
-                      '${tr.country}: ${billing.country!.name}',
-                      style: context.textTheme.bodyLarge,
+                      [billing.city?.name, billing.state?.name].whereType<String>().join('، '),
+                      style: context.textTheme.bodyMedium?.copyWith(color: context.colors.outline),
                     ),
-                  if (billing.state != null)
-                    Text(
-                      '${tr.state}: ${billing.state!.name}',
-                      style: context.textTheme.bodyLarge,
-                    ),
-                  if (billing.city != null)
-                    Text(
-                      '${tr.city}: ${billing.city!.name}',
-                      style: context.textTheme.bodyLarge,
-                    ),
-                  Text(
-                    '${tr.address}: ${billing.address}',
-                    style: context.textTheme.bodyLarge,
-                  ),
                   if (checkout.shipping != null) ...[
                     const SizedBox(height: 8),
                     Text.rich(
@@ -190,7 +173,7 @@ class AddressBottomSheet extends HookConsumerWidget {
                   ),
                   margin: EdgeInsets.zero,
                   child: ListTile(
-                    title: Text(address.fullName),
+                    title: Text(address.addressName.isNotEmpty ? address.addressName : address.fullName),
                     subtitle: Text(address.address),
                     trailing: const Icon(Icons.arrow_forward_ios_rounded),
                     onTap: () {

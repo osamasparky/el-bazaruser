@@ -2,6 +2,7 @@ import 'package:zeina/feature/auth/controller/auth_ctrl.dart';
 import 'package:zeina/feature/check_out/controller/checkout_ctrl.dart';
 import 'package:zeina/feature/check_out/view/local/address_card.dart';
 import 'package:zeina/feature/check_out/view/local/billing_address_fields.dart';
+import 'package:zeina/feature/check_out/view/local/contact_card.dart';
 import 'package:zeina/feature/check_out/view/local/selectable_card.dart';
 import 'package:zeina/feature/settings/controller/settings_ctrl.dart';
 import 'package:zeina/feature/settings/provider/settings_provider.dart';
@@ -22,6 +23,7 @@ class CheckoutShippingView extends HookConsumerWidget {
     final checkout = ref.watch(checkoutCtrlProvider);
 
     final formKey = useMemoized(GlobalKey<FormBuilderState>.new);
+    final contactKey = useMemoized(GlobalKey<FormBuilderState>.new);
 
     final isLoggedIn = ref.watch(authCtrlProvider);
     if (settings == null) return ErrorView.withScaffold('Settings not found');
@@ -52,8 +54,13 @@ class CheckoutShippingView extends HookConsumerWidget {
                     key: formKey,
                     child: BillingAddressFields(formKey: formKey),
                   )
-                else
+                else ...[
+                  ContactCard(formKey: contactKey),
+                  const SizedBox(height: 20),
+                  Text(tr.deliveryAddress, style: context.textTheme.titleLarge),
+                  const SizedBox(height: 10),
                   AddressCard(checkout: checkout),
+                ],
 
                 const SizedBox(height: 30),
 
@@ -118,6 +125,10 @@ class CheckoutShippingView extends HookConsumerWidget {
               final data = formKey.currentState!.value;
 
               checkoutCtrl().setBillingFromMap(data);
+            } else {
+              final contact = ContactCard.read(contactKey);
+              if (contact == null) return;
+              checkoutCtrl().setContact(contact);
             }
 
             if (isCarrierSpecific && checkout.shipping == null) {

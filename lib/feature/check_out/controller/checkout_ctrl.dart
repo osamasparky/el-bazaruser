@@ -75,6 +75,8 @@ class CheckoutCtrlNotifier extends AutoDisposeNotifier<CheckoutModel> {
     );
   }
 
+  void setContact(Map<String, String> contact) => state = state.copyWith(contact: contact);
+
   void setCoupon(String coupon) => state = state.copyWith(couponCode: coupon);
 
   void toggleCreateAccount() {

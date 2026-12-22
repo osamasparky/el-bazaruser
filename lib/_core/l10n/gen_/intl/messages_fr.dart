@@ -20,16 +20,16 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'fr';
 
-  static String m0(duration) =>
+  static String m1(duration) =>
       "Livraison standard: ${duration} Jours de travail";
 
-  static String m1(fieldText) => "Entrez ${fieldText}";
+  static String m2(fieldText) => "Entrez ${fieldText}";
 
-  static String m2(status) => "Votre package a été ${status}.";
+  static String m3(status) => "Votre package a été ${status}.";
 
-  static String m3(status) => "Le package était ${status} sur";
+  static String m4(status) => "Le package était ${status} sur";
 
-  static String m4(currency) => "Retirer le montant en ${currency}";
+  static String m5(currency) => "Retirer le montant en ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -158,7 +158,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "days": MessageLookupByLibrary.simpleMessage("jours"),
     "deal_of_the_day": MessageLookupByLibrary.simpleMessage("Deal du jour"),
     "deleted": MessageLookupByLibrary.simpleMessage("Supprimé"),
-    "deliveryDuration": m0,
+    "deliveryDuration": m1,
     "deposit": MessageLookupByLibrary.simpleMessage("Dépôt"),
     "depositFailed": MessageLookupByLibrary.simpleMessage("Échec du dépôt"),
     "depositHistory": MessageLookupByLibrary.simpleMessage(
@@ -191,7 +191,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterEmail": MessageLookupByLibrary.simpleMessage(
       "Entrez l\'adresse e-mail",
     ),
-    "enterFieldName": m1,
+    "enterFieldName": m2,
     "enterOtp": MessageLookupByLibrary.simpleMessage("Entrez votre OTP"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage(
       "Entrez le code de coupon ici",
@@ -377,8 +377,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "otp": MessageLookupByLibrary.simpleMessage("Mot de passe unique (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Emballer"),
-    "packageStatusName": m2,
-    "packageWasStatusOn": m3,
+    "packageStatusName": m3,
+    "packageWasStatusOn": m4,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "Le mot de passe ne correspondait pas",
     ),
@@ -611,7 +611,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "withdrawAmount": MessageLookupByLibrary.simpleMessage(
       "Retirer le montant",
     ),
-    "withdrawAmountIn": m4,
+    "withdrawAmountIn": m5,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage(
       "Retirer l\'histoire",
     ),

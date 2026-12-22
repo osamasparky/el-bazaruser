@@ -20,15 +20,15 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ur';
 
-  static String m0(duration) => "معیاری ترسیل: ${duration} کام کے دن";
+  static String m1(duration) => "معیاری ترسیل: ${duration} کام کے دن";
 
-  static String m1(fieldText) => "${fieldText} درج کریں";
+  static String m2(fieldText) => "${fieldText} درج کریں";
 
-  static String m2(status) => "آپ کا پیکیج ${status} رہا ہے۔";
+  static String m3(status) => "آپ کا پیکیج ${status} رہا ہے۔";
 
-  static String m3(status) => "پیکیج ${status} آن تھا";
+  static String m4(status) => "پیکیج ${status} آن تھا";
 
-  static String m4(currency) => "${currency} میں رقم واپس لے لو";
+  static String m5(currency) => "${currency} میں رقم واپس لے لو";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -141,7 +141,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "days": MessageLookupByLibrary.simpleMessage("دن"),
     "deal_of_the_day": MessageLookupByLibrary.simpleMessage("دن کا سودا"),
     "deleted": MessageLookupByLibrary.simpleMessage("حذف"),
-    "deliveryDuration": m0,
+    "deliveryDuration": m1,
     "deposit": MessageLookupByLibrary.simpleMessage("جمع کروائیں"),
     "depositFailed": MessageLookupByLibrary.simpleMessage("ڈپازٹ ناکام ہوگیا"),
     "depositHistory": MessageLookupByLibrary.simpleMessage("جمع تاریخ"),
@@ -172,7 +172,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterEmail": MessageLookupByLibrary.simpleMessage(
       "ای میل ایڈریس درج کریں",
     ),
-    "enterFieldName": m1,
+    "enterFieldName": m2,
     "enterOtp": MessageLookupByLibrary.simpleMessage("اپنا OTP درج کریں"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage(
       "یہاں کوپن کوڈ درج کریں",
@@ -338,8 +338,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("اصل رقم"),
     "otp": MessageLookupByLibrary.simpleMessage("ایک وقت کا پاس ورڈ (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("پیکیج"),
-    "packageStatusName": m2,
-    "packageWasStatusOn": m3,
+    "packageStatusName": m3,
+    "packageWasStatusOn": m4,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "پاس ورڈ مماثل نہیں تھا",
     ),
@@ -548,7 +548,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("خواہش کی فہرست"),
     "withdraw": MessageLookupByLibrary.simpleMessage("واپس لے لو"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("رقم واپس لیتے ہیں"),
-    "withdrawAmountIn": m4,
+    "withdrawAmountIn": m5,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("تاریخ واپس لے لو"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "معلومات واپس لیں",

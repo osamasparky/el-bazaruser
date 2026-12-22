@@ -20,15 +20,15 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'tr';
 
-  static String m0(duration) => "Standart Teslimat: ${duration} İş Günleri";
+  static String m1(duration) => "Standart Teslimat: ${duration} İş Günleri";
 
-  static String m1(fieldText) => "${fieldText} girin";
+  static String m2(fieldText) => "${fieldText} girin";
 
-  static String m2(status) => "Paketiniz ${status} olmuştur.";
+  static String m3(status) => "Paketiniz ${status} olmuştur.";
 
-  static String m3(status) => "Paket ${status}";
+  static String m4(status) => "Paket ${status}";
 
-  static String m4(currency) => "${currency}";
+  static String m5(currency) => "${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -145,7 +145,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "days": MessageLookupByLibrary.simpleMessage("günler"),
     "deal_of_the_day": MessageLookupByLibrary.simpleMessage("Günün anlaşması"),
     "deleted": MessageLookupByLibrary.simpleMessage("Silinmiş"),
-    "deliveryDuration": m0,
+    "deliveryDuration": m1,
     "deposit": MessageLookupByLibrary.simpleMessage("Yatırmak"),
     "depositFailed": MessageLookupByLibrary.simpleMessage(
       "Depozit başarısız oldu",
@@ -174,7 +174,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterEmail": MessageLookupByLibrary.simpleMessage(
       "E -posta adresini girin",
     ),
-    "enterFieldName": m1,
+    "enterFieldName": m2,
     "enterOtp": MessageLookupByLibrary.simpleMessage("OTP\'nizi girin"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage(
       "Kupon kodunu buraya girin",
@@ -350,8 +350,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("Orijinal Tutar"),
     "otp": MessageLookupByLibrary.simpleMessage("Bir kez şifre (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Paketi"),
-    "packageStatusName": m2,
-    "packageWasStatusOn": m3,
+    "packageStatusName": m3,
+    "packageWasStatusOn": m4,
     "pass_not_match": MessageLookupByLibrary.simpleMessage("Şifre eşleşmedi"),
     "password": MessageLookupByLibrary.simpleMessage("Şifre"),
     "pay_now": MessageLookupByLibrary.simpleMessage("Şimdi Öde"),
@@ -542,7 +542,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "withdrawAmount": MessageLookupByLibrary.simpleMessage(
       "Geri çekilme miktarı",
     ),
-    "withdrawAmountIn": m4,
+    "withdrawAmountIn": m5,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Tarihi Çektir"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Bilgileri Çektir",

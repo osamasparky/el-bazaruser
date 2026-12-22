@@ -2813,6 +2813,81 @@ class TR {
   String get getStarted {
     return Intl.message('Get started', name: 'getStarted', desc: '', args: []);
   }
+
+  /// `Welcome to El-Bazar`
+  String get welcomeToElBazar {
+    return Intl.message(
+      'Welcome to El-Bazar',
+      name: 'welcomeToElBazar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Browse without an account`
+  String get browseAsGuest {
+    return Intl.message(
+      'Browse without an account',
+      name: 'browseAsGuest',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your email and we will send you a code`
+  String get forgotHint {
+    return Intl.message(
+      'Enter your email and we will send you a code',
+      name: 'forgotHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter the code`
+  String get codeTitle {
+    return Intl.message(
+      'Enter the code',
+      name: 'codeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `We sent a code to {email}`
+  String codeSentTo(Object email) {
+    return Intl.message(
+      'We sent a code to $email',
+      name: 'codeSentTo',
+      desc: '',
+      args: [email],
+    );
+  }
+
+  /// `New password`
+  String get newPassTitle {
+    return Intl.message(
+      'New password',
+      name: 'newPassTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pick a password you do not use anywhere else`
+  String get newPassHint {
+    return Intl.message(
+      'Pick a password you do not use anywhere else',
+      name: 'newPassHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save`
+  String get saveAndLogin {
+    return Intl.message('Save', name: 'saveAndLogin', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

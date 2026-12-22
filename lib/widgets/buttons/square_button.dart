@@ -10,9 +10,9 @@ class SquareButton extends StatelessWidget {
     this.padding,
     this.iconColor,
   });
-  SquareButton.backButton({super.key, this.onPressed, this.padding, this.iconColor})
-      : child = const Icon(Icons.arrow_back_ios_new_rounded),
-        margin = const EdgeInsets.all(8.0).copyWith(left: 20);
+  const SquareButton.backButton({super.key, this.onPressed, this.padding, this.iconColor})
+      : child = const Icon(Icons.arrow_back_rounded),
+        margin = const EdgeInsetsDirectional.only(start: 8, top: 4, bottom: 4);
 
   final Function()? onPressed;
   final Widget child;
@@ -26,14 +26,15 @@ class SquareButton extends StatelessWidget {
       padding: margin ?? const EdgeInsets.all(8.0),
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-          minimumSize: const Size.square(35),
-          backgroundColor: context.colors.secondaryContainer.withOpacity(context.isLight ? 0.1 : 0.3),
+          // El-Bazar: plain icon buttons, at least 44px to tap.
+          minimumSize: const Size.square(44),
+          backgroundColor: Colors.transparent,
           foregroundColor: iconColor ?? context.colors.onSurface,
           shadowColor: Colors.transparent,
           elevation: 0,
           padding: padding ?? const EdgeInsets.all(0),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(999),
           ),
           textStyle: context.textTheme.bodyLarge,
         ),

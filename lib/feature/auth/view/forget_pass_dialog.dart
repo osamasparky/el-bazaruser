@@ -49,33 +49,61 @@ class ForgetPassDialog extends HookConsumerWidget {
       return tr.sendOTP;
     }
 
-    return AlertDialog(
-      insetPadding: const EdgeInsets.all(30),
-      title: Text(tr.resetPass),
-      content: SingleChildScrollView(
-        child: FormBuilder(
-          key: formKey,
-          child: SizedBox(
-            width: context.width,
+    // U-Forgot, U-Code, U-NewPass: the same three steps as before, shown as
+    // a full page with the design's title and text for each step.
+    final String title;
+    final String subtitle;
+    if (showOTPBox.value) {
+      title = tr.codeTitle;
+      subtitle = tr.codeSentTo(emailCtrl.text);
+    } else if (showPassBoxes.value) {
+      title = tr.newPassTitle;
+      subtitle = tr.newPassHint;
+    } else {
+      title = tr.forgetPass;
+      subtitle = tr.forgotHint;
+    }
+
+    Future<void> close() async {
+      if (!isWorking) return context.nPop();
+
+      final result = await showDialog(
+        context: context,
+        builder: (context) => const _Cancellation(),
+      );
+      if (context.mounted && result == true) context.nPop();
+    }
+
+    return Dialog.fullscreen(
+      child: Scaffold(
+        appBar: KAppBar(
+          leading: SquareButton.backButton(onPressed: close),
+        ),
+        body: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: context.onMobile ? 16 : context.width / 5, vertical: 8),
+          child: FormBuilder(
+            key: formKey,
             child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Text(title, style: context.textTheme.headlineSmall),
+                const SizedBox(height: 8),
+                Text(
+                  subtitle,
+                  style: context.textTheme.bodyMedium!.copyWith(color: context.colors.onSurfaceVariant),
+                ),
+                const SizedBox(height: 24),
                 if (!showOTPBox.value && !showPassBoxes.value) ...[
-                  Text(tr.sendToEmailText),
-                  const SizedBox(height: 10),
+                  Text(tr.email, style: context.textTheme.titleSmall),
+                  const SizedBox(height: 8),
                   FormBuilderTextField(
                     name: 'email',
                     controller: emailCtrl,
                     autofillHints: AutoFillHintList.email,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
-                    decoration: InputDecoration(
-                      prefixIcon: const Icon(
-                        Icons.mail_outline_rounded,
-                      ),
-                      hintText: context.tr.enterEmail,
-                    ),
+                    textDirection: TextDirection.ltr,
+                    decoration: const InputDecoration(hintText: 'name@example.com'),
                     validator: FormBuilderValidators.compose(
                       [
                         FormBuilderValidators.required(),
@@ -85,102 +113,80 @@ class ForgetPassDialog extends HookConsumerWidget {
                   ),
                 ],
                 if (showOTPBox.value) ...[
-                  Text(
-                    tr.otp,
-                    style: context.textTheme.titleSmall,
-                  ),
-                  const SizedBox(height: 10),
                   FormBuilderTextField(
                     name: 'otp',
                     controller: otpCtrl,
                     keyboardType: TextInputType.number,
                     textInputAction: TextInputAction.done,
-                    decoration: InputDecoration(
-                      hintText: context.tr.enterOtp,
-                    ),
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.ltr,
+                    style: context.textTheme.headlineSmall!.copyWith(letterSpacing: 0),
+                    decoration: InputDecoration(hintText: context.tr.enterOtp),
                   ),
                 ],
                 if (showPassBoxes.value) ...[
-                  Text(
-                    tr.password,
-                    style: context.textTheme.titleSmall,
-                  ),
-                  const SizedBox(height: 10),
-                  PassField(
-                    name: 'password',
-                    ctrl: passwordCtrl,
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    tr.confirm_password,
-                    style: context.textTheme.titleSmall,
-                  ),
-                  const SizedBox(height: 10),
-                  PassField(
-                    name: 'password_confirmation',
-                    ctrl: confirmPassCtrl,
-                  ),
+                  Text(tr.newPassTitle, style: context.textTheme.titleSmall),
+                  const SizedBox(height: 8),
+                  PassField(name: 'password', ctrl: passwordCtrl),
+                  const SizedBox(height: 16),
+                  Text(tr.confirm_password, style: context.textTheme.titleSmall),
+                  const SizedBox(height: 8),
+                  PassField(name: 'password_confirmation', ctrl: confirmPassCtrl),
                 ],
+                const SizedBox(height: 24),
+                SubmitButton(
+                  isLoading: isLoading.value,
+                  onPressed: () async {
+                    final state = formKey.currentState;
+                    final isValid = state?.saveAndValidate() ?? false;
+                    if (showOTPBox.value) {
+                      if (!isValid) return;
+                      toggleLoading(true);
+
+                      final isOtpOk = await authCtrl().passwordResetVerification(emailCtrl.text, otpCtrl.text);
+                      if (isOtpOk) {
+                        showPassBoxes.value = true;
+                        showOTPBox.value = false;
+                      }
+                    } else if (showPassBoxes.value) {
+                      if (!isValid) return;
+                      toggleLoading(true);
+
+                      final didSucceed = await authCtrl().resetPassword(
+                        emailCtrl.text,
+                        otpCtrl.text,
+                        passwordCtrl.text,
+                        confirmPassCtrl.text,
+                      );
+
+                      if (context.mounted && didSucceed) {
+                        toggleLoading(false);
+                        context.nPop();
+                      }
+                    } else {
+                      if (!isValid) return;
+                      toggleLoading(true);
+
+                      final didOtpSent = await authCtrl().forgetPassword(emailCtrl.text);
+                      if (didOtpSent) showOTPBox.value = true;
+                    }
+                    toggleLoading(false);
+                  },
+                  child: Text(getButtonText()),
+                ),
+                const SizedBox(height: 8),
+                Center(
+                  child: TextButton(
+                    style: TextButton.styleFrom(minimumSize: const Size(88, 44)),
+                    onPressed: close,
+                    child: Text(tr.cancel),
+                  ),
+                ),
               ],
             ),
           ),
         ),
       ),
-      actions: [
-        TextButton(
-          onPressed: () async {
-            if (!isWorking) return context.nPop();
-
-            final result = await showDialog(
-              context: context,
-              builder: (context) => const _Cancellation(),
-            );
-            if (context.mounted && result == true) context.nPop();
-          },
-          child: Text(tr.cancel),
-        ),
-        SubmitButton(
-          height: 40,
-          isLoading: isLoading.value,
-          onPressed: () async {
-            final state = formKey.currentState;
-            final isValid = state?.saveAndValidate() ?? false;
-            if (showOTPBox.value) {
-              if (!isValid) return;
-              toggleLoading(true);
-
-              final isOtpOk = await authCtrl().passwordResetVerification(emailCtrl.text, otpCtrl.text);
-              if (isOtpOk) {
-                showPassBoxes.value = true;
-                showOTPBox.value = false;
-              }
-            } else if (showPassBoxes.value) {
-              if (!isValid) return;
-              toggleLoading(true);
-
-              final didSucceed = await authCtrl().resetPassword(
-                emailCtrl.text,
-                otpCtrl.text,
-                passwordCtrl.text,
-                confirmPassCtrl.text,
-              );
-
-              if (context.mounted && didSucceed) {
-                toggleLoading(false);
-                context.nPop();
-              }
-            } else {
-              if (!isValid) return;
-              toggleLoading(true);
-
-              final didOtpSent = await authCtrl().forgetPassword(emailCtrl.text);
-              if (didOtpSent) showOTPBox.value = true;
-            }
-            toggleLoading(false);
-          },
-          child: Text(getButtonText()),
-        ),
-      ],
     );
   }
 }
@@ -202,7 +208,7 @@ class _Cancellation extends StatelessWidget {
         ),
         TextButton(
           style: TextButton.styleFrom(
-            backgroundColor: context.colors.error.withOpacity(.1),
+            backgroundColor: context.colors.error.withValues(alpha: .1),
           ),
           onPressed: () => context.nPop(true),
           child: Text(tr.yes),

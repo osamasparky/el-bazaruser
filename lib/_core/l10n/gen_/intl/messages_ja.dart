@@ -20,15 +20,15 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ja';
 
-  static String m0(duration) => "標準配信：${duration}営業日";
+  static String m1(duration) => "標準配信：${duration}営業日";
 
-  static String m1(fieldText) => "${fieldText}を入力します";
+  static String m2(fieldText) => "${fieldText}を入力します";
 
-  static String m2(status) => "パッケージは${status}です。";
+  static String m3(status) => "パッケージは${status}です。";
 
-  static String m3(status) => "パッケージは${status}でした";
+  static String m4(status) => "パッケージは${status}でした";
 
-  static String m4(currency) => "${currency}の撤回金額";
+  static String m5(currency) => "${currency}の撤回金額";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -121,7 +121,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "days": MessageLookupByLibrary.simpleMessage("日"),
     "deal_of_the_day": MessageLookupByLibrary.simpleMessage("その日の取引"),
     "deleted": MessageLookupByLibrary.simpleMessage("削除されました"),
-    "deliveryDuration": m0,
+    "deliveryDuration": m1,
     "deposit": MessageLookupByLibrary.simpleMessage("デポジット"),
     "depositFailed": MessageLookupByLibrary.simpleMessage("デポジットが失敗しました"),
     "depositHistory": MessageLookupByLibrary.simpleMessage("預金履歴"),
@@ -142,7 +142,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "ロケーションサービスを有効にしてください",
     ),
     "enterEmail": MessageLookupByLibrary.simpleMessage("メールアドレスを入力してください"),
-    "enterFieldName": m1,
+    "enterFieldName": m2,
     "enterOtp": MessageLookupByLibrary.simpleMessage("OTPを入力してください"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage("ここにクーポンコードを入力してください"),
     "enter_name": MessageLookupByLibrary.simpleMessage("あなたの名前を入力してください"),
@@ -278,8 +278,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("元の金額"),
     "otp": MessageLookupByLibrary.simpleMessage("ワンタイムパスワード（OTP）"),
     "package": MessageLookupByLibrary.simpleMessage("パッケージ"),
-    "packageStatusName": m2,
-    "packageWasStatusOn": m3,
+    "packageStatusName": m3,
+    "packageWasStatusOn": m4,
     "pass_not_match": MessageLookupByLibrary.simpleMessage("パスワードは一致しませんでした"),
     "password": MessageLookupByLibrary.simpleMessage("パスワード"),
     "pay_now": MessageLookupByLibrary.simpleMessage("今すぐ支払います"),
@@ -438,7 +438,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("ウィッシュリスト"),
     "withdraw": MessageLookupByLibrary.simpleMessage("撤回する"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("撤回金額"),
-    "withdrawAmountIn": m4,
+    "withdrawAmountIn": m5,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("歴史を撤回します"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage("情報を撤回します"),
     "withdrawLimit": MessageLookupByLibrary.simpleMessage("引き渡し制限"),

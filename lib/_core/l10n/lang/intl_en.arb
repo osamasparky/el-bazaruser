@@ -359,5 +359,13 @@
   "timerHour": "Hr",
   "timerMinute": "Min",
   "timerSecond": "Sec",
-  "getStarted": "Get started"
+  "getStarted": "Get started",
+  "welcomeToElBazar": "Welcome to El-Bazar",
+  "browseAsGuest": "Browse without an account",
+  "forgotHint": "Enter your email and we will send you a code",
+  "codeTitle": "Enter the code",
+  "codeSentTo": "We sent a code to {email}",
+  "newPassTitle": "New password",
+  "newPassHint": "Pick a password you do not use anywhere else",
+  "saveAndLogin": "Save"
 }

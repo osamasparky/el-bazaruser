@@ -20,15 +20,17 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'ar';
 
-  static String m0(duration) => "توصيل عادي: ${duration} أيام عمل";
+  static String m0(email) => "بعتنالك كود على ${email}";
 
-  static String m1(fieldText) => "اكتب ${fieldText}";
+  static String m1(duration) => "توصيل عادي: ${duration} أيام عمل";
 
-  static String m2(status) => "الشحنة بتاعتك ${status}.";
+  static String m2(fieldText) => "اكتب ${fieldText}";
 
-  static String m3(status) => "الشحنة ${status} يوم";
+  static String m3(status) => "الشحنة بتاعتك ${status}.";
 
-  static String m4(currency) => "مبلغ السحب بـ ${currency}";
+  static String m4(status) => "الشحنة ${status} يوم";
+
+  static String m5(currency) => "مبلغ السحب بـ ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -67,6 +69,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "basic_info": MessageLookupByLibrary.simpleMessage("البيانات الأساسية"),
     "billing_info": MessageLookupByLibrary.simpleMessage("بيانات الفاتورة"),
     "brands": MessageLookupByLibrary.simpleMessage("الماركات"),
+    "browseAsGuest": MessageLookupByLibrary.simpleMessage("تصفح من غير حساب"),
     "buy_now": MessageLookupByLibrary.simpleMessage("اشترِ الآن"),
     "campaign": MessageLookupByLibrary.simpleMessage("الحملات"),
     "can_be_empty": MessageLookupByLibrary.simpleMessage(
@@ -99,6 +102,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "claim": MessageLookupByLibrary.simpleMessage("استبدال"),
     "close": MessageLookupByLibrary.simpleMessage("إغلاق"),
     "close_ticket": MessageLookupByLibrary.simpleMessage("إغلاق التذكرة"),
+    "codeSentTo": m0,
+    "codeTitle": MessageLookupByLibrary.simpleMessage("اكتب الكود"),
     "complete_payment": MessageLookupByLibrary.simpleMessage("أكمل الدفع"),
     "configLoadFailed": MessageLookupByLibrary.simpleMessage(
       "تعذّر تحميل الإعدادات",
@@ -133,7 +138,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "days": MessageLookupByLibrary.simpleMessage("يوم"),
     "deal_of_the_day": MessageLookupByLibrary.simpleMessage("عروض اليوم"),
     "deleted": MessageLookupByLibrary.simpleMessage("تم الحذف"),
-    "deliveryDuration": m0,
+    "deliveryDuration": m1,
     "deposit": MessageLookupByLibrary.simpleMessage("إيداع"),
     "depositFailed": MessageLookupByLibrary.simpleMessage("الإيداع لم يتم"),
     "depositHistory": MessageLookupByLibrary.simpleMessage("سجل الإيداعات"),
@@ -154,7 +159,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "email": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
     "enableLocSer": MessageLookupByLibrary.simpleMessage("فعّل خدمة الموقع"),
     "enterEmail": MessageLookupByLibrary.simpleMessage("اكتب بريدك الإلكتروني"),
-    "enterFieldName": m1,
+    "enterFieldName": m2,
     "enterOtp": MessageLookupByLibrary.simpleMessage("اكتب كود التأكيد"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage("اكتب كود الخصم هنا"),
     "enter_name": MessageLookupByLibrary.simpleMessage("اكتب اسمك"),
@@ -197,6 +202,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "followers": MessageLookupByLibrary.simpleMessage("متابع"),
     "forgetPass": MessageLookupByLibrary.simpleMessage("نسيت كلمة المرور؟"),
+    "forgotHint": MessageLookupByLibrary.simpleMessage(
+      "اكتب بريدك الإلكتروني وهنبعتلك كود التأكيد",
+    ),
     "free": MessageLookupByLibrary.simpleMessage("مجاني"),
     "fromRedeeming": MessageLookupByLibrary.simpleMessage(
       "من استبدال المكافأة دي.",
@@ -276,6 +284,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "my_order": MessageLookupByLibrary.simpleMessage("طلباتي"),
     "newChat": MessageLookupByLibrary.simpleMessage("جديد"),
+    "newPassHint": MessageLookupByLibrary.simpleMessage(
+      "اختار كلمة مرور مش مستخدمها في مكان تاني",
+    ),
+    "newPassTitle": MessageLookupByLibrary.simpleMessage("كلمة مرور جديدة"),
     "new_arrivals": MessageLookupByLibrary.simpleMessage("وصل حديثًا"),
     "new_pass": MessageLookupByLibrary.simpleMessage("كلمة المرور الجديدة"),
     "next": MessageLookupByLibrary.simpleMessage("التالي"),
@@ -321,8 +333,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("المبلغ الأصلي"),
     "otp": MessageLookupByLibrary.simpleMessage("كود التأكيد"),
     "package": MessageLookupByLibrary.simpleMessage("الشحنة"),
-    "packageStatusName": m2,
-    "packageWasStatusOn": m3,
+    "packageStatusName": m3,
+    "packageWasStatusOn": m4,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "كلمتا المرور غير متطابقتين",
     ),
@@ -391,6 +403,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rewardLogs": MessageLookupByLibrary.simpleMessage("آخر الحركات"),
     "rewardPoint": MessageLookupByLibrary.simpleMessage("نقاط المكافآت"),
     "rewardRedeem": MessageLookupByLibrary.simpleMessage("استبدال النقاط"),
+    "saveAndLogin": MessageLookupByLibrary.simpleMessage("حفظ"),
     "searchByTrxNumber": MessageLookupByLibrary.simpleMessage(
       "ابحث برقم العملية",
     ),
@@ -495,11 +508,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "visit_store": MessageLookupByLibrary.simpleMessage("زيارة المتجر"),
     "waOrder": MessageLookupByLibrary.simpleMessage("اطلب عبر واتساب"),
     "wallet": MessageLookupByLibrary.simpleMessage("المحفظة"),
+    "welcomeToElBazar": MessageLookupByLibrary.simpleMessage(
+      "أهلًا بيك في البازار",
+    ),
     "willExpireIn": MessageLookupByLibrary.simpleMessage("تنتهي خلال"),
     "wishlist": MessageLookupByLibrary.simpleMessage("المفضلة"),
     "withdraw": MessageLookupByLibrary.simpleMessage("سحب الرصيد"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("مبلغ السحب"),
-    "withdrawAmountIn": m4,
+    "withdrawAmountIn": m5,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("سجل السحب"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage("بيانات السحب"),
     "withdrawLimit": MessageLookupByLibrary.simpleMessage("حدود السحب"),

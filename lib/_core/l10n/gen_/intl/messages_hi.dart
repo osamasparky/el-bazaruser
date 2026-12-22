@@ -20,15 +20,15 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'hi';
 
-  static String m0(duration) => "मानक वितरण: ${duration} कार्य दिवस";
+  static String m1(duration) => "मानक वितरण: ${duration} कार्य दिवस";
 
-  static String m1(fieldText) => "दर्ज करें ${fieldText}";
+  static String m2(fieldText) => "दर्ज करें ${fieldText}";
 
-  static String m2(status) => "आपका पैकेज ${status} रहा है।";
+  static String m3(status) => "आपका पैकेज ${status} रहा है।";
 
-  static String m3(status) => "पैकेज ${status} था";
+  static String m4(status) => "पैकेज ${status} था";
 
-  static String m4(currency) => "${currency} में राशि निकालें";
+  static String m5(currency) => "${currency} में राशि निकालें";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -143,7 +143,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "days": MessageLookupByLibrary.simpleMessage("दिन"),
     "deal_of_the_day": MessageLookupByLibrary.simpleMessage("दिन का एक सौदा"),
     "deleted": MessageLookupByLibrary.simpleMessage("हटाए गए"),
-    "deliveryDuration": m0,
+    "deliveryDuration": m1,
     "deposit": MessageLookupByLibrary.simpleMessage("जमा"),
     "depositFailed": MessageLookupByLibrary.simpleMessage("जमा विफल"),
     "depositHistory": MessageLookupByLibrary.simpleMessage("जमा इतिहास"),
@@ -168,7 +168,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "कृपया स्थान सेवा सक्षम करें",
     ),
     "enterEmail": MessageLookupByLibrary.simpleMessage("ईमेल पता दर्ज करें"),
-    "enterFieldName": m1,
+    "enterFieldName": m2,
     "enterOtp": MessageLookupByLibrary.simpleMessage("अपना OTP दर्ज करें"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage(
       "कूपन कोड यहां दर्ज करें",
@@ -336,8 +336,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("मूल राशि"),
     "otp": MessageLookupByLibrary.simpleMessage("एक समय पासवर्ड (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("पैकेट"),
-    "packageStatusName": m2,
-    "packageWasStatusOn": m3,
+    "packageStatusName": m3,
+    "packageWasStatusOn": m4,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "पासवर्ड से मेल नहीं खाती",
     ),
@@ -528,7 +528,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("इच्छा-सूची"),
     "withdraw": MessageLookupByLibrary.simpleMessage("निकालना"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("राशि वापस ले"),
-    "withdrawAmountIn": m4,
+    "withdrawAmountIn": m5,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("इतिहास वापस लेना"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "जानकारी वापस ले लें",

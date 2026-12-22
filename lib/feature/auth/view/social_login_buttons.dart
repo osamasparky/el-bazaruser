@@ -25,8 +25,10 @@ class SocialLoginButtons extends HookConsumerWidget {
                 height: 50,
                 child: OutlinedButton(
                   style: OutlinedButton.styleFrom(
-                    textStyle: context.textTheme.bodyLarge,
+                    textStyle: context.textTheme.titleSmall,
                     foregroundColor: context.colors.onSurface,
+                    backgroundColor: context.colors.surfaceContainerHigh,
+                    side: BorderSide.none,
                     padding: const EdgeInsets.all(10),
                   ),
                   onPressed: () async {
@@ -57,8 +59,10 @@ class SocialLoginButtons extends HookConsumerWidget {
             Expanded(
               child: OutlinedButton(
                 style: OutlinedButton.styleFrom(
-                  textStyle: context.textTheme.bodyLarge,
+                  textStyle: context.textTheme.titleSmall,
                   foregroundColor: context.colors.onSurface,
+                  backgroundColor: context.colors.surfaceContainerHigh,
+                  side: BorderSide.none,
                   padding: const EdgeInsets.all(10),
                 ),
                 onPressed: () async {

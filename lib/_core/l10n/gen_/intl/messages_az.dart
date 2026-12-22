@@ -20,15 +20,15 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'az';
 
-  static String m0(duration) => "Standart çatdırılma: ${duration} iş günləri";
+  static String m1(duration) => "Standart çatdırılma: ${duration} iş günləri";
 
-  static String m1(fieldText) => "${fieldText} daxil edin";
+  static String m2(fieldText) => "${fieldText} daxil edin";
 
-  static String m2(status) => "Paketiniz ${status} oldu.";
+  static String m3(status) => "Paketiniz ${status} oldu.";
 
-  static String m3(status) => "Paket ${status} idi";
+  static String m4(status) => "Paket ${status} idi";
 
-  static String m4(currency) => "${currency} -də məbləği geri çəkin";
+  static String m5(currency) => "${currency} -də məbləği geri çəkin";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -147,7 +147,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Günün sövdələşməsi",
     ),
     "deleted": MessageLookupByLibrary.simpleMessage("Silinmiş"),
-    "deliveryDuration": m0,
+    "deliveryDuration": m1,
     "deposit": MessageLookupByLibrary.simpleMessage("Depozit"),
     "depositFailed": MessageLookupByLibrary.simpleMessage(
       "Depozit uğursuz oldu",
@@ -184,7 +184,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterEmail": MessageLookupByLibrary.simpleMessage(
       "E-poçt ünvanını daxil edin",
     ),
-    "enterFieldName": m1,
+    "enterFieldName": m2,
     "enterOtp": MessageLookupByLibrary.simpleMessage("OTP-ni daxil edin"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage(
       "Burada kupon kodu daxil edin",
@@ -368,8 +368,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("Orijinal miqdar"),
     "otp": MessageLookupByLibrary.simpleMessage("Bir dəfə parol (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Paket"),
-    "packageStatusName": m2,
-    "packageWasStatusOn": m3,
+    "packageStatusName": m3,
+    "packageWasStatusOn": m4,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "Şifrə uyğun gəlmədi",
     ),
@@ -576,7 +576,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "withdrawAmount": MessageLookupByLibrary.simpleMessage(
       "Məbləği geri götürün",
     ),
-    "withdrawAmountIn": m4,
+    "withdrawAmountIn": m5,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Tarixdən çəkin"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Məlumat vermək",

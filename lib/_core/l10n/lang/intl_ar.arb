@@ -359,5 +359,13 @@
   "timerHour": "ساعة",
   "timerMinute": "دقيقة",
   "timerSecond": "ثانية",
-  "getStarted": "ابدأ"
+  "getStarted": "ابدأ",
+  "welcomeToElBazar": "أهلًا بيك في البازار",
+  "browseAsGuest": "تصفح من غير حساب",
+  "forgotHint": "اكتب بريدك الإلكتروني وهنبعتلك كود التأكيد",
+  "codeTitle": "اكتب الكود",
+  "codeSentTo": "بعتنالك كود على {email}",
+  "newPassTitle": "كلمة مرور جديدة",
+  "newPassHint": "اختار كلمة مرور مش مستخدمها في مكان تاني",
+  "saveAndLogin": "حفظ"
 }

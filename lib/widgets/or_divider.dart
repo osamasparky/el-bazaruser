@@ -23,15 +23,15 @@ class OrDivider extends StatelessWidget {
           Expanded(
             child: Container(
               height: thickness,
-              color: context.colors.outline,
+              color: context.colors.surfaceContainerHighest,
               margin: const EdgeInsets.symmetric(horizontal: 20),
             ),
           ),
-          Text(context.tr.or),
+          Text(context.tr.or, style: context.textTheme.bodyMedium!.copyWith(color: context.colors.onSurfaceVariant)),
           Expanded(
             child: Container(
               height: thickness,
-              color: context.colors.outline,
+              color: context.colors.surfaceContainerHighest,
               margin: const EdgeInsets.symmetric(horizontal: 20),
             ),
           )

@@ -20,15 +20,17 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(duration) => "Standard Delivery : ${duration} Working Days";
+  static String m0(email) => "We sent a code to ${email}";
 
-  static String m1(fieldText) => "Enter ${fieldText}";
+  static String m1(duration) => "Standard Delivery : ${duration} Working Days";
 
-  static String m2(status) => "Your package has been ${status}.";
+  static String m2(fieldText) => "Enter ${fieldText}";
 
-  static String m3(status) => "Package was ${status} on";
+  static String m3(status) => "Your package has been ${status}.";
 
-  static String m4(currency) => "Withdraw amount in ${currency}";
+  static String m4(status) => "Package was ${status} on";
+
+  static String m5(currency) => "Withdraw amount in ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -73,6 +75,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "basic_info": MessageLookupByLibrary.simpleMessage("Basic Information"),
     "billing_info": MessageLookupByLibrary.simpleMessage("Billing Info"),
     "brands": MessageLookupByLibrary.simpleMessage("Brands"),
+    "browseAsGuest": MessageLookupByLibrary.simpleMessage(
+      "Browse without an account",
+    ),
     "buy_now": MessageLookupByLibrary.simpleMessage("Buy Now"),
     "campaign": MessageLookupByLibrary.simpleMessage("Campaign"),
     "can_be_empty": MessageLookupByLibrary.simpleMessage(
@@ -105,6 +110,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "claim": MessageLookupByLibrary.simpleMessage("Claim"),
     "close": MessageLookupByLibrary.simpleMessage("Close"),
     "close_ticket": MessageLookupByLibrary.simpleMessage("Close Ticket"),
+    "codeSentTo": m0,
+    "codeTitle": MessageLookupByLibrary.simpleMessage("Enter the code"),
     "complete_payment": MessageLookupByLibrary.simpleMessage(
       "Complete Payment",
     ),
@@ -149,7 +156,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "days": MessageLookupByLibrary.simpleMessage("days"),
     "deal_of_the_day": MessageLookupByLibrary.simpleMessage("Deal of the Day"),
     "deleted": MessageLookupByLibrary.simpleMessage("Deleted"),
-    "deliveryDuration": m0,
+    "deliveryDuration": m1,
     "deposit": MessageLookupByLibrary.simpleMessage("Deposit"),
     "depositFailed": MessageLookupByLibrary.simpleMessage("Deposit Failed"),
     "depositHistory": MessageLookupByLibrary.simpleMessage("Deposit history"),
@@ -176,7 +183,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please enable location service",
     ),
     "enterEmail": MessageLookupByLibrary.simpleMessage("Enter Email address"),
-    "enterFieldName": m1,
+    "enterFieldName": m2,
     "enterOtp": MessageLookupByLibrary.simpleMessage("Enter your otp"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage(
       "Enter coupon code here",
@@ -219,6 +226,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "followed_store": MessageLookupByLibrary.simpleMessage("Followed Store"),
     "followers": MessageLookupByLibrary.simpleMessage("followers"),
     "forgetPass": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
+    "forgotHint": MessageLookupByLibrary.simpleMessage(
+      "Enter your email and we will send you a code",
+    ),
     "free": MessageLookupByLibrary.simpleMessage("Free"),
     "fromRedeeming": MessageLookupByLibrary.simpleMessage(
       "from redeeming this reward.",
@@ -298,6 +308,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "my_order": MessageLookupByLibrary.simpleMessage("My Order"),
     "newChat": MessageLookupByLibrary.simpleMessage("New"),
+    "newPassHint": MessageLookupByLibrary.simpleMessage(
+      "Pick a password you do not use anywhere else",
+    ),
+    "newPassTitle": MessageLookupByLibrary.simpleMessage("New password"),
     "new_arrivals": MessageLookupByLibrary.simpleMessage("New Arrivals"),
     "new_pass": MessageLookupByLibrary.simpleMessage("New password"),
     "next": MessageLookupByLibrary.simpleMessage("Next"),
@@ -343,8 +357,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("Original Amount"),
     "otp": MessageLookupByLibrary.simpleMessage("One time password (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Package"),
-    "packageStatusName": m2,
-    "packageWasStatusOn": m3,
+    "packageStatusName": m3,
+    "packageWasStatusOn": m4,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "Password did not match",
     ),
@@ -419,6 +433,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rewardLogs": MessageLookupByLibrary.simpleMessage("Reward Logs"),
     "rewardPoint": MessageLookupByLibrary.simpleMessage("Reward Point"),
     "rewardRedeem": MessageLookupByLibrary.simpleMessage("Reward Redeem"),
+    "saveAndLogin": MessageLookupByLibrary.simpleMessage("Save"),
     "searchByTrxNumber": MessageLookupByLibrary.simpleMessage(
       "Search by trx number",
     ),
@@ -541,11 +556,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "visit_store": MessageLookupByLibrary.simpleMessage("Visit Store"),
     "waOrder": MessageLookupByLibrary.simpleMessage("Whatsapp Order"),
     "wallet": MessageLookupByLibrary.simpleMessage("Wallet"),
+    "welcomeToElBazar": MessageLookupByLibrary.simpleMessage(
+      "Welcome to El-Bazar",
+    ),
     "willExpireIn": MessageLookupByLibrary.simpleMessage("will expire in"),
     "wishlist": MessageLookupByLibrary.simpleMessage("Wishlist"),
     "withdraw": MessageLookupByLibrary.simpleMessage("Withdraw"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("Withdraw Amount"),
-    "withdrawAmountIn": m4,
+    "withdrawAmountIn": m5,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Withdraw History"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Withdraw Information",

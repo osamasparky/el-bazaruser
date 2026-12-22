@@ -2,7 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:zeina/feature/products/view/local/digital_buy_view.dart';
 import 'package:zeina/feature/products/view/local/digital_product_card_animated.dart';
 import 'package:zeina/main.export.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';

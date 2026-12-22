@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:zeina/feature/reward/repository/reward_repo.dart';
 import 'package:zeina/main.export.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final rewardLogsCtrlProvider = AutoDisposeAsyncNotifierProvider<RewardCtrlNotifier, RewardInfo>(RewardCtrlNotifier.new);
 

@@ -1,5 +1,5 @@
 import 'package:zeina/_core/_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:toastification/toastification.dart';
@@ -148,7 +148,23 @@ class _ToasterLoadingWidget extends HookWidget {
   /// Null is loader
   final ToastificationType? type;
 
-  FlatStyle get style => FlatStyle(type ?? ToastificationType.success);
+  // toastification 3 no longer exposes the old FlatStyle / BuiltInContent
+  // helpers, so the icon, colour and layout are drawn here directly.
+  IconData get _icon => switch (type) {
+        ToastificationType.success => Icons.check_circle_outline_rounded,
+        ToastificationType.info => Icons.info_outline_rounded,
+        ToastificationType.warning => Icons.warning_amber_rounded,
+        ToastificationType.error => Icons.error_outline_rounded,
+        _ => Icons.hourglass_top_rounded,
+      };
+
+  Color _iconColor(BuildContext context) => switch (type) {
+        ToastificationType.success => const Color(0xFF2E7D32),
+        ToastificationType.info => const Color(0xFF1976D2),
+        ToastificationType.warning => const Color(0xFFF57C00),
+        ToastificationType.error => context.colors.error,
+        _ => context.colors.primary,
+      };
 
   @override
   Widget build(BuildContext context) {
@@ -159,35 +175,43 @@ class _ToasterLoadingWidget extends HookWidget {
         borderRadius: Corners.lgBorder,
         boxShadow: highModeShadow,
       ),
-      padding: style.padding(context),
+      padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 8, 12),
       child: Row(
         children: [
-          Icon(
-            type != null ? style.icon(context) : Icons.hourglass_top_rounded,
-            color: type != null ? style.iconColor(context) : context.colors.primary,
-            size: 24,
-          ),
+          Icon(_icon, color: _iconColor(context), size: 24),
           const SizedBox(width: 12),
           Expanded(
-            child: BuiltInContent(
-              style: style,
-              title: Text(msg ?? type?.name.toTitleCase ?? '', maxLines: 2),
-              description: body == null ? null : Text(body!),
-              backgroundColor: context.colors.surface,
-              foregroundColor: context.colors.onSurface,
-              primaryColor: context.colors.primary,
-              showProgressBar: type == null,
-              progressBarWidget: LinearProgressIndicator(
-                minHeight: 2,
-                color: context.colors.primary,
-                backgroundColor: context.colors.surface,
+            child: DefaultTextStyle.merge(
+              style: TextStyle(color: context.colors.onSurface),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    msg ?? type?.name.toTitleCase ?? '',
+                    maxLines: 2,
+                    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
+                  ),
+                  if (body != null) ...[
+                    const SizedBox(height: 4),
+                    Text(body!, style: const TextStyle(fontSize: 12)),
+                  ],
+                  if (type == null) ...[
+                    const SizedBox(height: 8),
+                    LinearProgressIndicator(
+                      minHeight: 2,
+                      color: context.colors.primary,
+                      backgroundColor: context.colors.surface,
+                    ),
+                  ],
+                ],
               ),
             ),
           ),
           const SizedBox(width: 8),
           _ToastCloseButton(
             onCloseTap: onCloseTap,
-            icon: style.closeIcon(context),
+            icon: Icons.close_rounded,
             isLoader: type == null,
           ),
         ],

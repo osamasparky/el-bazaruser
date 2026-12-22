@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
@@ -13,7 +15,7 @@ class PaymentBrowser extends InAppBrowser {
   final String? title;
 
   @override
-  Future<NavigationActionPolicy?>? shouldOverrideUrlLoading(navigationAction) {
+  FutureOr<NavigationActionPolicy?>? shouldOverrideUrlLoading(navigationAction) {
     final uri = navigationAction.request.url!;
 
     return onUrlOverride?.call(uri, close) ??

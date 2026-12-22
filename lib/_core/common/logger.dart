@@ -3,7 +3,7 @@ import 'dart:developer';
 
 import 'package:zeina/locator.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
@@ -152,7 +152,7 @@ class RouteLogger extends TalkerLog {
   AnsiPen get pen => AnsiPen()..xterm(38);
 
   @override
-  String get key => TalkerLogType.route.key;
+  String get key => TalkerKey.route;
 
   @override
   String generateTextMessage({TimeFormat? timeFormat}) {

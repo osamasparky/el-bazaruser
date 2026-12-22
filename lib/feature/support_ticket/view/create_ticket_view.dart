@@ -3,7 +3,7 @@ import 'package:zeina/feature/support_ticket/controller/support_ticket_ctrl.dart
 import 'package:zeina/feature/user_dash/provider/user_dash_provider.dart';
 import 'package:zeina/routes/routes.dart';
 import 'package:zeina/widgets/widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

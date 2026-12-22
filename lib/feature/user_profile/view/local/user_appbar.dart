@@ -2,7 +2,7 @@ import 'package:zeina/_core/_core.dart';
 import 'package:zeina/models/user/user_profile_model.dart';
 import 'package:zeina/routes/go_route_name.dart';
 import 'package:zeina/widgets/widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class UserAppbar extends StatelessWidget {
   const UserAppbar({

@@ -2,7 +2,7 @@ import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/products/providers/product_providers.dart';
 import 'package:zeina/feature/products/view/local/product_card.dart';
 import 'package:zeina/widgets/widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class AllProductShowcase extends ConsumerWidget {

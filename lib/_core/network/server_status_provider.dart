@@ -4,7 +4,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 final connectionProvider = StreamProvider<bool>((ref) async* {
-  yield* InternetConnectionChecker().onStatusChange.map((event) {
+  yield* InternetConnectionChecker.instance.onStatusChange.map((event) {
     return event == InternetConnectionStatus.connected;
   });
 });

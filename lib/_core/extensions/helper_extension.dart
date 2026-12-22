@@ -4,7 +4,7 @@ import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/region_settings/repository/region_repo.dart';
 import 'package:zeina/locator.dart';
 import 'package:zeina/models/settings/region_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

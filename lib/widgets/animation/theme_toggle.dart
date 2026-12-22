@@ -1,6 +1,5 @@
 import 'package:zeina/_core/_core.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rive/rive.dart';
 
 class ThemeToggle extends StatefulWidget {
@@ -18,45 +17,59 @@ class ThemeToggle extends StatefulWidget {
 }
 
 class _ThemeToggleState extends State<ThemeToggle> {
-  StateMachineController? stateController;
-  Artboard? artboard2;
-  SMITrigger? trigger;
+  File? _file;
+  RiveWidgetController? _controller;
+  TriggerInput? _trigger;
 
   @override
   void initState() {
     super.initState();
-    rootBundle.load('assets/rive/theme.riv').then(
-      (data) {
-        final file = RiveFile.import(data);
-        final artboard = file.mainArtboard;
-
-        stateController = StateMachineController.fromArtboard(artboard, "theme");
-        artboard.addController(stateController!);
-        trigger = stateController!.findSMI('toggleTheme');
-
-        trigger = stateController!.inputs.toList()[1] as SMITrigger;
-        if (context.isDark) {
-          trigger!.fire();
-        }
-        setState(() {
-          artboard2 = artboard;
-        });
-      },
-    );
+    _load();
   }
 
-  void toggle() => setState(() => trigger!.fire());
+  Future<void> _load() async {
+    final file = await File.asset('assets/rive/theme.riv', riveFactory: Factory.rive);
+    if (file == null) return;
+    if (!mounted) {
+      file.dispose();
+      return;
+    }
+    final controller = RiveWidgetController(
+      file,
+      stateMachineSelector: StateMachineSelector.byName('theme'),
+    );
+    final sm = controller.stateMachine;
+    // ignore: deprecated_member_use
+    final trigger = sm.trigger('toggleTheme') ?? (sm.inputAt(1) as TriggerInput?);
+    if (context.isDark) trigger?.fire();
+    setState(() {
+      _file = file;
+      _controller = controller;
+      _trigger = trigger;
+    });
+  }
+
+  @override
+  void dispose() {
+    _trigger?.dispose();
+    _controller?.dispose();
+    _file?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    final controller = _controller;
     return SizedBox.square(
       dimension: widget.size,
       child: GestureDetector(
         onTap: () {
           widget.onTap();
-          toggle();
+          _trigger?.fire();
         },
-        child: artboard2 == null ? const Icon(Icons.light_mode_rounded) : Rive(artboard: artboard2!),
+        child: controller == null
+            ? const Icon(Icons.light_mode_rounded)
+            : RiveWidget(controller: controller),
       ),
     );
   }

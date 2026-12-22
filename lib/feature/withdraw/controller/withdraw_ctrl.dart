@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:zeina/feature/user_dash/controller/dash_ctrl.dart';
 import 'package:zeina/feature/withdraw/repository/withdraw_repo.dart';
 import 'package:zeina/main.export.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 final withdrawMethodsProvider = FutureProvider.autoDispose<List<WithdrawMethod>>((ref) async {
   final data = await ref.read(withdrawRepoProvider).getMethods();

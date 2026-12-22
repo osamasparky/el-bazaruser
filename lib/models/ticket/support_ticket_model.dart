@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/models/models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SupportTicketList {
   SupportTicketList({

@@ -1,7 +1,7 @@
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/models/models.dart';
 import 'package:zeina/widgets/count_down_timer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class FlashTimeCounter extends ConsumerWidget {

@@ -1,7 +1,7 @@
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/home/view/home_init_page.dart';
 import 'package:zeina/feature/on_board/controller/onboard_ctrl.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

@@ -4,11 +4,10 @@ import 'package:zeina/feature/settings/controller/settings_ctrl.dart';
 import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/routes/routes.dart';
 import 'package:zeina/widgets/widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 class ContactUsView extends HookConsumerWidget {
   const ContactUsView({super.key});
@@ -102,7 +101,7 @@ class ContactUsView extends HookConsumerWidget {
                   itemBuilder: (BuildContext context, int index) {
                     final icon = config.socialContacts[index];
 
-                    final iconData = MdiIcons.fromString(icon.name) ?? MdiIcons.web;
+                    final iconData = _socialIcon(icon.name);
 
                     return InkWell(
                       onTap: () => URLHelper.url(icon.url),
@@ -268,3 +267,21 @@ class ContactInfoCard extends StatelessWidget {
     );
   }
 }
+
+/// Built-in Material icons for the social networks the backend sends;
+/// networks without a Material logo fall back to a globe.
+IconData _socialIcon(String name) => switch (name.toLowerCase()) {
+      'facebook' => Icons.facebook,
+      'whatsapp' => Icons.chat,
+      'telegram' => Icons.telegram,
+      'tiktok' => Icons.tiktok,
+      'snapchat' => Icons.snapchat,
+      'discord' => Icons.discord,
+      'reddit' => Icons.reddit,
+      'google' => Icons.g_mobiledata,
+      'linkedin' => Icons.work,
+      'instagram' => Icons.camera_alt,
+      'youtube' => Icons.play_circle,
+      'email' || 'gmail' => Icons.email,
+      _ => Icons.public,
+    };

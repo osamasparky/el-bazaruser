@@ -4,7 +4,7 @@ import 'package:zeina/routes/routes.dart';
 import 'package:zeina/widgets/app_bar.dart';
 import 'package:zeina/widgets/app_image.dart';
 import 'package:zeina/widgets/buttons/square_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

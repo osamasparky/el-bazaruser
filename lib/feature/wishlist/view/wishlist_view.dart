@@ -4,7 +4,7 @@ import 'package:zeina/feature/wishlist/controller/wishlist_ctrl.dart';
 import 'package:zeina/feature/wishlist/view/wishlist_tile.dart';
 import 'package:zeina/routes/routes.dart';
 import 'package:zeina/widgets/widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

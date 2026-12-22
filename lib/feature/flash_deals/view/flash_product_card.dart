@@ -2,7 +2,7 @@ import 'package:zeina/_core/_core.dart';
 import 'package:zeina/models/product/product_models.dart';
 import 'package:zeina/routes/go_route_name.dart';
 import 'package:zeina/widgets/app_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hold_on_pop/hold_on_pop.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

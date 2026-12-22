@@ -1,7 +1,7 @@
 import 'package:zeina/feature/deposit/controller/deposit_ctrl.dart';
 import 'package:zeina/feature/deposit/view/local/deposite_appbar.dart';
 import 'package:zeina/main.export.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DepositView extends HookConsumerWidget {
   const DepositView({super.key});

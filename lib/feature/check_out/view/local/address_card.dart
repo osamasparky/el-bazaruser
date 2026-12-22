@@ -2,7 +2,7 @@ import 'package:zeina/feature/address/controller/address_ctrl.dart';
 import 'package:zeina/feature/check_out/controller/checkout_ctrl.dart';
 import 'package:zeina/main.export.dart';
 import 'package:zeina/routes/go_route_name.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 class AddressCard extends StatelessWidget {

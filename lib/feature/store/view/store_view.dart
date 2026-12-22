@@ -5,7 +5,7 @@ import 'package:zeina/feature/store/view/local/store_loader.dart';
 import 'package:zeina/feature/user_dash/provider/user_dash_provider.dart';
 import 'package:zeina/main.export.dart';
 import 'package:zeina/routes/routes.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 

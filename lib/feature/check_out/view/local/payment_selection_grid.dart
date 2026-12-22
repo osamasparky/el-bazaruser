@@ -1,6 +1,6 @@
 import 'package:zeina/feature/check_out/view/local/method_selector_card.dart';
 import 'package:zeina/main.export.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class PaymentSelectionGrid extends ConsumerWidget {
   const PaymentSelectionGrid({

@@ -9,7 +9,6 @@ export 'common/fire_msg/on_device_notification.dart';
 export 'common/helper.dart';
 export 'common/local_storage.dart';
 export 'common/logger.dart';
-export 'common/rive_utils.dart';
 export 'common/shared_pref_provider.dart';
 export 'common/toast.dart';
 export 'extensions/context_extension.dart';

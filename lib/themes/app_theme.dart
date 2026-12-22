@@ -2,7 +2,7 @@ import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/themes/colors_scheme.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -70,7 +70,7 @@ class _ThemeFlex {
     return FlexSubThemesData(
       blendOnLevel: isLight ? 10 : 20,
       blendOnColors: isLight ? false : true,
-      useTextTheme: true,
+      useMaterial3Typography: true,
       useM2StyleDividerInM3: true,
       thinBorderWidth: 0.5,
       splashType: FlexSplashType.inkSparkle,

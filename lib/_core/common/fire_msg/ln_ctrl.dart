@@ -20,17 +20,12 @@ class LNService {
 
     final settings = InitializationSettings(
       android: const AndroidInitializationSettings("@mipmap/launcher_icon"),
-      iOS: DarwinInitializationSettings(
-        onDidReceiveLocalNotification: (id, title, body, payload) {
-          if (payload == null) return;
-          final data = json.decode(payload);
-          OnDeviceNotification.openPageFromLN(data);
-        },
-      ),
+      // iOS 10+ delivers taps through onDidReceiveNotificationResponse below.
+      iOS: const DarwinInitializationSettings(),
     );
 
-    _nPlugin.initialize(
-      settings,
+    await _nPlugin.initialize(
+      settings: settings,
       onDidReceiveNotificationResponse: (details) {
         if (details.payload == null) return;
         final data = json.decode(details.payload!);
@@ -56,10 +51,10 @@ class LNService {
       );
 
       await _nPlugin.show(
-        id,
-        message.notification?.title,
-        message.notification?.body,
-        details,
+        id: id,
+        title: message.notification?.title,
+        body: message.notification?.body,
+        notificationDetails: details,
         payload: json.encode(message.data),
       );
     } catch (e, s) {

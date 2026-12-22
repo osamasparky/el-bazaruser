@@ -1,6 +1,6 @@
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/chat_with_seller/controller/seller_file_downloder.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_parsed_text/flutter_parsed_text.dart';
 import 'package:gap/gap.dart';

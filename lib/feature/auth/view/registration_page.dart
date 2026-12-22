@@ -7,7 +7,7 @@ import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/routes/routes.dart';
 import 'package:zeina/widgets/widgets.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';

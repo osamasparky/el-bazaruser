@@ -5,7 +5,7 @@ import 'package:zeina/feature/check_out/repository/checkout_repo.dart';
 import 'package:zeina/feature/payment/payment_gateway/payment_gateway.dart';
 import 'package:zeina/models/models.dart';
 import 'package:zeina/routes/routes.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/widgets.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:url_launcher/url_launcher_string.dart';

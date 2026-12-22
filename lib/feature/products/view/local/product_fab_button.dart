@@ -3,9 +3,8 @@ import 'package:zeina/feature/cart/controller/carts_ctrl.dart';
 import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/feature/user_dash/provider/user_dash_provider.dart';
 import 'package:zeina/main.export.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ProductFabButton extends HookConsumerWidget {
@@ -128,7 +127,7 @@ class ProductFabButton extends HookConsumerWidget {
                     foregroundColor: const Color.fromARGB(255, 96, 255, 115),
                   ),
                   onPressed: enableCart ? () => orderViaWhatsapp() : null,
-                  icon: Icon(MdiIcons.whatsapp),
+                  icon: const Icon(Icons.chat),
                   child: Text(
                     context.tr.waOrder,
                     textAlign: TextAlign.center,

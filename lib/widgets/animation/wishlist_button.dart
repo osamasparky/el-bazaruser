@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:rive/rive.dart';
 
 class WishlistButton extends StatefulWidget {
@@ -19,46 +18,64 @@ class WishlistButton extends StatefulWidget {
 }
 
 class _WishlistButtonState extends State<WishlistButton> {
-  Artboard? riveArtboard;
-  SMIInput<bool>? pressInput;
+  File? _file;
+  RiveWidgetController? _controller;
+  BooleanInput? _pressInput;
 
   @override
   void initState() {
     super.initState();
-    rootBundle.load('assets/rive/favorite.riv').then(
-      (data) async {
-        final file = RiveFile.import(data);
+    _load();
+  }
 
-        final artboard = file.artboardByName('favorite V2');
-        if (artboard == null) return '';
+  Future<void> _load() async {
+    final file = await File.asset('assets/rive/favorite.riv', riveFactory: Factory.rive);
+    if (file == null) return;
+    if (!mounted) {
+      file.dispose();
+      return;
+    }
+    final RiveWidgetController controller;
+    try {
+      controller = RiveWidgetController(
+        file,
+        artboardSelector: ArtboardSelector.byName('favorite V2'),
+        stateMachineSelector: StateMachineSelector.byName('State Machine 1'),
+      );
+    } catch (_) {
+      file.dispose();
+      return;
+    }
+    setState(() {
+      _file = file;
+      _controller = controller;
+      // ignore: deprecated_member_use
+      _pressInput = controller.stateMachine.boolean('status');
+    });
+  }
 
-        final controller =
-            StateMachineController.fromArtboard(artboard, 'State Machine 1');
-
-        if (controller == null) return '';
-
-        artboard.addController(controller);
-
-        setState(() {
-          pressInput = controller.findInput('status');
-          riveArtboard = artboard;
-        });
-      },
-    );
+  @override
+  void dispose() {
+    _pressInput?.dispose();
+    _controller?.dispose();
+    _file?.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final controller = _controller;
     return SizedBox.square(
       dimension: widget.buttonDimension,
       child: GestureDetector(
         onTap: () {
           widget.onButtonTap();
-          setState(() => pressInput!.change(!pressInput!.value));
+          final input = _pressInput;
+          if (input != null) input.value = !input.value;
         },
-        child: riveArtboard == null
+        child: controller == null
             ? const Icon(Icons.favorite_rounded)
-            : Rive(artboard: riveArtboard!),
+            : RiveWidget(controller: controller),
       ),
     );
   }

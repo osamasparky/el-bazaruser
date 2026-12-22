@@ -1,7 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/models/models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum DepositStatus {
   pending(1),

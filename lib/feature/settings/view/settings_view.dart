@@ -2,10 +2,9 @@ import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/settings/controller/settings_ctrl.dart';
 import 'package:zeina/routes/routes.dart';
 import 'package:zeina/widgets/widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 class SettingsView extends ConsumerWidget {
   const SettingsView({super.key});
@@ -36,7 +35,7 @@ class SettingsView extends ConsumerWidget {
                         onTap: () {
                           RouteNames.region.goNamed(context);
                         },
-                        leading: Icon(MdiIcons.translate),
+                        leading: const Icon(Icons.translate),
                         title: Text(context.tr.language_and_currency),
                       ),
                       ...config.extraPages.map(

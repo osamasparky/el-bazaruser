@@ -4,7 +4,7 @@ import 'package:zeina/feature/user_dash/provider/user_dash_provider.dart';
 import 'package:zeina/feature/withdraw/controller/withdraw_ctrl.dart';
 import 'package:zeina/feature/withdraw/view/local/withdraw_confirm_dialog.dart';
 import 'package:zeina/main.export.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_html/flutter_html.dart';

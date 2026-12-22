@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:zeina/main.export.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:geocoding/geocoding.dart' as geo;
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';
@@ -74,7 +74,7 @@ class AddressMapViewState extends State<AddressMapView> {
 
   getAddressString(LatLng latlng) async {
     final LatLng(:latitude, :longitude) = latlng;
-    final place = await geo.placemarkFromCoordinates(latitude, longitude);
+    final place = await geo.Geocoding().placemarkFromCoordinates(latitude, longitude);
 
     final loc = place.firstOrNull;
 
@@ -86,10 +86,10 @@ class AddressMapViewState extends State<AddressMapView> {
   }
 
   Future<void> searchAddress() async {
-    final place = await geo.locationFromAddress(txCtrl.text);
+    final place = await geo.Geocoding().locationFromAddress(txCtrl.text);
     final loc = place.firstOrNull;
     if (loc == null) return;
-    Logger.json(place.map((e) => e.toJson()).toList());
+    Logger.json(place.map((e) => {'lat': e.latitude, 'lng': e.longitude}).toList());
     current = LatLng(loc.latitude, loc.longitude);
     setState(() {});
     await animateToCurrent();

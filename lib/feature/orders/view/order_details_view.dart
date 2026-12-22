@@ -7,7 +7,7 @@ import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/feature/user_dash/provider/user_dash_provider.dart';
 import 'package:zeina/main.export.dart';
 import 'package:zeina/routes/go_route_name.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 

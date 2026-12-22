@@ -1,7 +1,7 @@
 import 'package:zeina/feature/user_dash/controller/dash_ctrl.dart';
 import 'package:zeina/feature/wallet/controller/transactions_ctrl.dart';
 import 'package:zeina/main.export.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'local/wallet_appbar.dart';
 

@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:zeina/_core/_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class NoInternetPage extends HookConsumerWidget {

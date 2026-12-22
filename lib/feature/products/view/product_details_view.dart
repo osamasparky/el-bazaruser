@@ -6,7 +6,7 @@ import 'package:zeina/feature/products/controller/product_ctrl.dart';
 import 'package:zeina/feature/products/view/local/digital_buy_view.dart';
 import 'package:zeina/main.export.dart';
 import 'package:zeina/routes/routes.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:go_router/go_router.dart';

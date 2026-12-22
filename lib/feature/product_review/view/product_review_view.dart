@@ -3,7 +3,7 @@ import 'package:zeina/feature/product_review/controller/product_review_ctrl.dart
 import 'package:zeina/models/models.dart';
 import 'package:zeina/models/product/rating.dart';
 import 'package:zeina/widgets/widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

@@ -8,7 +8,7 @@ import 'package:zeina/feature/user_dash/controller/dash_ctrl.dart';
 import 'package:zeina/feature/user_dash/provider/user_dash_provider.dart';
 import 'package:zeina/feature/user_dash/repository/dash_repo.dart';
 import 'package:zeina/models/models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 final cartCtrlProvider = AsyncNotifierProvider<CartCtrl, PagedItem<CartData>>(CartCtrl.new);

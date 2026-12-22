@@ -1,6 +1,6 @@
 import 'package:zeina/feature/wallet/controller/transactions_ctrl.dart';
 import 'package:zeina/main.export.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../../routes/go_route_name.dart';

@@ -1,6 +1,6 @@
 import 'package:zeina/models/settings/payment_model.dart';
 import 'package:zeina/widgets/widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class PaymentMethodCard extends ConsumerWidget {

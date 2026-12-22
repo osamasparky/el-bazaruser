@@ -1,7 +1,7 @@
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/flash_deals/view/flash_product_card.dart';
 import 'package:zeina/models/product/product_models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

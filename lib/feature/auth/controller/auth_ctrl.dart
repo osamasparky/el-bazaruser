@@ -10,7 +10,7 @@ import 'package:zeina/feature/user_dash/controller/dash_ctrl.dart';
 import 'package:zeina/feature/user_dash/provider/user_dash_provider.dart';
 import 'package:zeina/models/auth/auth_model.dart';
 import 'package:zeina/models/base/api_res_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -139,25 +139,34 @@ class AuthCtrlNotifier extends Notifier<bool> {
     return await _etherFold(res);
   }
 
+  static bool _googleInitialized = false;
+
   Future<void> googleLogin(BuildContext context) async {
     try {
       final sCID = ref.read(
         settingsProvider.select((x) => x?.settings.googleOAuth?.gClientId),
       );
-      final googleSignIn = GoogleSignIn(
-        clientId: Platform.isIOS ? clientIdIOS : null,
-        serverClientId: Platform.isIOS ? sCID : null,
-      );
+      // google_sign_in 7: one shared instance, initialised once per app run.
+      final googleSignIn = GoogleSignIn.instance;
+      if (!_googleInitialized) {
+        await googleSignIn.initialize(
+          clientId: Platform.isIOS ? clientIdIOS : null,
+          // Android (Credential Manager) also needs the web client id.
+          serverClientId: (sCID?.isNotEmpty ?? false) ? sCID : null,
+        );
+        _googleInitialized = true;
+      }
 
-      final googleAccount = await googleSignIn.signIn();
-
-      if (googleAccount == null) {
-        Toaster.showError(context.tr.something_went_wrong);
+      final GoogleSignInAccount googleAccount;
+      try {
+        googleAccount = await googleSignIn.authenticate();
+      } on GoogleSignInException catch (e) {
+        if (e.code != GoogleSignInExceptionCode.canceled && context.mounted) {
+          Toaster.showError(context.tr.something_went_wrong);
+        }
         state = false;
         return;
       }
-
-      await googleAccount.authentication;
 
       final res = await _repo.login(
         email: googleAccount.email,
@@ -211,8 +220,8 @@ class AuthCtrlNotifier extends Notifier<bool> {
   }
 
   Future<void> _googleLogOut() async {
-    final googleSignIn = GoogleSignIn();
-    await googleSignIn.signOut();
+    if (!_googleInitialized) return;
+    await GoogleSignIn.instance.signOut();
   }
 
   Future<void> _fbLogOut() async {

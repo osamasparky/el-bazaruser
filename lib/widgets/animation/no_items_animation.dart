@@ -1,5 +1,5 @@
 import 'package:zeina/_core/_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class NoItemsAnimation extends StatelessWidget {
   const NoItemsAnimation({super.key, this.hight = 250, this.style, this.title});

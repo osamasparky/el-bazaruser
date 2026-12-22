@@ -5,7 +5,7 @@ import 'package:zeina/feature/settings/controller/settings_ctrl.dart';
 import 'package:zeina/routes/routes.dart';
 import 'package:zeina/widgets/app_image.dart';
 import 'package:zeina/widgets/error_loading.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class OnBoardPage extends HookConsumerWidget {

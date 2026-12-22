@@ -4,7 +4,7 @@ import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/product_review/repository/product_review_repo.dart';
 import 'package:zeina/feature/products/controller/product_ctrl.dart';
 import 'package:zeina/models/models.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 

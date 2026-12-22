@@ -4,7 +4,7 @@ import 'package:zeina/feature/campaign/view/local/campaign_loader.dart';
 import 'package:zeina/feature/campaign/view/local/campaign_tile.dart';
 import 'package:zeina/models/base/paged_item.dart';
 import 'package:zeina/widgets/widgets.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class CampaignsView extends ConsumerWidget {

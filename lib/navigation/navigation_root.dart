@@ -30,6 +30,8 @@ class NavigationRoot extends HookConsumerWidget {
     final showDrawer = useState(false);
 
     final duration = 250.ms;
+    // In Arabic (RTL) the menu sits on the right, so the page slides left.
+    final dir = Directionality.of(context) == TextDirection.rtl ? -1.0 : 1.0;
     const curve = Curves.easeInOutCubic;
 
     useEffect(() {
@@ -91,7 +93,7 @@ class NavigationRoot extends HookConsumerWidget {
                     color: context.isLight
                         ? const Color.fromRGBO(0, 0, 0, 0.18)
                         : context.colors.secondaryContainer.withOpacity(0.1),
-                    offset: const Offset(-3, -10),
+                    offset: Offset(-3 * dir, -10),
                   ),
                   duration: duration,
                   curve: curve,
@@ -99,14 +101,14 @@ class NavigationRoot extends HookConsumerWidget {
                 .move(
                   begin: Offset.zero,
                   end: Offset(
-                    context.onMobile ? context.width * .8 : context.width * .5,
+                    dir * (context.onMobile ? context.width * .8 : context.width * .5),
                     context.onMobile ? context.height * .2 : context.height * .1,
                   ),
                   duration: duration,
                   curve: curve,
                 )
                 .scaleXY(begin: 1, end: .9, duration: duration, curve: curve)
-                .rotate(begin: 0, end: .03, duration: duration, curve: curve),
+                .rotate(begin: 0, end: .03 * dir, duration: duration, curve: curve),
           ),
         ],
       ),

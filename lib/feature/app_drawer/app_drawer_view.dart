@@ -96,7 +96,7 @@ class KDrawerMenu extends HookConsumerWidget {
                     child: Padding(
                       padding: defaultPadding,
                       child: Text(
-                        '${tr.hello},',
+                        tr.hello,
                         style: context.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w500),
                       ),
                     ),

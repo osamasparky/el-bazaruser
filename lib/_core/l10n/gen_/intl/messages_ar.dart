@@ -203,6 +203,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "full_details": MessageLookupByLibrary.simpleMessage("كل التفاصيل"),
     "full_name": MessageLookupByLibrary.simpleMessage("الاسم"),
+    "getStarted": MessageLookupByLibrary.simpleMessage("ابدأ"),
     "get_in_touch": MessageLookupByLibrary.simpleMessage("تواصل معنا"),
     "google": MessageLookupByLibrary.simpleMessage("جوجل"),
     "grantLocPermission": MessageLookupByLibrary.simpleMessage(

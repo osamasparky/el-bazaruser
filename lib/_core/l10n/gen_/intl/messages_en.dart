@@ -225,6 +225,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "full_details": MessageLookupByLibrary.simpleMessage("Full Details"),
     "full_name": MessageLookupByLibrary.simpleMessage("Name"),
+    "getStarted": MessageLookupByLibrary.simpleMessage("Get started"),
     "get_in_touch": MessageLookupByLibrary.simpleMessage("Get In Touch"),
     "google": MessageLookupByLibrary.simpleMessage("Google"),
     "grantLocPermission": MessageLookupByLibrary.simpleMessage(

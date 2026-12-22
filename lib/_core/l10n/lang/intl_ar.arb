@@ -358,5 +358,6 @@
   "timerDay": "يوم",
   "timerHour": "ساعة",
   "timerMinute": "دقيقة",
-  "timerSecond": "ثانية"
+  "timerSecond": "ثانية",
+  "getStarted": "ابدأ"
 }

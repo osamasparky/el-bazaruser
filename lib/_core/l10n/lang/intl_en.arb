@@ -358,5 +358,6 @@
   "timerDay": "Day",
   "timerHour": "Hr",
   "timerMinute": "Min",
-  "timerSecond": "Sec"
+  "timerSecond": "Sec",
+  "getStarted": "Get started"
 }

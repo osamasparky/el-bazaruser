@@ -2808,6 +2808,11 @@ class TR {
   String get timerSecond {
     return Intl.message('Sec', name: 'timerSecond', desc: '', args: []);
   }
+
+  /// `Get started`
+  String get getStarted {
+    return Intl.message('Get started', name: 'getStarted', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

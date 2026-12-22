@@ -23,13 +23,13 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m1(duration) =>
       "Giao hàng tiêu chuẩn: ${duration} ngày làm việc";
 
-  static String m2(fieldText) => "Enter ${fieldText}";
+  static String m3(fieldText) => "Enter ${fieldText}";
 
-  static String m3(status) => "Gói của bạn đã được ${status}.";
+  static String m4(status) => "Gói của bạn đã được ${status}.";
 
-  static String m4(status) => "Gói là ${status} trên";
+  static String m5(status) => "Gói là ${status} trên";
 
-  static String m5(currency) => "Rút số tiền trong ${currency}";
+  static String m6(currency) => "Rút số tiền trong ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -189,7 +189,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Vui lòng bật Dịch vụ Vị trí",
     ),
     "enterEmail": MessageLookupByLibrary.simpleMessage("Nhập địa chỉ email"),
-    "enterFieldName": m2,
+    "enterFieldName": m3,
     "enterOtp": MessageLookupByLibrary.simpleMessage("Nhập OTP của bạn"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage(
       "Nhập mã phiếu giảm giá tại đây",
@@ -369,8 +369,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("Số tiền ban đầu"),
     "otp": MessageLookupByLibrary.simpleMessage("Mật khẩu một lần (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Bưu kiện"),
-    "packageStatusName": m3,
-    "packageWasStatusOn": m4,
+    "packageStatusName": m4,
+    "packageWasStatusOn": m5,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "Mật khẩu không khớp",
     ),
@@ -597,7 +597,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("Danh sách mong muốn"),
     "withdraw": MessageLookupByLibrary.simpleMessage("Rút"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("Rút tiền"),
-    "withdrawAmountIn": m5,
+    "withdrawAmountIn": m6,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Rút tiền lịch sử"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Rút thông tin",

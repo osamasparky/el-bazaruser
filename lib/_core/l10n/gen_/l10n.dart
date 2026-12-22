@@ -2888,6 +2888,26 @@ class TR {
   String get saveAndLogin {
     return Intl.message('Save', name: 'saveAndLogin', desc: '', args: []);
   }
+
+  /// `{percent}% off`
+  String discountPercent(Object percent) {
+    return Intl.message(
+      '$percent% off',
+      name: 'discountPercent',
+      desc: '',
+      args: [percent],
+    );
+  }
+
+  /// `Search products or stores`
+  String get searchProductOrStore {
+    return Intl.message(
+      'Search products or stores',
+      name: 'searchProductOrStore',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

@@ -22,13 +22,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(duration) => "Pengiriman Standar: ${duration} Hari Kerja";
 
-  static String m2(fieldText) => "Masukkan ${fieldText}";
+  static String m3(fieldText) => "Masukkan ${fieldText}";
 
-  static String m3(status) => "Paket Anda adalah ${status}.";
+  static String m4(status) => "Paket Anda adalah ${status}.";
 
-  static String m4(status) => "Paket adalah ${status} on";
+  static String m5(status) => "Paket adalah ${status} on";
 
-  static String m5(currency) => "Jumlah penarikan dalam ${currency}";
+  static String m6(currency) => "Jumlah penarikan dalam ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -182,7 +182,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Harap Aktifkan Layanan Lokasi",
     ),
     "enterEmail": MessageLookupByLibrary.simpleMessage("Masukkan alamat email"),
-    "enterFieldName": m2,
+    "enterFieldName": m3,
     "enterOtp": MessageLookupByLibrary.simpleMessage("Masukkan OTP Anda"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage(
       "Masukkan kode kupon di sini",
@@ -362,8 +362,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("Jumlah asli"),
     "otp": MessageLookupByLibrary.simpleMessage("Kata sandi One Time (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Kemasan"),
-    "packageStatusName": m3,
-    "packageWasStatusOn": m4,
+    "packageStatusName": m4,
+    "packageWasStatusOn": m5,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "Kata sandi tidak cocok",
     ),
@@ -570,7 +570,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("Daftar Keinginan"),
     "withdraw": MessageLookupByLibrary.simpleMessage("Menarik"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("Jumlah penarikan"),
-    "withdrawAmountIn": m5,
+    "withdrawAmountIn": m6,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Menarik sejarah"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Menarik informasi",

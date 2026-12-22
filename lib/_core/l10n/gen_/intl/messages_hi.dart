@@ -22,13 +22,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(duration) => "मानक वितरण: ${duration} कार्य दिवस";
 
-  static String m2(fieldText) => "दर्ज करें ${fieldText}";
+  static String m3(fieldText) => "दर्ज करें ${fieldText}";
 
-  static String m3(status) => "आपका पैकेज ${status} रहा है।";
+  static String m4(status) => "आपका पैकेज ${status} रहा है।";
 
-  static String m4(status) => "पैकेज ${status} था";
+  static String m5(status) => "पैकेज ${status} था";
 
-  static String m5(currency) => "${currency} में राशि निकालें";
+  static String m6(currency) => "${currency} में राशि निकालें";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -168,7 +168,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "कृपया स्थान सेवा सक्षम करें",
     ),
     "enterEmail": MessageLookupByLibrary.simpleMessage("ईमेल पता दर्ज करें"),
-    "enterFieldName": m2,
+    "enterFieldName": m3,
     "enterOtp": MessageLookupByLibrary.simpleMessage("अपना OTP दर्ज करें"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage(
       "कूपन कोड यहां दर्ज करें",
@@ -336,8 +336,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("मूल राशि"),
     "otp": MessageLookupByLibrary.simpleMessage("एक समय पासवर्ड (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("पैकेट"),
-    "packageStatusName": m3,
-    "packageWasStatusOn": m4,
+    "packageStatusName": m4,
+    "packageWasStatusOn": m5,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "पासवर्ड से मेल नहीं खाती",
     ),
@@ -528,7 +528,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("इच्छा-सूची"),
     "withdraw": MessageLookupByLibrary.simpleMessage("निकालना"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("राशि वापस ले"),
-    "withdrawAmountIn": m5,
+    "withdrawAmountIn": m6,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("इतिहास वापस लेना"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "जानकारी वापस ले लें",

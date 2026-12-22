@@ -22,13 +22,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(duration) => "Standart çatdırılma: ${duration} iş günləri";
 
-  static String m2(fieldText) => "${fieldText} daxil edin";
+  static String m3(fieldText) => "${fieldText} daxil edin";
 
-  static String m3(status) => "Paketiniz ${status} oldu.";
+  static String m4(status) => "Paketiniz ${status} oldu.";
 
-  static String m4(status) => "Paket ${status} idi";
+  static String m5(status) => "Paket ${status} idi";
 
-  static String m5(currency) => "${currency} -də məbləği geri çəkin";
+  static String m6(currency) => "${currency} -də məbləği geri çəkin";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -184,7 +184,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterEmail": MessageLookupByLibrary.simpleMessage(
       "E-poçt ünvanını daxil edin",
     ),
-    "enterFieldName": m2,
+    "enterFieldName": m3,
     "enterOtp": MessageLookupByLibrary.simpleMessage("OTP-ni daxil edin"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage(
       "Burada kupon kodu daxil edin",
@@ -368,8 +368,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("Orijinal miqdar"),
     "otp": MessageLookupByLibrary.simpleMessage("Bir dəfə parol (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Paket"),
-    "packageStatusName": m3,
-    "packageWasStatusOn": m4,
+    "packageStatusName": m4,
+    "packageWasStatusOn": m5,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "Şifrə uyğun gəlmədi",
     ),
@@ -576,7 +576,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "withdrawAmount": MessageLookupByLibrary.simpleMessage(
       "Məbləği geri götürün",
     ),
-    "withdrawAmountIn": m5,
+    "withdrawAmountIn": m6,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Tarixdən çəkin"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Məlumat vermək",

@@ -22,13 +22,13 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(duration) => "স্ট্যান্ডার্ড ডেলিভারি: ${duration} কার্যদিবস";
 
-  static String m2(fieldText) => "${fieldText} প্রবেশ করান";
+  static String m3(fieldText) => "${fieldText} প্রবেশ করান";
 
-  static String m3(status) => "আপনার প্যাকেজটি ${status} হয়েছে";
+  static String m4(status) => "আপনার প্যাকেজটি ${status} হয়েছে";
 
-  static String m4(status) => "প্যাকেজ ছিল ${status} চালু";
+  static String m5(status) => "প্যাকেজ ছিল ${status} চালু";
 
-  static String m5(currency) => "${currency} in এ এমাউন্ট উইথড্র করুন";
+  static String m6(currency) => "${currency} in এ এমাউন্ট উইথড্র করুন";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -178,7 +178,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "দয়া করে অবস্থান পরিষেবা সক্ষম করুন",
     ),
     "enterEmail": MessageLookupByLibrary.simpleMessage("ইমেল ঠিকানা লিখুন"),
-    "enterFieldName": m2,
+    "enterFieldName": m3,
     "enterOtp": MessageLookupByLibrary.simpleMessage("আপনার ওটিপি লিখুন"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage(
       "এখানে কুপন কোড প্রবেশ করুন",
@@ -352,8 +352,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("মূল এমাউন্ট"),
     "otp": MessageLookupByLibrary.simpleMessage("এক সময়ের পাসওয়ার্ড (ওটিপি)"),
     "package": MessageLookupByLibrary.simpleMessage("প্যাকেজ"),
-    "packageStatusName": m3,
-    "packageWasStatusOn": m4,
+    "packageStatusName": m4,
+    "packageWasStatusOn": m5,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "পাসওয়ার্ড মেলে না",
     ),
@@ -568,7 +568,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("ইচ্ছার তালিকা"),
     "withdraw": MessageLookupByLibrary.simpleMessage("প্রত্যাহার"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("উইথড্র এমাউন্ট"),
-    "withdrawAmountIn": m5,
+    "withdrawAmountIn": m6,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage(
       "ইতিহাস প্রত্যাহার",
     ),

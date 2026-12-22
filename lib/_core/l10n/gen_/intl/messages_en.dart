@@ -24,13 +24,15 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m1(duration) => "Standard Delivery : ${duration} Working Days";
 
-  static String m2(fieldText) => "Enter ${fieldText}";
+  static String m2(percent) => "${percent}% off";
 
-  static String m3(status) => "Your package has been ${status}.";
+  static String m3(fieldText) => "Enter ${fieldText}";
 
-  static String m4(status) => "Package was ${status} on";
+  static String m4(status) => "Your package has been ${status}.";
 
-  static String m5(currency) => "Withdraw amount in ${currency}";
+  static String m5(status) => "Package was ${status} on";
+
+  static String m6(currency) => "Withdraw amount in ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -172,6 +174,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Digital Products",
     ),
     "discount": MessageLookupByLibrary.simpleMessage("Discount"),
+    "discountPercent": m2,
     "donot_have_account": MessageLookupByLibrary.simpleMessage(
       "Do not have an account?  ",
     ),
@@ -183,7 +186,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please enable location service",
     ),
     "enterEmail": MessageLookupByLibrary.simpleMessage("Enter Email address"),
-    "enterFieldName": m2,
+    "enterFieldName": m3,
     "enterOtp": MessageLookupByLibrary.simpleMessage("Enter your otp"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage(
       "Enter coupon code here",
@@ -357,8 +360,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("Original Amount"),
     "otp": MessageLookupByLibrary.simpleMessage("One time password (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Package"),
-    "packageStatusName": m3,
-    "packageWasStatusOn": m4,
+    "packageStatusName": m4,
+    "packageWasStatusOn": m5,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "Password did not match",
     ),
@@ -436,6 +439,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveAndLogin": MessageLookupByLibrary.simpleMessage("Save"),
     "searchByTrxNumber": MessageLookupByLibrary.simpleMessage(
       "Search by trx number",
+    ),
+    "searchProductOrStore": MessageLookupByLibrary.simpleMessage(
+      "Search products or stores",
     ),
     "search_brands": MessageLookupByLibrary.simpleMessage("Search Brands"),
     "search_categories": MessageLookupByLibrary.simpleMessage(
@@ -563,7 +569,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("Wishlist"),
     "withdraw": MessageLookupByLibrary.simpleMessage("Withdraw"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("Withdraw Amount"),
-    "withdrawAmountIn": m5,
+    "withdrawAmountIn": m6,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Withdraw History"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Withdraw Information",

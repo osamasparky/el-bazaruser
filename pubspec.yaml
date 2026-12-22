@@ -105,6 +105,7 @@ dev_dependencies:
   build_runner: ^2.4.12
   flutter_gen_runner: ^5.7.0
   flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
 
 
 # flutter_html 3.0.0 calls html's top-level matches(), removed in html 0.15.7.
@@ -133,8 +134,21 @@ flutter_gen:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "assets/icon/app_logo.png"
+  image_path: "assets/launcher/launcher.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/launcher/launcher_fg.png"
+  remove_alpha_ios: true
 
+# Native launch screen (before Flutter starts). Run:
+#   dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#F9F3E8"
+  image: assets/launcher/splash.png
+  android_12:
+    color: "#F9F3E8"
+    image: assets/launcher/splash.png
+    icon_background_color: "#F9F3E8"
+  web: false
 flutter_intl:
   enabled: true
   class_name: TR

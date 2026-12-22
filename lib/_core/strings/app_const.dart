@@ -19,7 +19,7 @@ BorderRadius defaultRadiusPercentage = const BorderRadius.only(
 
 class AppDefaults {
   const AppDefaults._();
-  static const appName = 'Zeina';
+  static const appName = 'ElBazar';
   static const defErrorMsg = 'Something went wrong';
 }
 

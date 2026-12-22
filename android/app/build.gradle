@@ -33,7 +33,7 @@ def keystoreProperties = new Properties()
    }
 
 android {
-    namespace "com.meemdtt.zeinaUser"
+    namespace "com.elbazar.net"
     // flutter_local_notifications 23 needs compileSdk 37 (targetSdk stays at Flutter's default)
     compileSdk 37
     ndkVersion flutter.ndkVersion
@@ -54,7 +54,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.meemdtt.zeinaUser"
+        applicationId "com.elbazar.net"
         minSdkVersion flutter.minSdkVersion
         targetSdkVersion flutter.targetSdkVersion
         versionCode flutterVersionCode.toInteger()

@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.meemdtt.zeinaUser"
+    package="com.elbazar.net"
 >
 
 
@@ -38,7 +38,7 @@
 
 
     <application
-        android:label="Zeina"
+        android:label="ElBazar"
         android:name="${applicationName}"
         android:theme="@style/Theme.AppCompat.Light.NoActionBar"
         android:icon="@mipmap/launcher_icon"

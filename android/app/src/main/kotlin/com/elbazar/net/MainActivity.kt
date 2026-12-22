@@ -1,4 +1,4 @@
-package com.meemdtt.zeinaUser
+package com.elbazar.net
 
 import io.flutter.embedding.android.FlutterActivity
 

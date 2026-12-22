@@ -33,14 +33,18 @@ class ShadowContainer extends StatelessWidget {
       margin: margin,
       decoration: BoxDecoration(
         color: color ?? context.colors.surface,
-        borderRadius: Corners.smBorder,
-        boxShadow: [
-          BoxShadow(
-            blurRadius: blurRadius ?? 5,
-            color: shadowColors ?? context.colors.secondaryContainer.withOpacity(0.1),
-            offset: offset ?? const Offset(0, 0),
-          ),
-        ],
+        // El-Bazar: a thin line, no shadow, unless a caller asks for one.
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: context.colors.surfaceContainerHighest),
+        boxShadow: blurRadius == null && shadowColors == null
+            ? null
+            : [
+                BoxShadow(
+                  blurRadius: blurRadius ?? 5,
+                  color: shadowColors ?? context.colors.secondaryContainer.withValues(alpha: 0.1),
+                  offset: offset ?? Offset.zero,
+                ),
+              ],
       ),
       child: child,
     );

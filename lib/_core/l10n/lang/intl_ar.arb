@@ -354,5 +354,9 @@
   "msgAppreciateRating": "شكرًا إنك خصصت وقت لتقييمك",
   "writeAReview": "اكتب تقييمك",
   "noThanks": "لا، شكرًا",
-  "chatWithDeliveryPartner": "مراسلة المندوب"
+  "chatWithDeliveryPartner": "مراسلة المندوب",
+  "timerDay": "يوم",
+  "timerHour": "ساعة",
+  "timerMinute": "دقيقة",
+  "timerSecond": "ثانية"
 }

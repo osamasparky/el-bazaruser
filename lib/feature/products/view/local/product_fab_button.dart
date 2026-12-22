@@ -123,8 +123,9 @@ class ProductFabButton extends HookConsumerWidget {
                   height: 50,
                   isLoading: isLoading.value,
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF1D5E54),
-                    foregroundColor: const Color.fromARGB(255, 96, 255, 115),
+                    // WhatsApp green with charcoal text (readable, El-Bazar rule).
+                    backgroundColor: const Color(0xFF25D366),
+                    foregroundColor: const Color(0xFF2B2B2B),
                   ),
                   onPressed: enableCart ? () => orderViaWhatsapp() : null,
                   icon: const Icon(Icons.chat),

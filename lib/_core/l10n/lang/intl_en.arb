@@ -354,5 +354,9 @@
   "msgAppreciateRating": "We appreciate you taking the time to give a rating",
   "writeAReview": "Write A Review",
   "noThanks": "No thanks",
-  "chatWithDeliveryPartner": "Chat With Delivery Partner"
+  "chatWithDeliveryPartner": "Chat With Delivery Partner",
+  "timerDay": "Day",
+  "timerHour": "Hr",
+  "timerMinute": "Min",
+  "timerSecond": "Sec"
 }

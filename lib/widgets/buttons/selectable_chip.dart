@@ -29,7 +29,7 @@ class SelectableChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: borderRadius ?? BorderRadius.circular(2),
+      borderRadius: borderRadius ?? BorderRadius.circular(12),
       child: CustomPaint(
         painter: CornerPainter(
           isSelected,

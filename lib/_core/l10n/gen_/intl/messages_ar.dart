@@ -464,6 +464,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "ticket_is_closed": MessageLookupByLibrary.simpleMessage(
       "تم إغلاق هذه التذكرة",
     ),
+    "timerDay": MessageLookupByLibrary.simpleMessage("يوم"),
+    "timerHour": MessageLookupByLibrary.simpleMessage("ساعة"),
+    "timerMinute": MessageLookupByLibrary.simpleMessage("دقيقة"),
+    "timerSecond": MessageLookupByLibrary.simpleMessage("ثانية"),
     "tnc": MessageLookupByLibrary.simpleMessage("الشروط والأحكام"),
     "to_review": MessageLookupByLibrary.simpleMessage("بانتظار التقييم"),
     "total": MessageLookupByLibrary.simpleMessage("الإجمالي"),

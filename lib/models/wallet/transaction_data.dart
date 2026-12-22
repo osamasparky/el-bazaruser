@@ -1,3 +1,4 @@
+import 'package:zeina/themes/eb_status.dart';
 import 'package:zeina/main.export.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -25,8 +26,8 @@ class TransactionData {
   String get formattedAmount => '$transactionType ${amount.formate()}';
 
   Color get amountColor => switch (transactionType) {
-        '+' => Colors.green,
-        _ => Colors.red,
+        '+' => EbStatus.ok,
+        _ => EbStatus.bad,
       };
 
   factory TransactionData.fromMap(Map<String, dynamic> map) {

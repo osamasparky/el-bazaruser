@@ -1,3 +1,4 @@
+import 'package:zeina/themes/eb_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
@@ -23,9 +24,9 @@ class KRatingBar extends StatelessWidget {
         initialRating: rating,
         allowHalfRating: false,
         ratingWidget: RatingWidget(
-          full: const Icon(Icons.star, color: Colors.amber),
-          half: const Icon(Icons.star, color: Colors.amber),
-          empty: const Icon(Icons.star_border, color: Colors.amber),
+          full: const Icon(Icons.star, color: EbColors.gold),
+          half: const Icon(Icons.star, color: EbColors.gold),
+          empty: const Icon(Icons.star_border, color: EbColors.gold),
         ),
         onRatingUpdate: onRatingUpdate ?? (value) {},
       ),

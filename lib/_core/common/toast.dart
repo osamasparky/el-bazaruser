@@ -1,3 +1,4 @@
+import 'package:zeina/themes/eb_status.dart';
 import 'package:zeina/_core/_core.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -159,9 +160,9 @@ class _ToasterLoadingWidget extends HookWidget {
       };
 
   Color _iconColor(BuildContext context) => switch (type) {
-        ToastificationType.success => const Color(0xFF2E7D32),
-        ToastificationType.info => const Color(0xFF1976D2),
-        ToastificationType.warning => const Color(0xFFF57C00),
+        ToastificationType.success => EbStatus.ok,
+        ToastificationType.info => EbStatus.info,
+        ToastificationType.warning => EbStatus.wait,
         ToastificationType.error => context.colors.error,
         _ => context.colors.primary,
       };

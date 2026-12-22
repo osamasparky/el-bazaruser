@@ -1,3 +1,4 @@
+import 'package:zeina/themes/eb_status.dart';
 import 'package:zeina/main.export.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -76,11 +77,11 @@ class WithdrawData {
 
   Color get statusColor {
     final color = switch (statuesCode) {
-      0 => Colors.blue,
-      1 => Colors.green,
-      2 => Colors.orange,
-      3 => Colors.red,
-      _ => Colors.blue,
+      0 => EbStatus.info,
+      1 => EbStatus.ok,
+      2 => EbStatus.wait,
+      3 => EbStatus.bad,
+      _ => EbStatus.info,
     };
     return color;
   }

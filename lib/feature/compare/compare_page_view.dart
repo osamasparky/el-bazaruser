@@ -1,3 +1,4 @@
+import 'package:zeina/themes/eb_status.dart';
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/widgets/buttons/circle_button.dart';
 import 'package:zeina/widgets/buttons/square_button.dart';
@@ -59,7 +60,7 @@ class ComparePageView extends ConsumerWidget {
                               width: 150,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(10),
-                                color: Colors.green,
+                                color: EbStatus.ok,
                               ),
                             ),
                             Positioned(
@@ -105,7 +106,7 @@ class ComparePageView extends ConsumerWidget {
                               width: 150,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(10),
-                                color: Colors.blue,
+                                color: EbStatus.info,
                               ),
                             ),
                             Positioned(
@@ -209,7 +210,7 @@ class CompareCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.green.withOpacity(0.070),
+        color: EbStatus.ok.withOpacity(0.070),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Padding(

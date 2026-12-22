@@ -1,3 +1,4 @@
+import 'package:zeina/themes/eb_status.dart';
 import 'package:zeina/feature/auth/controller/auth_ctrl.dart';
 import 'package:zeina/feature/orders/controller/order_pay_log_ctrl.dart';
 import 'package:zeina/feature/user_dash/controller/dash_ctrl.dart';
@@ -51,7 +52,7 @@ class AfterPaymentView extends HookConsumerWidget {
 
     final color = switch (status.value) {
       's' || '2' => context.colors.errorContainer,
-      'w' || '1' => Colors.orange,
+      'w' || '1' => EbStatus.wait,
       _ => context.colors.error,
     };
     final icon = switch (status.value) {

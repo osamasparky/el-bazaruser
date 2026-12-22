@@ -1,3 +1,4 @@
+import 'package:zeina/themes/eb_status.dart';
 import 'package:zeina/main.export.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fpdart/fpdart.dart';
@@ -94,10 +95,10 @@ enum RewardStatus {
 
   Color get color {
     return switch (this) {
-      RewardStatus.all => Colors.grey,
-      RewardStatus.pending => Colors.blue,
-      RewardStatus.redeemed => Colors.green,
-      RewardStatus.expired => Colors.red,
+      RewardStatus.all => EbStatus.off,
+      RewardStatus.pending => EbStatus.info,
+      RewardStatus.redeemed => EbStatus.ok,
+      RewardStatus.expired => EbStatus.bad,
     };
   }
 

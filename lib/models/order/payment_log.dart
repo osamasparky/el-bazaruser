@@ -1,3 +1,4 @@
+import 'package:zeina/themes/eb_status.dart';
 import 'package:collection/collection.dart';
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/models/models.dart';
@@ -17,9 +18,9 @@ enum DepositStatus {
 
   Color get color {
     return switch (this) {
-      DepositStatus.pending => Colors.blue,
-      DepositStatus.success => Colors.green,
-      DepositStatus.cancel => Colors.red,
+      DepositStatus.pending => EbStatus.info,
+      DepositStatus.success => EbStatus.ok,
+      DepositStatus.cancel => EbStatus.bad,
     };
   }
 }

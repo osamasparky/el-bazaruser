@@ -1,3 +1,4 @@
+import 'package:zeina/themes/eb_status.dart';
 import 'dart:convert';
 
 import 'package:zeina/_core/_core.dart';
@@ -110,9 +111,9 @@ enum TicketPriority {
 
   Color get color {
     return switch (this) {
-      TicketPriority.low => Colors.green,
-      TicketPriority.medium => Colors.orange,
-      TicketPriority.high => Colors.red,
+      TicketPriority.low => EbStatus.ok,
+      TicketPriority.medium => EbStatus.wait,
+      TicketPriority.high => EbStatus.bad,
     };
   }
 }
@@ -138,11 +139,11 @@ enum TicketStatus {
 
   Color get color {
     return switch (this) {
-      TicketStatus.running => Colors.green,
-      TicketStatus.answered => Colors.orange,
-      TicketStatus.replied => Colors.blue,
-      TicketStatus.closed => Colors.red,
-      TicketStatus.unknown => Colors.grey,
+      TicketStatus.running => EbStatus.ok,
+      TicketStatus.answered => EbStatus.wait,
+      TicketStatus.replied => EbStatus.info,
+      TicketStatus.closed => EbStatus.bad,
+      TicketStatus.unknown => EbStatus.off,
     };
   }
 }

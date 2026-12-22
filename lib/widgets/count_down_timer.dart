@@ -66,7 +66,7 @@ class TimerCountdown extends HookConsumerWidget {
     return Row(
       children: [
         TimeContainer(
-          subTitle: 'DAY',
+          subTitle: context.tr.timerDay,
           color: color,
           text: Text(
             formateDays(seconds.value),
@@ -77,7 +77,7 @@ class TimerCountdown extends HookConsumerWidget {
           ),
         ),
         TimeContainer(
-          subTitle: 'HR',
+          subTitle: context.tr.timerHour,
           color: color,
           text: Text(
             formateHours(seconds.value),
@@ -88,7 +88,7 @@ class TimerCountdown extends HookConsumerWidget {
           ),
         ),
         TimeContainer(
-          subTitle: 'MIN',
+          subTitle: context.tr.timerMinute,
           color: color,
           text: Text(
             formateMinutes(seconds.value),
@@ -99,7 +99,7 @@ class TimerCountdown extends HookConsumerWidget {
           ),
         ),
         TimeContainer(
-          subTitle: 'SEC',
+          subTitle: context.tr.timerSecond,
           color: color,
           text: Text(
             formateSeconds(seconds.value),
@@ -129,19 +129,14 @@ class TimeContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 45,
-      width: 45,
+      height: 48,
+      width: 48,
       margin: const EdgeInsets.all(2),
+      // El-Bazar: a thin line, no shadow.
       decoration: BoxDecoration(
         color: color,
-        borderRadius: Corners.smBorder,
-        boxShadow: [
-          BoxShadow(
-            blurRadius: 6,
-            color: context.colors.primaryContainer.withOpacity(context.isDark ? 0.3 : 0.1),
-            offset: const Offset(0, 2),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: context.colors.surfaceContainerHighest),
       ),
       child: Padding(
         padding: const EdgeInsets.all(3),
@@ -150,18 +145,10 @@ class TimeContainer extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             text,
-            const SizedBox(height: 2),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2),
-              child: Container(
-                height: 1,
-                width: double.infinity,
-                color: context.colors.secondaryContainer.withOpacity(0.5),
-              ),
-            ),
             Text(
               subTitle,
-              style: context.textTheme.labelSmall,
+              maxLines: 1,
+              style: context.textTheme.labelSmall!.copyWith(color: context.colors.onSurfaceVariant, height: 1.1),
             ),
           ],
         ),

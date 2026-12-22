@@ -1,3 +1,4 @@
+import 'package:zeina/themes/eb_tokens.dart';
 import 'package:collection/collection.dart';
 import 'package:zeina/feature/reward/controller/reward_ctrl.dart';
 import 'package:zeina/feature/settings/provider/settings_provider.dart';
@@ -255,7 +256,7 @@ class RewardLogTile extends HookConsumerWidget {
                                 );
                               },
                               child: DecoratedContainer(
-                                color: Colors.amber.withOpacity(.1),
+                                color: EbColors.gold.withOpacity(.1),
                                 borderRadius: 100,
                                 padding: Insets.padSym(5, 20).copyWith(left: 10),
                                 child: Row(
@@ -264,7 +265,7 @@ class RewardLogTile extends HookConsumerWidget {
                                     const Gap(Insets.sm),
                                     Text(
                                       '${context.tr.claim} ${item.point}',
-                                      style: context.textTheme.bodyLarge!.bold.textColor(Colors.amber),
+                                      style: context.textTheme.bodyLarge!.bold.textColor(EbColors.gold),
                                     ),
                                   ],
                                 ),

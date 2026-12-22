@@ -510,6 +510,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "ticket_is_closed": MessageLookupByLibrary.simpleMessage(
       "This ticket has been closed",
     ),
+    "timerDay": MessageLookupByLibrary.simpleMessage("Day"),
+    "timerHour": MessageLookupByLibrary.simpleMessage("Hr"),
+    "timerMinute": MessageLookupByLibrary.simpleMessage("Min"),
+    "timerSecond": MessageLookupByLibrary.simpleMessage("Sec"),
     "tnc": MessageLookupByLibrary.simpleMessage("Terms and Conditions"),
     "to_review": MessageLookupByLibrary.simpleMessage("To Review"),
     "total": MessageLookupByLibrary.simpleMessage("Total"),

@@ -2788,6 +2788,26 @@ class TR {
       args: [],
     );
   }
+
+  /// `Day`
+  String get timerDay {
+    return Intl.message('Day', name: 'timerDay', desc: '', args: []);
+  }
+
+  /// `Hr`
+  String get timerHour {
+    return Intl.message('Hr', name: 'timerHour', desc: '', args: []);
+  }
+
+  /// `Min`
+  String get timerMinute {
+    return Intl.message('Min', name: 'timerMinute', desc: '', args: []);
+  }
+
+  /// `Sec`
+  String get timerSecond {
+    return Intl.message('Sec', name: 'timerSecond', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

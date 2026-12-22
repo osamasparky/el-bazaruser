@@ -37,14 +37,8 @@ class CircularButton extends StatelessWidget {
       decoration: BoxDecoration(
         color: fillColor ?? context.colors.onSecondary,
         shape: BoxShape.circle,
-        border: border ?? Border.all(color: context.colors.surface),
-        boxShadow: const [
-          BoxShadow(
-            offset: Offset(0, 10),
-            blurRadius: 40,
-            color: Color(0x11000000),
-          ),
-        ],
+        // El-Bazar: a thin line instead of a shadow.
+        border: border ?? Border.all(color: context.colors.surfaceContainerHighest),
       ),
       child: Theme(
         data: ThemeData(

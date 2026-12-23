@@ -210,8 +210,7 @@ class Assets {
   static const $AssetsIconGen icon = $AssetsIconGen();
   static const $AssetsIllustrationGen illustration = $AssetsIllustrationGen();
   static const $AssetsLogoGen logo = $AssetsLogoGen();
-  static const $AssetsLottieGen lottie = $AssetsLottieGen();
-  static const $AssetsRiveGen rive = $AssetsRiveGen();
+  static const $AssetsLottieGen lottie = $AssetsLottieGen();
   static const $AssetsSvgGen svg = $AssetsSvgGen();
 }
 

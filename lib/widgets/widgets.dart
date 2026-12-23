@@ -2,7 +2,6 @@ export 'address_textfield.dart';
 export 'animation/card_swiper_animation.dart';
 export 'animation/no_items_animation.dart';
 export 'animation/theme_toggle.dart';
-export 'animation/wishlist_button.dart';
 export 'app_bar.dart';
 export 'app_image.dart';
 export 'buttons/buttons.dart';

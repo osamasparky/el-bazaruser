@@ -10,10 +10,11 @@ class Endpoints {
   static final String baseApiUrl = betaBaseUrl ?? baseUrl;
 
   // connectTimeout
-  static const Duration connectionTimeout = Duration(milliseconds: 600000);
+  // Was 10 minutes: on a weak line the app sat on a spinner that long before an error.
+  static const Duration connectionTimeout = Duration(seconds: 15);
 
   // receiveTimeout
-  static const Duration receiveTimeout = Duration(milliseconds: 600000);
+  static const Duration receiveTimeout = Duration(seconds: 45);
 
   static const String login = '/login';
   static const String signUp = '/register';

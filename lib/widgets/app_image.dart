@@ -58,6 +58,16 @@ class HostedImage extends StatelessWidget {
   Widget build(BuildContext context) {
     String secureUrl = url;
 
+    // Decode at the size on screen, not the photo's full size (a 1600px photo in a
+    // 150px card): less memory and no jank while scrolling lists.
+    // Only the width is set (the shape is kept). With BoxFit.cover a photo wider than
+    // the box is cut at the sides, so allow up to 1.5x for that before it goes soft.
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    bool ok(double? v) => v != null && v.isFinite && v > 0;
+    final side = ok(width) && ok(height) ? (width! > height! ? width! : height!) : (ok(width) ? width : null);
+    final cacheW = side == null ? null : (side * dpr * (fit == BoxFit.cover ? 1.5 : 1)).round();
+    final cacheH = cacheW == null && ok(height) ? (height! * dpr).round() : null;
+
     return InkWell(
       borderRadius: BorderRadius.circular(100),
       hoverColor: Colors.transparent,
@@ -67,6 +77,9 @@ class HostedImage extends StatelessWidget {
         height: height,
         width: width,
         fit: fit,
+        memCacheWidth: cacheW,
+        memCacheHeight: cacheH,
+        fadeInDuration: const Duration(milliseconds: 200),
         progressIndicatorBuilder: (context, url, _) => KShimmer.card(height: height ?? 50, width: width ?? 50),
         errorWidget: (context, url, _) => SizedBox(
           height: height ?? 50,

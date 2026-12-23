@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/auth/controller/auth_ctrl.dart';
 import 'package:zeina/feature/region_settings/controller/region_ctrl.dart';
@@ -13,7 +14,9 @@ class DioClient {
   DioClient(this._ref) {
     _dio = Dio(_options);
     _dio.interceptors.add(_interceptorsWrapper());
-    _dio.interceptors.add(talk.dioLogger);
+    // Debug builds only: in the store build it formatted every request body,
+    // passwords included.
+    if (kDebugMode) _dio.interceptors.add(talk.dioLogger);
   }
 
   late Dio _dio;

@@ -124,10 +124,20 @@ jobs:
       - name: Build signed IPA
         if: steps.signing.outputs.enabled == 'true'
         run: |
+          set -o pipefail
           flutter build ipa --release \
             --build-number=${{ github.run_number }} \
             --dart-define=API_BASE=$API_BASE \
-            --export-options-plist="$RUNNER_TEMP/ExportOptions.plist"
+            --export-options-plist="$RUNNER_TEMP/ExportOptions.plist" 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      # Public annotation with the real error lines, readable without logging in.
+      - name: Show build errors
+        if: failure()
+        run: |
+          L="$RUNNER_TEMP/build.log"
+          [ -f "$L" ] || exit 0
+          M=$(grep -iE 'error|requires a|no profile|provisioning|signing|certificate|failed' "$L" | grep -v '^\s*$' | awk '!seen[$0]++' | tail -40 | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=Build signed IPA::$M"
 
       - uses: actions/upload-artifact@v4
         if: steps.signing.outputs.enabled == 'true'

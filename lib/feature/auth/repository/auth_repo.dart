@@ -22,6 +22,7 @@ class AuthRepo {
     String pass = '',
     LoginType type = LoginType.manual,
     String oAuthId = '',
+    String provider = '',
   }) async {
     if (oAuthId.isEmpty && type == LoginType.oAuth) {
       return left(const Failure('Error on OAuth id'));
@@ -34,6 +35,7 @@ class AuthRepo {
           'password': pass,
           'login_type': type.name,
           'o_auth_id': oAuthId,
+          if (provider.isNotEmpty) 'provider': provider,
         },
       );
 

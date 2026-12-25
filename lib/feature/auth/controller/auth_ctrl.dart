@@ -168,10 +168,20 @@ class AuthCtrlNotifier extends Notifier<bool> {
         return;
       }
 
+      // The server checks this Google ID token with Google and takes the
+      // email from it, so a client cannot claim someone else's email.
+      final idToken = googleAccount.authentication.idToken;
+      if (idToken == null || idToken.isEmpty) {
+        Toaster.showError(context.mounted ? context.tr.something_went_wrong : 'Google sign-in failed');
+        state = false;
+        return;
+      }
+
       final res = await _repo.login(
         email: googleAccount.email,
         type: LoginType.oAuth,
-        oAuthId: googleAccount.id,
+        oAuthId: idToken,
+        provider: 'google',
       );
 
       await _etherFold(res);
@@ -196,6 +206,7 @@ class AuthCtrlNotifier extends Notifier<bool> {
         email: userData['email'],
         type: LoginType.oAuth,
         oAuthId: accessToken.tokenString,
+        provider: 'facebook',
       );
 
       await _etherFold(res);

@@ -48,7 +48,7 @@
 		<key>UIApplicationSupportsIndirectInputEvents</key>
 		<true/>
 		<key>GIDServerClientID</key>
-		<string>36883275412-p8r1pssr7ftkn1qk6r7gnupkog9ts5qr.apps.googleusercontent.com</string>
+		<string>446450170185-3fd0cf859i698ribv26qk6dmrqaqi8oq.apps.googleusercontent.com</string>
 		<key>CFBundleURLTypes</key>
 		<array>
 			<dict>
@@ -59,7 +59,7 @@
 					<!-- Facebook -->
 					<string>fb433409578816799</string>
 					<!-- Google -->
-					<string>com.googleusercontent.apps.36883275412-p8r1pssr7ftkn1qk6r7gnupkog9ts5qr</string>
+					<string>com.googleusercontent.apps.446450170185-8d2b3ut4kdq7kd43thqhvb96fnamdmn1</string>
 				</array>
 			</dict>
 		</array>

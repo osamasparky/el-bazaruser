@@ -57,16 +57,16 @@
 				<key>CFBundleURLSchemes</key>
 				<array>
 					<!-- Facebook -->
-					<string>fb433409578816799</string>
+					<string>fb1494536658782834</string>
 					<!-- Google -->
 					<string>com.googleusercontent.apps.446450170185-8d2b3ut4kdq7kd43thqhvb96fnamdmn1</string>
 				</array>
 			</dict>
 		</array>
 		<key>FacebookAppID</key>
-		<string>433409578816799</string>
+		<string>1494536658782834</string>
 		<key>FacebookClientToken</key>
-		<string>f355d57fe24e3464f783aa626cad3055</string>
+		<string>6bfe2b6c9c46ef3ad243c2c3c15fa84a</string>
 		<key>FacebookDisplayName</key>
 		<string>ElBazar</string>
 		<key>LSApplicationQueriesSchemes</key>

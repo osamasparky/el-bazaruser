@@ -14,6 +14,19 @@ subprojects {
     project.evaluationDependsOn(':app')
 }
 
+// flutter_inappwebview_android (beta) minifies its own release build, which
+// produces an obfuscated class a.a. The eSewa SDK aar also contains a.a, so
+// the release dex merge fails with "Type a.a is defined multiple times".
+// Build that plugin unminified. The hook is registered before the plugin's
+// own script runs and before the Android plugin locks its settings.
+subprojects { p ->
+    if (p.name == 'flutter_inappwebview_android') {
+        p.afterEvaluate {
+            p.android.buildTypes.release.minifyEnabled = false
+        }
+    }
+}
+
 tasks.register("clean", Delete) {
     delete rootProject.layout.buildDirectory
 }

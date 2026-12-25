@@ -43,6 +43,9 @@ jobs:
       - name: Install packages
         run: |
           set -o pipefail
+          # eSewa ships a simulator-only framework in ios/; the device build lives in ios_r/.
+          E=package/esewa_flutter_sdk
+          rm -rf $E/ios/EsewaSDK.framework && cp -R $E/ios_r/EsewaSDK.framework $E/ios/EsewaSDK.framework
           flutter pub get 2>&1 | tee "$RUNNER_TEMP/build.log"
           cd ios && pod install --repo-update 2>&1 | tee -a "$RUNNER_TEMP/build.log"
 

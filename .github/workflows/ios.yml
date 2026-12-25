@@ -118,11 +118,9 @@ jobs:
           TEAM: ${{ secrets.IOS_TEAM_ID }}
         run: |
           P=ios/Runner.xcodeproj/project.pbxproj
-          sed -i '' "s/DEVELOPMENT_TEAM = [A-Z0-9]*;/DEVELOPMENT_TEAM = $TEAM;/g" "$P"
-          sed -i '' 's/CODE_SIGN_STYLE = Automatic;/CODE_SIGN_STYLE = Manual;/g' "$P"
-          # Drop the project's own (empty) profile and identity lines, or they override ours.
-          sed -i '' '/^[[:space:]]*PROVISIONING_PROFILE_SPECIFIER = /d; /^[[:space:]]*CODE_SIGN_IDENTITY = /d' "$P"
-          sed -i '' "s/PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID;/PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID; PROVISIONING_PROFILE_SPECIFIER = \"$PROFILE_NAME\"; CODE_SIGN_IDENTITY = \"Apple Distribution\";/g" "$P"
+          # Drop the project's own signing lines (some are empty or missing), then set ours on the app target.
+          sed -i '' '/^[[:space:]]*PROVISIONING_PROFILE_SPECIFIER = /d; /^[[:space:]]*CODE_SIGN_IDENTITY = /d; /^[[:space:]]*DEVELOPMENT_TEAM = /d; /^[[:space:]]*CODE_SIGN_STYLE = /d' "$P"
+          sed -i '' "s/PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID;/PRODUCT_BUNDLE_IDENTIFIER = $BUNDLE_ID; PROVISIONING_PROFILE_SPECIFIER = \"$PROFILE_NAME\"; CODE_SIGN_IDENTITY = \"Apple Distribution\"; DEVELOPMENT_TEAM = $TEAM; CODE_SIGN_STYLE = Manual;/g" "$P"
           echo "Runner signing settings:"; grep -n 'PROVISIONING_PROFILE_SPECIFIER\|CODE_SIGN_IDENTITY\|CODE_SIGN_STYLE' "$P"
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>

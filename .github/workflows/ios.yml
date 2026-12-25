@@ -46,6 +46,12 @@ jobs:
           # eSewa ships a simulator-only framework in ios/; the device build lives in ios_r/.
           E=package/esewa_flutter_sdk
           rm -rf $E/ios/EsewaSDK.framework && cp -R $E/ios_r/EsewaSDK.framework $E/ios/EsewaSDK.framework
+          # Its .swiftinterface names types as EsewaSDK.X while a class is also called EsewaSDK,
+          # which newer Swift compilers cannot rebuild. Drop the prefix and the stale binary modules.
+          M=$E/ios/EsewaSDK.framework/Modules/EsewaSDK.swiftmodule
+          rm -f $M/*.swiftmodule
+          for f in $M/*.swiftinterface; do sed -i '' -E 's/EsewaSDK\.([A-Z][A-Za-z]*)/\1/g; s/arm64-apple-ios9\.0/arm64-apple-ios12.0/' "$f"; done
+          grep -c 'EsewaSDK\.' $M/*.swiftinterface || true
           flutter pub get 2>&1 | tee "$RUNNER_TEMP/build.log"
           cd ios && pod install --repo-update 2>&1 | tee -a "$RUNNER_TEMP/build.log"
 

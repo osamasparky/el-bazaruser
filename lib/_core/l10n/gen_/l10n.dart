@@ -1064,6 +1064,16 @@ class TR {
     return Intl.message('Login now', name: 'login_now', desc: '', args: []);
   }
 
+  /// `Please log in to order via WhatsApp`
+  String get login_to_order_whatsapp {
+    return Intl.message(
+      'Please log in to order via WhatsApp',
+      name: 'login_to_order_whatsapp',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Enter Your Name`
   String get enter_name {
     return Intl.message(

@@ -301,6 +301,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "login_to_continue": MessageLookupByLibrary.simpleMessage(
       "Please Login to continue",
     ),
+    "login_to_order_whatsapp": MessageLookupByLibrary.simpleMessage(
+      "Please log in to order via WhatsApp",
+    ),
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "low_to_high": MessageLookupByLibrary.simpleMessage("Low to high"),
     "maintenance": MessageLookupByLibrary.simpleMessage("Under Maintenance"),

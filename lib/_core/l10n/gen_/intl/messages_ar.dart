@@ -257,6 +257,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "login_to_continue": MessageLookupByLibrary.simpleMessage(
       "ادخل على حسابك الأول",
     ),
+    "login_to_order_whatsapp": MessageLookupByLibrary.simpleMessage(
+      "سجّل دخولك الأول علشان تطلب على واتساب",
+    ),
     "logout": MessageLookupByLibrary.simpleMessage("خروج"),
     "low_to_high": MessageLookupByLibrary.simpleMessage("الأرخص الأول"),
     "maintenance": MessageLookupByLibrary.simpleMessage("بنعمل صيانة"),

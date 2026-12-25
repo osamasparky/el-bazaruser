@@ -133,6 +133,7 @@
   "registration": "Registration",
   "already_have_account": "Already have an account?  ",
   "login_now": "Login now",
+  "login_to_order_whatsapp": "Please log in to order via WhatsApp",
   "enter_name": "Enter Your Name",
   "confirm_password": "Confirm Password",
   "orders": "Orders",

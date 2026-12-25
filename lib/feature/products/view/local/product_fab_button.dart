@@ -2,6 +2,7 @@ import 'package:zeina/feature/auth/controller/auth_ctrl.dart';
 import 'package:zeina/feature/cart/controller/carts_ctrl.dart';
 import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/feature/user_dash/provider/user_dash_provider.dart';
+import 'package:zeina/routes/go_route_name.dart';
 import 'package:zeina/main.export.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:fpdart/fpdart.dart';
@@ -50,6 +51,13 @@ class ProductFabButton extends HookConsumerWidget {
 
     void orderViaWhatsapp() async {
       if (whatsApp == null) return;
+
+      // WhatsApp ordering is for signed-in customers only.
+      if (!isLoggedIn) {
+        Toaster.showInfo(context.tr.login_to_order_whatsapp);
+        RouteNames.login.pushNamed(context);
+        return;
+      }
 
       final query = {
         'phone': useSeller ? waNum : whatsApp.phone,

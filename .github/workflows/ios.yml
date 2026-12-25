@@ -42,8 +42,9 @@ jobs:
 
       - name: Install packages
         run: |
-          flutter pub get
-          cd ios && pod install --repo-update
+          set -o pipefail
+          flutter pub get 2>&1 | tee "$RUNNER_TEMP/build.log"
+          cd ios && pod install --repo-update 2>&1 | tee -a "$RUNNER_TEMP/build.log"
 
       - name: Check signing secrets
         id: signing
@@ -128,7 +129,7 @@ jobs:
           flutter build ipa --release \
             --build-number=${{ github.run_number }} \
             --dart-define=API_BASE=$API_BASE \
-            --export-options-plist="$RUNNER_TEMP/ExportOptions.plist" 2>&1 | tee "$RUNNER_TEMP/build.log"
+            --export-options-plist="$RUNNER_TEMP/ExportOptions.plist" 2>&1 | tee -a "$RUNNER_TEMP/build.log"
 
       # Public annotation with the real error lines, readable without logging in.
       - name: Show build errors
@@ -136,7 +137,7 @@ jobs:
         run: |
           L="$RUNNER_TEMP/build.log"
           [ -f "$L" ] || exit 0
-          M=$(grep -iE 'error|requires a|no profile|provisioning|signing|certificate|failed' "$L" | grep -v '^\s*$' | awk '!seen[$0]++' | tail -40 | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          M=$(grep -iE 'error|requires a|no profile|provisioning|signing|certificate|failed|could not|unable|incompatible|minimum deployment|\[!\]' "$L" | grep -v '^\s*$' | awk '!seen[$0]++' | tail -40 | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
           echo "::error title=Build signed IPA::$M"
 
       - uses: actions/upload-artifact@v4

@@ -25,6 +25,7 @@ class AuthRepo {
     String provider = '',
     String nonce = '',
     String name = '',
+    String authorizationCode = '',
   }) async {
     if (oAuthId.isEmpty && type == LoginType.oAuth) {
       return left(const Failure('Error on OAuth id'));
@@ -40,6 +41,7 @@ class AuthRepo {
           if (provider.isNotEmpty) 'provider': provider,
           if (nonce.isNotEmpty) 'nonce': nonce,
           if (name.isNotEmpty) 'name': name,
+          if (authorizationCode.isNotEmpty) 'authorization_code': authorizationCode,
         },
       );
 

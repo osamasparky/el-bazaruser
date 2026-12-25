@@ -225,6 +225,8 @@ class AuthCtrlNotifier extends Notifier<bool> {
         provider: 'apple',
         nonce: rawNonce,
         name: name,
+        // Lets the server end the link at Apple if the account is deleted.
+        authorizationCode: credential.authorizationCode,
       );
 
       await _etherFold(res);

@@ -74,24 +74,28 @@
 			<string>fbapi</string>
 			<string>fb-messenger-share-api</string>
 		</array>
-		<!-- Stripe -->
-		<key>NSCameraUsageDescription</key>
-		<string>Scan your card to add it automatically</string>
-		<key>NSCameraUsageDescription &lt;string>To scan cards&lt;/string></key>
-		<string>To scan cards</string>
 		<!-- File picker -->
 		<key>UIBackgroundModes</key>
 		<array>
-			<string>fetch</string>
 			<string>remote-notification</string>
 		</array>
-		<key>UISupportsDocumentBrowser</key>
-		<true/>
 		<key>LSSupportsOpeningDocumentsInPlace</key>
 		<true/>
-		<key>NSPhotoLibraryUsageDescription</key>
-		<string>User can upload image to the cloud</string>
-		<key>UIStatusBarHidden</key>
+		<key>NSCameraUsageDescription</key>
+	<string>ElBazar uses the camera so you can take a photo for your profile, a review or a support ticket. البازار بيستخدم الكاميرا علشان تصوّر صورة لحسابك أو تقييمك أو تذكرة الدعم.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>ElBazar opens your photos so you can choose a picture for your profile, a review or a support ticket. البازار بيفتح صورك علشان تختار صورة لحسابك أو تقييمك أو تذكرة الدعم.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>ElBazar uses your location only to pin your delivery address on the map. البازار بيستخدم موقعك بس علشان يحدد عنوان التوصيل على الخريطة.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<false/>
+	<key>FacebookAdvertiserIDCollectionEnabled</key>
+	<false/>
+	<key>UIStatusBarHidden</key>
 		<false/>
 	</dict>
 </plist>

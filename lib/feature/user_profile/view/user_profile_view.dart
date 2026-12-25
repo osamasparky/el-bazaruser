@@ -47,6 +47,11 @@ class UserProfileView extends HookConsumerWidget {
                 leadingIcon: const Icon(Icons.password, size: 20),
                 child: Text(tr.update_password),
               ),
+              MenuItemButton(
+                onPressed: () => _confirmDeleteAccount(context, ref),
+                leadingIcon: Icon(Icons.delete_forever_rounded, size: 20, color: context.colors.error),
+                child: Text(tr.delete_account, style: TextStyle(color: context.colors.error)),
+              ),
             ],
             builder: (_, controller, __) => IconButton(
               onPressed: controller.open,
@@ -147,5 +152,30 @@ class UserProfileView extends HookConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _confirmDeleteAccount(BuildContext context, WidgetRef ref) async {
+    final tr = context.tr;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(tr.delete_account_title),
+        content: Text(tr.delete_account_body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(tr.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: TextButton.styleFrom(foregroundColor: ctx.colors.error),
+            child: Text(tr.delete_account_confirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    final deleted = await ref.read(authCtrlProvider.notifier).deleteAccount();
+    if (deleted && context.mounted) RouteNames.home.goNamed(context);
   }
 }

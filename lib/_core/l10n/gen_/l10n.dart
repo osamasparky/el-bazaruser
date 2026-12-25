@@ -3003,6 +3003,56 @@ class TR {
       args: [],
     );
   }
+
+  /// `Delete my account`
+  String get delete_account {
+    return Intl.message(
+      'Delete my account',
+      name: 'delete_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete your account?`
+  String get delete_account_title {
+    return Intl.message(
+      'Delete your account?',
+      name: 'delete_account_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your account and your personal data (name, email, phone, addresses, wishlist) will be deleted and you will not be able to sign in again. Past orders stay in the records without your details. This cannot be undone.`
+  String get delete_account_body {
+    return Intl.message(
+      'Your account and your personal data (name, email, phone, addresses, wishlist) will be deleted and you will not be able to sign in again. Past orders stay in the records without your details. This cannot be undone.',
+      name: 'delete_account_body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete permanently`
+  String get delete_account_confirm {
+    return Intl.message(
+      'Delete permanently',
+      name: 'delete_account_confirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign in with Apple`
+  String get sign_in_with_apple {
+    return Intl.message(
+      'Sign in with Apple',
+      name: 'sign_in_with_apple',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

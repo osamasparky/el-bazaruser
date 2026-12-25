@@ -166,6 +166,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "days": MessageLookupByLibrary.simpleMessage("days"),
     "deal_of_the_day": MessageLookupByLibrary.simpleMessage("Deal of the Day"),
+    "delete_account": MessageLookupByLibrary.simpleMessage("Delete my account"),
+    "delete_account_body": MessageLookupByLibrary.simpleMessage(
+      "Your account and your personal data (name, email, phone, addresses, wishlist) will be deleted and you will not be able to sign in again. Past orders stay in the records without your details. This cannot be undone.",
+    ),
+    "delete_account_confirm": MessageLookupByLibrary.simpleMessage(
+      "Delete permanently",
+    ),
+    "delete_account_title": MessageLookupByLibrary.simpleMessage(
+      "Delete your account?",
+    ),
     "deleted": MessageLookupByLibrary.simpleMessage("Deleted"),
     "deliveryAddress": MessageLookupByLibrary.simpleMessage("Delivery address"),
     "deliveryDuration": m1,
@@ -505,6 +515,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "shopping_cart": MessageLookupByLibrary.simpleMessage("Shopping Cart"),
     "short_description": MessageLookupByLibrary.simpleMessage(
       "Short Description",
+    ),
+    "sign_in_with_apple": MessageLookupByLibrary.simpleMessage(
+      "Sign in with Apple",
     ),
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
     "something_went_wrong": MessageLookupByLibrary.simpleMessage(

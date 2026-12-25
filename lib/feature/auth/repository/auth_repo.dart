@@ -23,6 +23,8 @@ class AuthRepo {
     LoginType type = LoginType.manual,
     String oAuthId = '',
     String provider = '',
+    String nonce = '',
+    String name = '',
   }) async {
     if (oAuthId.isEmpty && type == LoginType.oAuth) {
       return left(const Failure('Error on OAuth id'));
@@ -36,6 +38,8 @@ class AuthRepo {
           'login_type': type.name,
           'o_auth_id': oAuthId,
           if (provider.isNotEmpty) 'provider': provider,
+          if (nonce.isNotEmpty) 'nonce': nonce,
+          if (name.isNotEmpty) 'name': name,
         },
       );
 
@@ -172,6 +176,27 @@ class AuthRepo {
     } on DioException catch (e) {
       final failure = DioExp(e).toFailure();
       return left(failure);
+    }
+  }
+
+  /// Deletes the signed-in account on the server (App Store 5.1.1(v)).
+  FutureEither<ApiResponse<PostMessage>> deleteAccount() async {
+    try {
+      final token = getAccessToken();
+      if (token == null) {
+        return left(const Failure('Access Token Invalid'));
+      }
+      final response = await _dio.post(
+        Endpoints.deleteAccount,
+        options: Options(headers: {'Authorization': 'Bearer $token'}),
+      );
+      final res = ApiResponse.fromMap(
+        response.data,
+        (json) => PostMessage.fromMap(json),
+      );
+      return right(res);
+    } on DioException catch (e) {
+      return left(DioExp(e).toFailure());
     }
   }
 

@@ -1,6 +1,11 @@
 // ignore_for_file: use_build_context_synchronously
 
+import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
+
+import 'package:crypto/crypto.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/auth/repository/auth_repo.dart';
@@ -190,6 +195,49 @@ class AuthCtrlNotifier extends Notifier<bool> {
     }
   }
 
+  /// Sign in with Apple (iOS). The server checks the identity token with
+  /// Apple's keys, the app's bundle id and this nonce.
+  Future<void> appleLogin(BuildContext context) async {
+    try {
+      final random = Random.secure();
+      const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      final rawNonce = List.generate(32, (_) => chars[random.nextInt(chars.length)]).join();
+
+      final credential = await SignInWithApple.getAppleIDCredential(
+        scopes: [AppleIDAuthorizationScopes.email, AppleIDAuthorizationScopes.fullName],
+        nonce: sha256.convert(utf8.encode(rawNonce)).toString(),
+      );
+
+      final idToken = credential.identityToken;
+      if (idToken == null || idToken.isEmpty) {
+        Toaster.showError(context.mounted ? context.tr.something_went_wrong : 'Apple sign-in failed');
+        state = false;
+        return;
+      }
+      // Apple gives the name only the first time the user signs in.
+      final name =
+          [credential.givenName, credential.familyName].whereType<String>().where((e) => e.trim().isNotEmpty).join(' ');
+
+      final res = await _repo.login(
+        email: credential.email ?? '',
+        type: LoginType.oAuth,
+        oAuthId: idToken,
+        provider: 'apple',
+        nonce: rawNonce,
+        name: name,
+      );
+
+      await _etherFold(res);
+    } on SignInWithAppleAuthorizationException catch (e) {
+      if (e.code != AuthorizationErrorCode.canceled && context.mounted) {
+        Toaster.showError(context.tr.something_went_wrong);
+      }
+      state = false;
+    } on Exception catch (e) {
+      Toaster.showError(e.toString());
+    }
+  }
+
   Future<void> facebookLogin() async {
     try {
       final result = await FacebookAuth.instance.login();
@@ -254,6 +302,26 @@ class AuthCtrlNotifier extends Notifier<bool> {
       },
     );
     await _cleanUp();
+  }
+
+  /// Deletes the account on the server, then signs out on this device.
+  /// Returns true when the account was deleted.
+  Future<bool> deleteAccount() async {
+    final res = await _repo.deleteAccount();
+    return await res.fold(
+      (l) async {
+        Toaster.showError(l);
+        return false;
+      },
+      (r) async {
+        await _googleLogOut();
+        await _fbLogOut();
+        await _cleanUp();
+        state = true;
+        Toaster.showSuccess(r.data.message);
+        return true;
+      },
+    );
   }
 
   Future<void> _cleanUp() async {

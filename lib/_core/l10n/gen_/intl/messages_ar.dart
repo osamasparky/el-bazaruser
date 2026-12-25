@@ -142,6 +142,16 @@ class MessageLookup extends MessageLookupByLibrary {
     "customer_support": MessageLookupByLibrary.simpleMessage("خدمة العملاء"),
     "days": MessageLookupByLibrary.simpleMessage("يوم"),
     "deal_of_the_day": MessageLookupByLibrary.simpleMessage("عروض النهارده"),
+    "delete_account": MessageLookupByLibrary.simpleMessage("امسح حسابي"),
+    "delete_account_body": MessageLookupByLibrary.simpleMessage(
+      "حسابك وبياناتك الشخصية (الاسم والإيميل والموبايل والعناوين والمفضلة) هيتمسحوا ومش هتقدر تدخل بيه تاني. الطلبات القديمة بتفضل في السجلات من غير بياناتك. الخطوة دي مالهاش رجوع.",
+    ),
+    "delete_account_confirm": MessageLookupByLibrary.simpleMessage(
+      "امسح نهائي",
+    ),
+    "delete_account_title": MessageLookupByLibrary.simpleMessage(
+      "عايز تمسح حسابك؟",
+    ),
     "deleted": MessageLookupByLibrary.simpleMessage("اتمسح"),
     "deliveryAddress": MessageLookupByLibrary.simpleMessage("عنوان التوصيل"),
     "deliveryDuration": m1,
@@ -442,6 +452,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "shopping": MessageLookupByLibrary.simpleMessage("السلة"),
     "shopping_cart": MessageLookupByLibrary.simpleMessage("السلة"),
     "short_description": MessageLookupByLibrary.simpleMessage("وصف مختصر"),
+    "sign_in_with_apple": MessageLookupByLibrary.simpleMessage(
+      "سجّل الدخول بـ Apple",
+    ),
     "skip": MessageLookupByLibrary.simpleMessage("تخطّي"),
     "something_went_wrong": MessageLookupByLibrary.simpleMessage(
       "حصلت مشكلة، جرّب تاني",

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/auth/controller/auth_ctrl.dart';
 import 'package:zeina/feature/auth/view/forget_pass_dialog.dart';
@@ -222,7 +224,7 @@ class LoginPage extends HookConsumerWidget {
                 ),
 
                 //! social login
-                if (config.settings.googleOAuth != null || config.settings.facebookOAuth != null) ...[
+                if (config.settings.googleOAuth != null || config.settings.facebookOAuth != null || Platform.isIOS) ...[
                   const OrDivider(height: 4),
                   const SizedBox(height: 12),
                   SocialLoginButtons(config),

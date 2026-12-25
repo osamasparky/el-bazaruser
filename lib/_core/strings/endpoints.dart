@@ -23,6 +23,7 @@ class Endpoints {
   static const String passwordResetVerify = '/reset/password/verify';
   static const String passwordReset = '/reset-password';
   static const String logOut = '/logout';
+  static const String deleteAccount = '/account/delete';
   static const String updatePass = '/password/update';
   static const String home = '/home';
   static const String config = '/config';

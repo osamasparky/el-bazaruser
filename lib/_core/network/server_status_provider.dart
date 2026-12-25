@@ -1,11 +1,25 @@
+import 'package:zeina/_core/strings/endpoints.dart';
 import 'package:zeina/feature/settings/controller/settings_ctrl.dart';
 import 'package:zeina/routes/go_route_name.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
+// The package's default probes are public demo APIs (dummyapi.online,
+// jsonplaceholder, fakestoreapi) that are often unreachable, which showed the
+// "no internet" page on working connections. Probe our own server first, then
+// two well-known hosts; any HTTP answer from any of them means we are online.
+final _connectionChecker = InternetConnectionChecker.createInstance(
+  addresses: [
+    AddressCheckOption(uri: Uri.parse(Endpoints.baseUrl)),
+    AddressCheckOption(uri: Uri.parse('https://www.google.com/generate_204')),
+    AddressCheckOption(uri: Uri.parse('https://one.one.one.one')),
+  ],
+);
+
 final connectionProvider = StreamProvider<bool>((ref) async* {
-  yield* InternetConnectionChecker.instance.onStatusChange.map((event) {
-    return event == InternetConnectionStatus.connected;
+  yield* _connectionChecker.onStatusChange.map((event) {
+    // "slow" is still a working connection.
+    return event != InternetConnectionStatus.disconnected;
   });
 });
 

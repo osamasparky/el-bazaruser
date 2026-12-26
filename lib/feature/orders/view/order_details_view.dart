@@ -251,7 +251,7 @@ class OrderDetailsView extends ConsumerWidget {
                                     child: Assets.logo.phoneCall.image(height: 25),
                                   ),
                                 ),
-                                if (config?.deliveryChatEnabled ?? false) ...[
+                                if ((config?.deliveryManEnabled ?? false) && (config?.deliveryChatEnabled ?? false)) ...[
                                   const Gap(Insets.med),
                                   GestureDetector(
                                     onTap: () => RouteNames.deliveryChatDetails.pushNamed(context, pathParams: {

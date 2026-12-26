@@ -44,6 +44,7 @@ class SettingsModel {
     required this.pointConfig,
     required this.deliveryChatEnabled,
     required this.deliveryManEnabled,
+    this.sellerChatMode = 'app',
   });
 
   factory SettingsModel.fromJson(String source) => SettingsModel.fromMap(json.decode(source));
@@ -90,6 +91,11 @@ class SettingsModel {
       },
       deliveryChatEnabled: map.parseBool('chat_with_deliveryman'),
       deliveryManEnabled: map.parseBool('delivery_man_module'),
+      sellerChatMode: switch (map['seller_chat_mode']) {
+        'whatsapp' => 'whatsapp',
+        'off' => 'off',
+        _ => 'app',
+      },
     );
   }
 
@@ -131,6 +137,11 @@ class SettingsModel {
   final bool deliveryManEnabled;
   final bool deliveryChatEnabled;
 
+  /// How customers reach sellers, set in the admin panel: app | whatsapp | off.
+  final String sellerChatMode;
+  bool get sellerChatInApp => sellerChatMode == 'app';
+  bool get sellerChatOnWhatsapp => sellerChatMode == 'whatsapp';
+
   RangeValues get filterRange => RangeValues(filterMinRange.toDouble(), filterMaxRange.toDouble());
 
   Map<String, dynamic> toMap() => {
@@ -171,6 +182,7 @@ class SettingsModel {
         'reward_point_configurations': pointConfig.map((x) => x.toMap()).toList(),
         'delivery_man_module': deliveryManEnabled,
         'chat_with_deliveryman': deliveryChatEnabled,
+        'seller_chat_mode': sellerChatMode,
       };
 
   String toJson() => json.encode(toMap());

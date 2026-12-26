@@ -1,4 +1,6 @@
 import 'package:zeina/feature/auth/controller/auth_ctrl.dart';
+import 'package:zeina/feature/chat_with_seller/whatsapp_chat.dart';
+import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/feature/products/view/local/product_card.dart';
 import 'package:zeina/feature/store/controller/shop_ctrl.dart';
 import 'package:zeina/feature/store/view/local/store_loader.dart';
@@ -133,6 +135,13 @@ class StoreHeader extends HookConsumerWidget {
     final isFollowing = storeData.store.followers.contains(userID);
     final isLoggedIn = ref.watch(authCtrlProvider);
     final tr = context.tr;
+    final chatMode = ref.watch(settingsProvider.select((s) => s?.settings.sellerChatMode)) ?? 'app';
+    final sellerWhatsapp = (storeData.store.whatsappNumber ?? '').trim();
+    final showChat = switch (chatMode) {
+      'whatsapp' => sellerWhatsapp.isNotEmpty,
+      'off' => false,
+      _ => true,
+    };
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -260,17 +269,22 @@ class StoreHeader extends HookConsumerWidget {
                       ),
                     ),
                     const Spacer(),
-                    GestureDetector(
-                      onTap: () {
-                        RouteNames.sellerChatDetails.pushNamed(
-                          context,
-                          pathParams: {
-                            'id': '${storeData.store.storeId}',
-                          },
-                        );
-                      },
-                      child: Assets.logo.chat.image(height: 35),
-                    ),
+                    if (showChat)
+                      GestureDetector(
+                        onTap: () {
+                          if (chatMode == 'whatsapp') {
+                            openWhatsappChat(sellerWhatsapp);
+                            return;
+                          }
+                          RouteNames.sellerChatDetails.pushNamed(
+                            context,
+                            pathParams: {
+                              'id': '${storeData.store.storeId}',
+                            },
+                          );
+                        },
+                        child: Assets.logo.chat.image(height: 35),
+                      ),
                     const Gap(Insets.med),
                     if (isLoggedIn)
                       FilledButton(

@@ -1,5 +1,7 @@
 import 'package:badges/badges.dart' as badges;
 import 'package:zeina/feature/auth/controller/auth_ctrl.dart';
+import 'package:zeina/feature/chat_with_seller/whatsapp_chat.dart';
+import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/feature/cart/controller/carts_ctrl.dart';
 import 'package:zeina/feature/product_review/view/product_review_view.dart';
 import 'package:zeina/feature/products/controller/product_ctrl.dart';
@@ -99,6 +101,12 @@ class ProductDetailsView extends HookConsumerWidget {
         }
 
         final store = product?.store ?? digitalProduct?.store;
+        final chatMode = ref.watch(settingsProvider.select((s) => s?.settings.sellerChatMode)) ?? 'app';
+        bool showSellerChat(StoreModel s) => switch (chatMode) {
+              'whatsapp' => (s.whatsappNumber ?? '').trim().isNotEmpty,
+              'off' => false,
+              _ => true,
+            };
 
         final productUrl = isProduct ? product.url : digitalProduct?.url;
 
@@ -202,7 +210,7 @@ class ProductDetailsView extends HookConsumerWidget {
                                       child: Text(context.tr.buy_now),
                                     ),
                                   ),
-                                if (isLoggedIn && store != null)
+                                if (isLoggedIn && store != null && showSellerChat(store))
                                   Flexible(
                                     child: SubmitButton(
                                       style: OutlinedButton.styleFrom(
@@ -213,6 +221,10 @@ class ProductDetailsView extends HookConsumerWidget {
                                         ),
                                       ),
                                       onPressed: () {
+                                        if (chatMode == 'whatsapp') {
+                                          openWhatsappChat(store.whatsappNumber ?? '', text: productUrl);
+                                          return;
+                                        }
                                         RouteNames.sellerChatDetails.pushNamed(
                                           context,
                                           pathParams: {

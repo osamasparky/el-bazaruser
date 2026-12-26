@@ -193,7 +193,7 @@ class KDrawerMenu extends HookConsumerWidget {
                             style: context.textTheme.titleLarge,
                           ),
                         ),
-                  if (isLoggedIn)
+                  if (isLoggedIn && (config?.sellerChatInApp ?? true))
                     ListTile(
                       onTap: () {
                         RouteNames.sellerChatList.pushNamed(context);

@@ -4,6 +4,24 @@ import 'package:collection/collection.dart';
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/models/models.dart';
 
+/// The home screen blocks as the app shipped them; used until the admin saves a layout.
+const kDefaultHomeLayout = <String>[
+  'slider',
+  'categories',
+  'flash_sale',
+  'campaigns',
+  'suggested',
+  'todays_deal',
+  'best_selling',
+  'banner_1',
+  'new_arrivals',
+  'brands',
+  'digital',
+  'stores',
+  'banner_2',
+  'category_sections',
+];
+
 class ConfigModel {
   const ConfigModel({
     required this.settings,
@@ -22,6 +40,7 @@ class ConfigModel {
     required this.defaultCurrency,
     required this.zones,
     this.deliveryArea,
+    this.homeLayout = kDefaultHomeLayout,
   });
 
   factory ConfigModel.fromJson(String source) => ConfigModel.fromMap(json.decode(source));
@@ -56,6 +75,7 @@ class ConfigModel {
       ),
       zones: ShippingZone.fromList(map['shipping_zones']),
       deliveryArea: DeliveryArea.fromMap(map['delivery_area']),
+      homeLayout: _parseHomeLayout(map['app_home_layout']),
     );
   }
 
@@ -74,6 +94,14 @@ class ConfigModel {
   final List<ShippingData> shippingData;
   final List<SocialIcon> socialContacts;
   final List<ShippingZone> zones;
+
+  /// Home screen blocks, in order (Admin > App home screen). Hidden blocks are left out.
+  final List<String> homeLayout;
+
+  static List<String> _parseHomeLayout(Object? value) {
+    if (value is! List) return kDefaultHomeLayout;
+    return value.map((e) => e.toString()).where((e) => e.isNotEmpty).toList();
+  }
 
   /// The one area El-Bazar delivers to; null when the server has none set.
   final DeliveryArea? deliveryArea;
@@ -124,6 +152,7 @@ class ConfigModel {
       },
       'shipping_zones': {'data': zones.map((e) => e.toMap()).toList()},
       if (deliveryArea != null) 'delivery_area': deliveryArea!.toMap(),
+      'app_home_layout': homeLayout,
     };
     return data;
   }

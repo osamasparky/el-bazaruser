@@ -1,3 +1,4 @@
+import 'package:zeina/models/settings/config_model.dart' show kDefaultHomeLayout;
 import 'package:zeina/_core/common/popup_ads.dart';
 import 'package:badges/badges.dart' as badges;
 import 'package:zeina/_core/_core.dart';
@@ -36,6 +37,7 @@ class HomePage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final cartList = ref.watch(cartCtrlProvider);
     final frontendSection = ref.watch(settingsProvider.select((v) => v?.frontendSection));
+    final homeLayout = ref.watch(settingsProvider.select((v) => v?.homeLayout)) ?? kDefaultHomeLayout;
 
     final isLoggedIn = ref.watch(authCtrlProvider);
     final homePageData = ref.watch(homeCtrlProvider);
@@ -121,6 +123,364 @@ class HomePage extends HookConsumerWidget {
                       error: (err, s) => ErrorView.reload(err, s, () => homeReload()),
                       loading: () => const HomePageLoading(),
                       data: (homeData) {
+                        final blocks = <String, List<Widget>>{
+                          'slider': [
+                            //! image slider :-------------------------------
+                            if (homeData.isSliderNotEmpty) ImageSlider(banners: homeData.banners.bannersData),
+                            const SizedBox(height: 5),
+                          ],
+                          'categories': [
+                            //! Categories :----------------------------------
+                            Padding(
+                              padding: defaultPadding,
+                              child: Column(
+                                children: [
+                                  SectionHeader(
+                                    title: tr.category,
+                                    onTrailingTap: () {
+                                      RouteNames.categories.goNamed(context);
+                                    },
+                                  ),
+                                  const SizedBox(height: 5),
+                                  if (homeData.isCategoriesNotEmpty)
+                                    CategoryShowcase(
+                                      categories:
+                                          homeData.categories.categoriesData.takeFirst(context.onMobile ? 8 : 16),
+                                    )
+                                  else
+                                    Center(
+                                      child: NoItemsAnimation(
+                                        hight: 100,
+                                        style: context.textTheme.bodyLarge,
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 25),
+                          ],
+                          'flash_sale': [
+                            //! Flash Sale :----------------------------------
+                            if (homeData.flash != null) ...[
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: EbColors.ivory,
+                                  borderRadius: BorderRadius.circular(22),
+                                ),
+                                margin: const EdgeInsets.symmetric(horizontal: 12),
+                                padding: defaultPadding.copyWith(bottom: 20, top: 5),
+                                child: Column(
+                                  children: [
+                                    FlashTimeCounter(
+                                      onlyTimer: false,
+                                      duration: homeData.flash!.endDate.difference(DateTime.now()),
+                                      section: frontendSection?.flashSale,
+                                    ),
+                                    InkWell(
+                                      onTap: () {
+                                        RouteNames.flashDeals.pushNamed(context);
+                                      },
+                                      child: FlashDealView(
+                                        products: homeData.flash!.products,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 15),
+                            ],
+                          ],
+                          'campaigns': [
+                            //! Campaign :-----------------------------------------
+                            if (homeData.isCampaignsNotEmpty) ...[
+                              Padding(
+                                padding: defaultPadding,
+                                child: SectionHeader(
+                                  title: frontendSection?.campaign?.heading ?? '',
+                                  onTrailingTap: () {
+                                    RouteNames.campaigns.goNamed(context);
+                                  },
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              CampaignSlider(
+                                campaigns: homeData.campaigns.listData,
+                              ),
+                              const SizedBox(height: 15),
+                            ],
+                          ],
+                          'suggested': [
+                            //! Suggest Product :----------------------------------
+                            Padding(
+                              padding: defaultPadding,
+                              child: Column(
+                                children: [
+                                  SectionHeader(
+                                    title: tr.suggest_product,
+                                    onTrailingTap: () {
+                                      RouteNames.productsView.goNamed(
+                                        context,
+                                        query: {'t': CachedKeys.suggestedProducts},
+                                      );
+                                    },
+                                  ),
+                                  const SizedBox(height: 5),
+                                  if (homeData.isSuggestedProductsNotEmpty)
+                                    SuggestProductView(
+                                      products: homeData.suggestedProducts.listData,
+                                    )
+                                  else
+                                    Center(
+                                      child: NoItemsAnimation(
+                                        hight: 100,
+                                        style: context.textTheme.bodyLarge,
+                                      ),
+                                    ),
+                                  const SizedBox(height: 10),
+                                ],
+                              ),
+                            ),
+                          ],
+                          'todays_deal': [
+                            //! TOdays deals :----------------------------------
+                            Padding(
+                              padding: defaultPadding,
+                              child: Column(
+                                children: [
+                                  SectionHeader(
+                                    title: frontendSection?.todaysDeal?.heading ?? '',
+                                    onTrailingTap: () {
+                                      RouteNames.productsView.goNamed(
+                                        context,
+                                        query: {'t': CachedKeys.todaysProducts},
+                                      );
+                                    },
+                                  ),
+                                  const SizedBox(height: 5),
+                                  if (homeData.isTodaysDealNotEmpty)
+                                    ProductShowcase(
+                                      products: homeData.todayDeals.listData.takeFirst(),
+                                      type: CachedKeys.todaysProducts,
+                                    )
+                                  else
+                                    Center(
+                                      child: NoItemsAnimation(
+                                        hight: 100,
+                                        style: context.textTheme.bodyLarge,
+                                      ),
+                                    ),
+                                  const SizedBox(height: 15),
+                                ],
+                              ),
+                            ),
+                          ],
+                          'best_selling': [
+                            //! Best selling Products :----------------------------------
+                            Padding(
+                              padding: defaultPadding,
+                              child: Column(
+                                children: [
+                                  SectionHeader(
+                                    title: frontendSection?.bestSelling?.heading ?? '',
+                                    onTrailingTap: () {
+                                      RouteNames.productsView.goNamed(
+                                        context,
+                                        query: {'t': CachedKeys.bestSaleProducts},
+                                      );
+                                    },
+                                  ),
+                                  const SizedBox(height: 5),
+                                  if (homeData.isBestSellingNotEmpty)
+                                    ProductShowcase(
+                                      products: homeData.bestSelling.listData,
+                                      type: CachedKeys.bestSaleProducts,
+                                    )
+                                  else
+                                    Center(
+                                      child: NoItemsAnimation(
+                                        hight: 100,
+                                        style: context.textTheme.bodyLarge,
+                                      ),
+                                    ),
+                                  const SizedBox(height: 25),
+                                ],
+                              ),
+                            ),
+                          ],
+                          'banner_1': [
+                            //! promotional banner 1nst :----------------------------------
+                            if (pb1 != null)
+                              InkWell(
+                                child: HostedImage(
+                                  pb1,
+                                  width: double.infinity,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            const SizedBox(height: 15),
+                          ],
+                          'new_arrivals': [
+                            //! New Arrival :----------------------------------
+                            Padding(
+                              padding: defaultPadding,
+                              child: Column(
+                                children: [
+                                  SectionHeader(
+                                    title: frontendSection?.newArrivals?.heading ?? '',
+                                    onTrailingTap: () {
+                                      RouteNames.productsView.goNamed(
+                                        context,
+                                        query: {'t': CachedKeys.newProducts},
+                                      );
+                                    },
+                                  ),
+                                  const SizedBox(height: 5),
+                                  if (homeData.newArrival.listData.isNotEmpty)
+                                    ProductShowcase(
+                                      products: homeData.newArrival.listData,
+                                      type: CachedKeys.newProducts,
+                                    )
+                                  else
+                                    Center(
+                                      child: NoItemsAnimation(
+                                        hight: 100,
+                                        style: context.textTheme.bodyLarge,
+                                      ),
+                                    ),
+                                  const SizedBox(height: 15),
+                                ],
+                              ),
+                            ),
+                          ],
+                          'brands': [
+                            //! Brands :----------------------------------
+                            Padding(
+                              padding: defaultPadding,
+                              child: Column(
+                                children: [
+                                  SectionHeader(
+                                    title: tr.brands,
+                                    onTrailingTap: () => RouteNames.brands.goNamed(context),
+                                  ),
+                                  const SizedBox(height: 5),
+                                  if (homeData.brands.brandsData.isNotEmpty)
+                                    BrandShowcase(
+                                      brands: homeData.brands.brandsData.takeFirst(context.onMobile ? 6 : 10),
+                                    )
+                                  else
+                                    Center(
+                                      child: NoItemsAnimation(
+                                        hight: 100,
+                                        style: context.textTheme.bodyLarge,
+                                      ),
+                                    ),
+                                  const SizedBox(height: 15),
+                                ],
+                              ),
+                            ),
+                          ],
+                          'digital': [
+                            //! Digital Products :----------------------------
+                            // Hidden when the section is off in the admin (Frontend sections)
+                            // or there are no active digital products; shows again when re-enabled.
+                            if (frontendSection?.digitalProducts != null &&
+                                homeData.digitalProducts.listData.isNotEmpty)
+                              Padding(
+                                padding: defaultPadding,
+                                child: Column(
+                                  children: [
+                                    SectionHeader(
+                                      title: frontendSection?.digitalProducts?.heading ?? '',
+                                      onTrailingTap: () {
+                                        RouteNames.productsView.goNamed(
+                                          context,
+                                          query: {'t': CachedKeys.digitalProducts},
+                                        );
+                                      },
+                                    ),
+                                    const SizedBox(height: 5),
+                                    if (homeData.digitalProducts.listData.isNotEmpty)
+                                      DigitalProductShowcase(
+                                        data: homeData.digitalProducts.listData,
+                                      )
+                                    else
+                                      Center(
+                                        child: NoItemsAnimation(
+                                          hight: 100,
+                                          style: context.textTheme.bodyLarge,
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                          ],
+                          'stores': [
+                            //! Store :----------------------------------
+                            Padding(
+                              padding: defaultPadding,
+                              child: Column(
+                                children: [
+                                  SectionHeader(
+                                    title: tr.store,
+                                    onTrailingTap: () {
+                                      RouteNames.allStore.pushNamed(context);
+                                    },
+                                  ),
+                                  const SizedBox(height: 5),
+                                  if (homeData.isStoresNotEmpty)
+                                    StoreShowcase(homeData.stores.listData)
+                                  else
+                                    Center(
+                                      child: NoItemsAnimation(
+                                        hight: 100,
+                                        style: context.textTheme.bodyLarge,
+                                      ),
+                                    ),
+                                  const SizedBox(height: 25),
+                                ],
+                              ),
+                            ),
+                          ],
+                          'banner_2': [
+                            //! promotional banner 2nd :----------------------------------
+                            if (pb2 != null)
+                              InkWell(
+                                child: HostedImage(
+                                  pb2,
+                                  width: double.infinity,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            const SizedBox(height: 15),
+                          ],
+                          'category_sections': [
+                            //! Dynamic Category :----------------------------------
+                            for (final category in homeData.dynamicCategory)
+                              if (category.products.isNotEmpty)
+                                Padding(
+                                  padding: defaultPadding,
+                                  child: Column(
+                                    children: [
+                                      SectionHeader(
+                                        title: category.homeTitle ?? '',
+                                        onTrailingTap: () {
+                                          RouteNames.categoryProducts.pushNamed(
+                                            context,
+                                            pathParams: {'id': category.category.uid},
+                                          );
+                                        },
+                                      ),
+                                      const SizedBox(height: 5),
+                                      ProductShowcase(
+                                        products: category.products.listData,
+                                        type: category.homeTitle ?? HeroTags.random,
+                                      ),
+                                      const SizedBox(height: 15),
+                                    ],
+                                  ),
+                                ),
+                          ],
+                        };
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -170,347 +530,8 @@ class HomePage extends HookConsumerWidget {
                               ),
                             ),
 
-                            //! image slider :-------------------------------
-                            if (homeData.isSliderNotEmpty) ImageSlider(banners: homeData.banners.bannersData),
-                            const SizedBox(height: 5),
-
-                            //! Categories :----------------------------------
-                            Padding(
-                              padding: defaultPadding,
-                              child: Column(
-                                children: [
-                                  SectionHeader(
-                                    title: tr.category,
-                                    onTrailingTap: () {
-                                      RouteNames.categories.goNamed(context);
-                                    },
-                                  ),
-                                  const SizedBox(height: 5),
-                                  if (homeData.isCategoriesNotEmpty)
-                                    CategoryShowcase(
-                                      categories:
-                                          homeData.categories.categoriesData.takeFirst(context.onMobile ? 8 : 16),
-                                    )
-                                  else
-                                    Center(
-                                      child: NoItemsAnimation(
-                                        hight: 100,
-                                        style: context.textTheme.bodyLarge,
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 25),
-
-                            //! Flash Sale :----------------------------------
-                            if (homeData.flash != null) ...[
-                              Container(
-                                decoration: BoxDecoration(
-                                  color: EbColors.ivory,
-                                  borderRadius: BorderRadius.circular(22),
-                                ),
-                                margin: const EdgeInsets.symmetric(horizontal: 12),
-                                padding: defaultPadding.copyWith(bottom: 20, top: 5),
-                                child: Column(
-                                  children: [
-                                    FlashTimeCounter(
-                                      onlyTimer: false,
-                                      duration: homeData.flash!.endDate.difference(DateTime.now()),
-                                      section: frontendSection?.flashSale,
-                                    ),
-                                    InkWell(
-                                      onTap: () {
-                                        RouteNames.flashDeals.pushNamed(context);
-                                      },
-                                      child: FlashDealView(
-                                        products: homeData.flash!.products,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 15),
-                            ],
-
-                            //! Campaign :-----------------------------------------
-                            if (homeData.isCampaignsNotEmpty) ...[
-                              Padding(
-                                padding: defaultPadding,
-                                child: SectionHeader(
-                                  title: frontendSection?.campaign?.heading ?? '',
-                                  onTrailingTap: () {
-                                    RouteNames.campaigns.goNamed(context);
-                                  },
-                                ),
-                              ),
-                              const SizedBox(height: 5),
-                              CampaignSlider(
-                                campaigns: homeData.campaigns.listData,
-                              ),
-                              const SizedBox(height: 15),
-                            ],
-
-                            //! Suggest Product :----------------------------------
-                            Padding(
-                              padding: defaultPadding,
-                              child: Column(
-                                children: [
-                                  SectionHeader(
-                                    title: tr.suggest_product,
-                                    onTrailingTap: () {
-                                      RouteNames.productsView.goNamed(
-                                        context,
-                                        query: {'t': CachedKeys.suggestedProducts},
-                                      );
-                                    },
-                                  ),
-                                  const SizedBox(height: 5),
-                                  if (homeData.isSuggestedProductsNotEmpty)
-                                    SuggestProductView(
-                                      products: homeData.suggestedProducts.listData,
-                                    )
-                                  else
-                                    Center(
-                                      child: NoItemsAnimation(
-                                        hight: 100,
-                                        style: context.textTheme.bodyLarge,
-                                      ),
-                                    ),
-                                  const SizedBox(height: 10),
-                                ],
-                              ),
-                            ),
-
-                            //! TOdays deals :----------------------------------
-                            Padding(
-                              padding: defaultPadding,
-                              child: Column(
-                                children: [
-                                  SectionHeader(
-                                    title: frontendSection?.todaysDeal?.heading ?? '',
-                                    onTrailingTap: () {
-                                      RouteNames.productsView.goNamed(
-                                        context,
-                                        query: {'t': CachedKeys.todaysProducts},
-                                      );
-                                    },
-                                  ),
-                                  const SizedBox(height: 5),
-                                  if (homeData.isTodaysDealNotEmpty)
-                                    ProductShowcase(
-                                      products: homeData.todayDeals.listData.takeFirst(),
-                                      type: CachedKeys.todaysProducts,
-                                    )
-                                  else
-                                    Center(
-                                      child: NoItemsAnimation(
-                                        hight: 100,
-                                        style: context.textTheme.bodyLarge,
-                                      ),
-                                    ),
-                                  const SizedBox(height: 15),
-                                ],
-                              ),
-                            ),
-
-                            //! Best selling Products :----------------------------------
-                            Padding(
-                              padding: defaultPadding,
-                              child: Column(
-                                children: [
-                                  SectionHeader(
-                                    title: frontendSection?.bestSelling?.heading ?? '',
-                                    onTrailingTap: () {
-                                      RouteNames.productsView.goNamed(
-                                        context,
-                                        query: {'t': CachedKeys.bestSaleProducts},
-                                      );
-                                    },
-                                  ),
-                                  const SizedBox(height: 5),
-                                  if (homeData.isBestSellingNotEmpty)
-                                    ProductShowcase(
-                                      products: homeData.bestSelling.listData,
-                                      type: CachedKeys.bestSaleProducts,
-                                    )
-                                  else
-                                    Center(
-                                      child: NoItemsAnimation(
-                                        hight: 100,
-                                        style: context.textTheme.bodyLarge,
-                                      ),
-                                    ),
-                                  const SizedBox(height: 25),
-                                ],
-                              ),
-                            ),
-
-                            //! promotional banner 1nst :----------------------------------
-                            if (pb1 != null)
-                              InkWell(
-                                child: HostedImage(
-                                  pb1,
-                                  width: double.infinity,
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            const SizedBox(height: 15),
-
-                            //! New Arrival :----------------------------------
-                            Padding(
-                              padding: defaultPadding,
-                              child: Column(
-                                children: [
-                                  SectionHeader(
-                                    title: frontendSection?.newArrivals?.heading ?? '',
-                                    onTrailingTap: () {
-                                      RouteNames.productsView.goNamed(
-                                        context,
-                                        query: {'t': CachedKeys.newProducts},
-                                      );
-                                    },
-                                  ),
-                                  const SizedBox(height: 5),
-                                  if (homeData.newArrival.listData.isNotEmpty)
-                                    ProductShowcase(
-                                      products: homeData.newArrival.listData,
-                                      type: CachedKeys.newProducts,
-                                    )
-                                  else
-                                    Center(
-                                      child: NoItemsAnimation(
-                                        hight: 100,
-                                        style: context.textTheme.bodyLarge,
-                                      ),
-                                    ),
-                                  const SizedBox(height: 15),
-                                ],
-                              ),
-                            ),
-
-                            //! Brands :----------------------------------
-                            Padding(
-                              padding: defaultPadding,
-                              child: Column(
-                                children: [
-                                  SectionHeader(
-                                    title: tr.brands,
-                                    onTrailingTap: () => RouteNames.brands.goNamed(context),
-                                  ),
-                                  const SizedBox(height: 5),
-                                  if (homeData.brands.brandsData.isNotEmpty)
-                                    BrandShowcase(
-                                      brands: homeData.brands.brandsData.takeFirst(context.onMobile ? 6 : 10),
-                                    )
-                                  else
-                                    Center(
-                                      child: NoItemsAnimation(
-                                        hight: 100,
-                                        style: context.textTheme.bodyLarge,
-                                      ),
-                                    ),
-                                  const SizedBox(height: 15),
-                                ],
-                              ),
-                            ),
-
-                            //! Digital Products :----------------------------
-                            // Hidden when the section is off in the admin (Frontend sections)
-                            // or there are no active digital products; shows again when re-enabled.
-                            if (frontendSection?.digitalProducts != null &&
-                                homeData.digitalProducts.listData.isNotEmpty)
-                              Padding(
-                                padding: defaultPadding,
-                                child: Column(
-                                  children: [
-                                    SectionHeader(
-                                      title: frontendSection?.digitalProducts?.heading ?? '',
-                                      onTrailingTap: () {
-                                        RouteNames.productsView.goNamed(
-                                          context,
-                                          query: {'t': CachedKeys.digitalProducts},
-                                        );
-                                      },
-                                    ),
-                                    const SizedBox(height: 5),
-                                    if (homeData.digitalProducts.listData.isNotEmpty)
-                                      DigitalProductShowcase(
-                                        data: homeData.digitalProducts.listData,
-                                      )
-                                    else
-                                      Center(
-                                        child: NoItemsAnimation(
-                                          hight: 100,
-                                          style: context.textTheme.bodyLarge,
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-
-                            //! Store :----------------------------------
-                            Padding(
-                              padding: defaultPadding,
-                              child: Column(
-                                children: [
-                                  SectionHeader(
-                                    title: tr.store,
-                                    onTrailingTap: () {
-                                      RouteNames.allStore.pushNamed(context);
-                                    },
-                                  ),
-                                  const SizedBox(height: 5),
-                                  if (homeData.isStoresNotEmpty)
-                                    StoreShowcase(homeData.stores.listData)
-                                  else
-                                    Center(
-                                      child: NoItemsAnimation(
-                                        hight: 100,
-                                        style: context.textTheme.bodyLarge,
-                                      ),
-                                    ),
-                                  const SizedBox(height: 25),
-                                ],
-                              ),
-                            ),
-
-                            //! promotional banner 2nd :----------------------------------
-                            if (pb2 != null)
-                              InkWell(
-                                child: HostedImage(
-                                  pb2,
-                                  width: double.infinity,
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                            const SizedBox(height: 15),
-
-                            //! Dynamic Category :----------------------------------
-                            for (final category in homeData.dynamicCategory)
-                              if (category.products.isNotEmpty)
-                                Padding(
-                                  padding: defaultPadding,
-                                  child: Column(
-                                    children: [
-                                      SectionHeader(
-                                        title: category.homeTitle ?? '',
-                                        onTrailingTap: () {
-                                          RouteNames.categoryProducts.pushNamed(
-                                            context,
-                                            pathParams: {'id': category.category.uid},
-                                          );
-                                        },
-                                      ),
-                                      const SizedBox(height: 5),
-                                      ProductShowcase(
-                                        products: category.products.listData,
-                                        type: category.homeTitle ?? HeroTags.random,
-                                      ),
-                                      const SizedBox(height: 15),
-                                    ],
-                                  ),
-                                ),
+                            // Blocks in the order set in Admin > App home screen.
+                            for (final key in homeLayout) ...?blocks[key],
 
                             //! All products :----------------------------------
                             Padding(

@@ -66,7 +66,7 @@ class LoginPage extends HookConsumerWidget {
       if (!validateField()) return;
 
       loadingManual.value = true;
-      await authCtrl().verifyOTP(otpCtrl.text);
+      await authCtrl().verifyOTP(otpCtrl.text, identifier: emailCtrl.text);
       showOTPBox.value = false;
       loadingManual.value = false;
       otpCtrl.clear();

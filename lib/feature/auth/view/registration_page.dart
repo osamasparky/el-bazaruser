@@ -75,7 +75,10 @@ class RegistrationPage extends HookConsumerWidget {
       if (!validateField()) return;
 
       isLoading.value = true;
-      await authCtrl().verifyOTP(otpCtrl.text);
+      await authCtrl().verifyOTP(
+        otpCtrl.text,
+        identifier: emailCtrl.text.trim().isNotEmpty ? emailCtrl.text : phoneCtrl.text,
+      );
       showOTPBox.value = false;
       isLoading.value = false;
       otpCtrl.clear();

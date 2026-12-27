@@ -118,9 +118,14 @@ class AuthRepo {
     }
   }
 
-  FutureEither<ApiResponse<AuthAccessToken>> verifyOTP(String otp) async {
+  /// [identifier] is the email or phone the code was sent for: the server
+  /// checks the code against that account only.
+  FutureEither<ApiResponse<AuthAccessToken>> verifyOTP(String otp, {String? identifier}) async {
     try {
-      final response = await _dio.post(Endpoints.verifyOTP, data: {'otp': otp});
+      final response = await _dio.post(
+        Endpoints.verifyOTP,
+        data: {'otp': otp, if (identifier != null && identifier.trim().isNotEmpty) 'email': identifier.trim()},
+      );
 
       final authRes = ApiResponse.fromMap(
         response.data,

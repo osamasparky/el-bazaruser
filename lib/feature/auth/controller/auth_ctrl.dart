@@ -71,8 +71,8 @@ class AuthCtrlNotifier extends Notifier<bool> {
     );
   }
 
-  Future<void> verifyOTP(String otp) async {
-    final res = await _repo.verifyOTP(otp);
+  Future<void> verifyOTP(String otp, {String? identifier}) async {
+    final res = await _repo.verifyOTP(otp, identifier: identifier);
     await _etherFold(res);
   }
 

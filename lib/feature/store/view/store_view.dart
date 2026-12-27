@@ -1,3 +1,4 @@
+import 'package:zeina/_core/common/popup_ads.dart';
 import 'package:zeina/feature/auth/controller/auth_ctrl.dart';
 import 'package:zeina/feature/chat_with_seller/whatsapp_chat.dart';
 import 'package:zeina/feature/settings/provider/settings_provider.dart';
@@ -24,92 +25,96 @@ class StoreView extends HookConsumerWidget {
     final storeCtrl = useCallback(() => ref.read(storeDetailsCtrlProvider(storeId).notifier));
     final tabCtrl = useTabController(initialLength: 2);
     final tr = context.tr;
-    return storeDetails.when(
-      loading: () => const StoreLoading(),
-      error: (e, s) => ErrorView.reload(
-        e,
-        s,
-        () => ref.refresh(storeDetailsCtrlProvider(storeId)),
-      ),
-      data: (storeData) => Scaffold(
-        appBar: KAppBar(
-          leading: SquareButton.backButton(
-            onPressed: () => context.pop(),
-          ),
-          title: Text(tr.store),
-          actions: [
-            IconButton.outlined(
-              onPressed: () async {
-                await Share.shareUri(Uri.parse(storeData.store.link));
-              },
-              icon: const Icon(Icons.share_rounded),
-            ),
-            const SizedBox(width: 5)
-          ],
+    return PopupAdGate(
+      place: 'shop',
+      target: storeId,
+      child: storeDetails.when(
+        loading: () => const StoreLoading(),
+        error: (e, s) => ErrorView.reload(
+          e,
+          s,
+          () => ref.refresh(storeDetailsCtrlProvider(storeId)),
         ),
-        body: Padding(
-          padding: defaultPadding,
-          child: NestedScrollView(
-            physics: defaultScrollPhysics,
-            headerSliverBuilder: (context, _) => [
-              SliverToBoxAdapter(
-                child: StoreHeader(
-                  storeData: storeData,
-                  onFollowTap: () => storeCtrl().followShop(),
-                ),
+        data: (storeData) => Scaffold(
+          appBar: KAppBar(
+            leading: SquareButton.backButton(
+              onPressed: () => context.pop(),
+            ),
+            title: Text(tr.store),
+            actions: [
+              IconButton.outlined(
+                onPressed: () async {
+                  await Share.shareUri(Uri.parse(storeData.store.link));
+                },
+                icon: const Icon(Icons.share_rounded),
               ),
-              const SliverToBoxAdapter(child: SizedBox(height: 10)),
-              SliverToBoxAdapter(
-                child: TabBar.secondary(
-                  padding: const EdgeInsets.all(0),
-                  isScrollable: true,
-                  tabAlignment: TabAlignment.start,
+              const SizedBox(width: 5)
+            ],
+          ),
+          body: Padding(
+            padding: defaultPadding,
+            child: NestedScrollView(
+              physics: defaultScrollPhysics,
+              headerSliverBuilder: (context, _) => [
+                SliverToBoxAdapter(
+                  child: StoreHeader(
+                    storeData: storeData,
+                    onFollowTap: () => storeCtrl().followShop(),
+                  ),
+                ),
+                const SliverToBoxAdapter(child: SizedBox(height: 10)),
+                SliverToBoxAdapter(
+                  child: TabBar.secondary(
+                    padding: const EdgeInsets.all(0),
+                    isScrollable: true,
+                    tabAlignment: TabAlignment.start,
+                    controller: tabCtrl,
+                    tabs: [
+                      Tab(text: tr.products),
+                      Tab(text: tr.digital_products),
+                    ],
+                  ),
+                ),
+              ],
+              body: Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: TabBarView(
                   controller: tabCtrl,
-                  tabs: [
-                    Tab(text: tr.products),
-                    Tab(text: tr.digital_products),
+                  children: [
+                    if (storeData.products.listData.isEmpty)
+                      const Center(child: NoItemsAnimation())
+                    else
+                      MGridViewWithFooter(
+                        physics: const NeverScrollableScrollPhysics(),
+                        crossAxisCount: context.onMobile ? 2 : 4,
+                        crossAxisSpacing: 10,
+                        mainAxisSpacing: 10,
+                        onNext: () => storeCtrl().next(true),
+                        onPrevious: () => storeCtrl().previous(true),
+                        pagination: storeData.products.pagination,
+                        itemCount: storeData.products.listData.length,
+                        builder: (context, index) => ProductCard(
+                          product: storeData.products.listData[index],
+                          type: CachedKeys.shops,
+                        ),
+                      ),
+                    if (storeData.digitalProducts.listData.isEmpty)
+                      const Center(child: NoItemsAnimation())
+                    else
+                      MGridViewWithFooter(
+                        crossAxisCount: context.onMobile ? 2 : 4,
+                        crossAxisSpacing: 10,
+                        mainAxisSpacing: 10,
+                        onNext: () => storeCtrl().next(false),
+                        onPrevious: () => storeCtrl().previous(false),
+                        pagination: storeData.products.pagination,
+                        itemCount: storeData.digitalProducts.listData.length,
+                        builder: (context, index) => DigitalProductCard(
+                          product: storeData.digitalProducts.listData[index],
+                        ),
+                      ),
                   ],
                 ),
-              ),
-            ],
-            body: Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: TabBarView(
-                controller: tabCtrl,
-                children: [
-                  if (storeData.products.listData.isEmpty)
-                    const Center(child: NoItemsAnimation())
-                  else
-                    MGridViewWithFooter(
-                      physics: const NeverScrollableScrollPhysics(),
-                      crossAxisCount: context.onMobile ? 2 : 4,
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 10,
-                      onNext: () => storeCtrl().next(true),
-                      onPrevious: () => storeCtrl().previous(true),
-                      pagination: storeData.products.pagination,
-                      itemCount: storeData.products.listData.length,
-                      builder: (context, index) => ProductCard(
-                        product: storeData.products.listData[index],
-                        type: CachedKeys.shops,
-                      ),
-                    ),
-                  if (storeData.digitalProducts.listData.isEmpty)
-                    const Center(child: NoItemsAnimation())
-                  else
-                    MGridViewWithFooter(
-                      crossAxisCount: context.onMobile ? 2 : 4,
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 10,
-                      onNext: () => storeCtrl().next(false),
-                      onPrevious: () => storeCtrl().previous(false),
-                      pagination: storeData.products.pagination,
-                      itemCount: storeData.digitalProducts.listData.length,
-                      builder: (context, index) => DigitalProductCard(
-                        product: storeData.digitalProducts.listData[index],
-                      ),
-                    ),
-                ],
               ),
             ),
           ),

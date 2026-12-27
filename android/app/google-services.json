@@ -1,21 +1,40 @@
 {
   "project_info": {
-    "project_number": "249636283820",
-    "project_id": "zeina-ecommerce",
-    "storage_bucket": "zeina-ecommerce.firebasestorage.app"
+    "project_number": "86841203921",
+    "project_id": "el-bazar-app-90a74",
+    "storage_bucket": "el-bazar-app-90a74.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:249636283820:android:3e74f76d5e60015bca4609",
+        "mobilesdk_app_id": "1:86841203921:android:0b9902748e168e7fcd39f0",
         "android_client_info": {
-          "package_name": "com.meemdtt.zeinaUser"
+          "package_name": "com.elbazar.net"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDkMrM6Fuq3o1m7BmyG8QzN-pKQEkNaGRc"
+          "current_key": "AIzaSyBbeGBMg-xiaM_glpCFdJx4fvji2G6JkLs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:86841203921:android:8c20d9061aeef03dcd39f0",
+        "android_client_info": {
+          "package_name": "com.elbazar.net.vendor"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBbeGBMg-xiaM_glpCFdJx4fvji2G6JkLs"
         }
       ],
       "services": {

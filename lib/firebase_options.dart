@@ -49,20 +49,18 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDkMrM6Fuq3o1m7BmyG8QzN-pKQEkNaGRc',
-    appId: '1:249636283820:android:3e74f76d5e60015bca4609',
-    messagingSenderId: '249636283820',
-    projectId: 'zeina-ecommerce',
-    storageBucket: 'zeina-ecommerce.firebasestorage.app',
+    apiKey: 'AIzaSyBbeGBMg-xiaM_glpCFdJx4fvji2G6JkLs',
+    appId: '1:86841203921:android:0b9902748e168e7fcd39f0',
+    messagingSenderId: '86841203921',
+    projectId: 'el-bazar-app-90a74',
+    storageBucket: 'el-bazar-app-90a74.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDU6U1tIz6FnV_W9Lv93Y5gQutleTJ59iU',
-    appId: '1:249636283820:ios:d0392a8a7ca7be81ca4609',
-    messagingSenderId: '249636283820',
-    projectId: 'zeina-ecommerce',
-    storageBucket: 'zeina-ecommerce.firebasestorage.app',
-    iosBundleId: 'com.meemdtt.zeinaUser',
+    apiKey: 'AIzaSyAu35epB55XtT-bcNbyWLr0sxGP0AFaf6U',
+    appId: '1:86841203921:ios:857b5353e3bcabeecd39f0',
+    messagingSenderId: '86841203921',
+    projectId: 'el-bazar-app-90a74',
+    storageBucket: 'el-bazar-app-90a74.firebasestorage.app',
+    iosBundleId: 'com.elbazar.net',
   );
-
 }

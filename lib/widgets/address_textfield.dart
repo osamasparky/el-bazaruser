@@ -48,6 +48,8 @@ class KTextField extends StatelessWidget {
             textInputAction: textInputAction,
             controller: controller,
             keyboardType: keyboardType,
+            // Clear the "required" error as soon as the user types.
+            autovalidateMode: AutovalidateMode.onUserInteraction,
             decoration: InputDecoration(
               hintText: hinText,
             ),

@@ -33,9 +33,7 @@ class NoInternetPage extends HookConsumerWidget {
                     style: OutlinedButton.styleFrom(
                       fixedSize: const Size(150, 50),
                     ),
-                    onPressed: () async {
-                      ref.invalidate(serverStatusProvider);
-                    },
+                    onPressed: () => recheckConnection(ref),
                     icon: const Icon(Icons.refresh_rounded),
                     label: Text(context.tr.retry),
                   ),

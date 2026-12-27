@@ -17,11 +17,24 @@ final _connectionChecker = InternetConnectionChecker.createInstance(
 );
 
 final connectionProvider = StreamProvider<bool>((ref) async* {
-  yield* _connectionChecker.onStatusChange.map((event) {
+  yield* _connectionChecker.onStatusChange.asyncMap((event) async {
     // "slow" is still a working connection.
-    return event != InternetConnectionStatus.disconnected;
+    if (event != InternetConnectionStatus.disconnected) return true;
+    // Right after the app returns from the background the network can need a
+    // moment to wake up, so one failed probe is not proof of being offline.
+    for (final wait in const [Duration(seconds: 2), Duration(seconds: 4)]) {
+      await Future<void>.delayed(wait);
+      if (await _connectionChecker.hasConnection) return true;
+    }
+    return false;
   });
 });
+
+/// Checks the connection again now (used by the "retry" button).
+Future<void> recheckConnection(WidgetRef ref) async {
+  ref.invalidate(connectionProvider);
+  ref.invalidate(serverStatusProvider);
+}
 
 final serverStatusProvider = AutoDisposeNotifierProvider<ServerStatusNotifier, ServerStatus>(ServerStatusNotifier.new);
 

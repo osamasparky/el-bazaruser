@@ -32,6 +32,10 @@ final goRoutesProvider = Provider.autoDispose<GoRouter>((ref) {
 
       if (statusResult != null) return statusResult;
 
+      // Back online (or out of maintenance): leave the status page.
+      const statusPages = [RouteNames.noInternet, RouteNames.maintenance, RouteNames.invalidPurchase];
+      if (statusPages.any((r) => state.uri.path == r.path)) return RouteNames.home.path;
+
       if (isFirst) return RouteNames.onboard.path;
 
       return null;

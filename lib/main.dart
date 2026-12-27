@@ -85,6 +85,13 @@ class MyApp extends HookConsumerWidget {
           theme: theme.theme(true),
           darkTheme: theme.theme(false),
           routerConfig: routes,
+          // The iOS number pad has no "Done" key: tapping anywhere outside a
+          // field closes the keyboard.
+          builder: (context, child) => GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+            child: child,
+          ),
           locale: locale,
           supportedLocales: TR.delegate.supportedLocales,
           localizationsDelegates: const [

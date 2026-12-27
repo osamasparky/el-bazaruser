@@ -153,7 +153,8 @@ class HomePage extends HookConsumerWidget {
                                               tr.searchProductOrStore,
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
-                                              style: context.textTheme.bodyLarge?.copyWith(color: context.colors.onSurfaceVariant),
+                                              style: context.textTheme.bodyLarge
+                                                  ?.copyWith(color: context.colors.onSurfaceVariant),
                                             ),
                                           ),
                                         ],
@@ -410,34 +411,37 @@ class HomePage extends HookConsumerWidget {
                           ),
 
                           //! Digital Products :----------------------------
-                          Padding(
-                            padding: defaultPadding,
-                            child: Column(
-                              children: [
-                                SectionHeader(
-                                  title: frontendSection?.digitalProducts?.heading ?? '',
-                                  onTrailingTap: () {
-                                    RouteNames.productsView.goNamed(
-                                      context,
-                                      query: {'t': CachedKeys.digitalProducts},
-                                    );
-                                  },
-                                ),
-                                const SizedBox(height: 5),
-                                if (homeData.digitalProducts.listData.isNotEmpty)
-                                  DigitalProductShowcase(
-                                    data: homeData.digitalProducts.listData,
-                                  )
-                                else
-                                  Center(
-                                    child: NoItemsAnimation(
-                                      hight: 100,
-                                      style: context.textTheme.bodyLarge,
-                                    ),
+                          // Hidden when the section is off in the admin (Frontend sections)
+                          // or there are no active digital products; shows again when re-enabled.
+                          if (frontendSection?.digitalProducts != null && homeData.digitalProducts.listData.isNotEmpty)
+                            Padding(
+                              padding: defaultPadding,
+                              child: Column(
+                                children: [
+                                  SectionHeader(
+                                    title: frontendSection?.digitalProducts?.heading ?? '',
+                                    onTrailingTap: () {
+                                      RouteNames.productsView.goNamed(
+                                        context,
+                                        query: {'t': CachedKeys.digitalProducts},
+                                      );
+                                    },
                                   ),
-                              ],
+                                  const SizedBox(height: 5),
+                                  if (homeData.digitalProducts.listData.isNotEmpty)
+                                    DigitalProductShowcase(
+                                      data: homeData.digitalProducts.listData,
+                                    )
+                                  else
+                                    Center(
+                                      child: NoItemsAnimation(
+                                        hight: 100,
+                                        style: context.textTheme.bodyLarge,
+                                      ),
+                                    ),
+                                ],
+                              ),
                             ),
-                          ),
 
                           //! Store :----------------------------------
                           Padding(

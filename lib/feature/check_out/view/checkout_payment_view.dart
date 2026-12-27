@@ -36,6 +36,16 @@ class CheckoutPaymentView extends HookConsumerWidget {
     final isCarrierSpecific = config.settings.shippingConfig.type.isCarrierSpecific;
 
     final canShowCod = !settings.digitalPayment && settings.cashOnDelivery;
+
+    // Cash on delivery is the only choice: select it for the customer.
+    final onlyCod = canShowCod && !settings.offlinePayment;
+    final codSelected = checkout.payment?.isCOD ?? false;
+    useEffect(() {
+      if (onlyCod && !checkout.isWallet && !codSelected) {
+        Future.microtask(checkoutCtrl.setCodPayment);
+      }
+      return null;
+    }, [onlyCod, checkout.isWallet, codSelected]);
     final tr = context.tr;
     return Scaffold(
       appBar: KAppBar(

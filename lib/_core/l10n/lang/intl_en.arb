@@ -422,5 +422,8 @@
   "cash_on_delivery": "Cash on delivery",
   "order_placed_note": "Order was placed successfully",
   "download_error": "Download failed",
-  "no_more_messages": "No more messages"
+  "no_more_messages": "No more messages",
+  "update_required_title": "Update required",
+  "update_required_message": "A new version of the app is available. Please update to keep using it.",
+  "update_now": "Update now"
 }

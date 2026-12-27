@@ -659,7 +659,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "type_a_message": MessageLookupByLibrary.simpleMessage("Type a message"),
     "unfollow": MessageLookupByLibrary.simpleMessage("Unfollow"),
     "update": MessageLookupByLibrary.simpleMessage("Update"),
+    "update_now": MessageLookupByLibrary.simpleMessage("Update now"),
     "update_password": MessageLookupByLibrary.simpleMessage("Update Password"),
+    "update_required_message": MessageLookupByLibrary.simpleMessage(
+      "A new version of the app is available. Please update to keep using it.",
+    ),
+    "update_required_title": MessageLookupByLibrary.simpleMessage(
+      "Update required",
+    ),
     "updated": MessageLookupByLibrary.simpleMessage("Updated"),
     "userAddress": MessageLookupByLibrary.simpleMessage("Your Addresses"),
     "userName": MessageLookupByLibrary.simpleMessage("User name"),

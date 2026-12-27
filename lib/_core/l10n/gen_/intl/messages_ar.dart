@@ -579,7 +579,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "type_a_message": MessageLookupByLibrary.simpleMessage("اكتب رسالتك"),
     "unfollow": MessageLookupByLibrary.simpleMessage("بطّل متابعة"),
     "update": MessageLookupByLibrary.simpleMessage("احفظ"),
+    "update_now": MessageLookupByLibrary.simpleMessage("حدّث دلوقتي"),
     "update_password": MessageLookupByLibrary.simpleMessage("غيّر كلمة السر"),
+    "update_required_message": MessageLookupByLibrary.simpleMessage(
+      "فيه نسخة جديدة من التطبيق. لازم تحدّث عشان تكمل استخدامه.",
+    ),
+    "update_required_title": MessageLookupByLibrary.simpleMessage(
+      "تحديث مطلوب",
+    ),
     "updated": MessageLookupByLibrary.simpleMessage("اتحفظ"),
     "userAddress": MessageLookupByLibrary.simpleMessage("عناويني"),
     "userName": MessageLookupByLibrary.simpleMessage("اسم المستخدم"),

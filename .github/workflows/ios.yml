@@ -111,6 +111,12 @@ jobs:
           mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
           cp "$RUNNER_TEMP/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$UUID.mobileprovision"
           echo "PROFILE_NAME=$NAME" >> "$GITHUB_ENV"
+          # Universal Links need the Associated Domains capability in the profile.
+          # Until the profile is regenerated with it, build without (links open the website).
+          if ! /usr/libexec/PlistBuddy -c 'Print :Entitlements:com.apple.developer.associated-domains' "$RUNNER_TEMP/profile.plist" >/dev/null 2>&1; then
+            /usr/libexec/PlistBuddy -c 'Delete :com.apple.developer.associated-domains' ios/Runner/Runner.entitlements 2>/dev/null || true
+            echo "::warning title=Universal Links::provisioning profile has no Associated Domains; building without them"
+          fi
 
       - name: Configure manual signing
         if: steps.signing.outputs.enabled == 'true'

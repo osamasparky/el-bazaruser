@@ -32,6 +32,7 @@ import 'package:zeina/feature/orders/view/order_list_view.dart';
 import 'package:zeina/feature/orders/view/track_order_view.dart';
 import 'package:zeina/feature/payment/view/after_payment_page.dart';
 import 'package:zeina/feature/products/view/product_details_view.dart';
+import 'package:zeina/feature/products/view/product_link_page.dart';
 import 'package:zeina/feature/products/view/product_view.dart';
 import 'package:zeina/feature/region_settings/view/region_view.dart';
 import 'package:zeina/feature/settings/provider/settings_provider.dart';
@@ -83,6 +84,18 @@ final routeListProvider = Provider.family.autoDispose<List<RouteBase>, GlobalKey
   }
 
   final routeList = [
+    // Shared website links (App Links / Universal Links) open the product.
+    for (final path in const ['/product/:slug/:id', '/product/:slug/:id/:camp', '/digital/product/:slug/:id'])
+      GoRoute(
+        path: path,
+        pageBuilder: (context, state) => NoTransitionPage(
+          key: state.pageKey,
+          child: ProductLinkPage(
+            id: state.pathParameters['id']!,
+            campaignSlug: state.pathParameters['camp'],
+          ),
+        ),
+      ),
     GoRoute(
       path: RouteNames.splash.path,
       name: RouteNames.splash.name,

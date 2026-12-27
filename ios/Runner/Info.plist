@@ -97,5 +97,7 @@
 	<false/>
 	<key>UIStatusBarHidden</key>
 		<false/>
-	</dict>
+		<key>FlutterDeepLinkingEnabled</key>
+	<true/>
+</dict>
 </plist>

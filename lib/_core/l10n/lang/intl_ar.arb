@@ -422,5 +422,8 @@
   "cash_on_delivery": "الدفع عند الاستلام",
   "order_placed_note": "الطلب اتعمل بنجاح",
   "download_error": "التحميل ما نجحش",
-  "no_more_messages": "مفيش رسايل تانية"
+  "no_more_messages": "مفيش رسايل تانية",
+  "update_required_title": "تحديث مطلوب",
+  "update_required_message": "فيه نسخة جديدة من التطبيق. لازم تحدّث عشان تكمل استخدامه.",
+  "update_now": "حدّث دلوقتي"
 }

@@ -96,6 +96,7 @@ dependencies:
   cupertino_ui: ^1.1.8
   material_hooks: 0.1.0
   sign_in_with_apple: ^8.2.0
+  in_app_update: ^5.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

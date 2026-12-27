@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
+import '_core/common/force_update.dart';
 import 'routes/routes.dart';
 import 'themes/app_theme.dart';
 
@@ -87,10 +88,12 @@ class MyApp extends HookConsumerWidget {
           routerConfig: routes,
           // The iOS number pad has no "Done" key: tapping anywhere outside a
           // field closes the keyboard.
-          builder: (context, child) => GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-            child: child,
+          builder: (context, child) => ForceUpdateGate(
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+              child: child,
+            ),
           ),
           locale: locale,
           supportedLocales: TR.delegate.supportedLocales,

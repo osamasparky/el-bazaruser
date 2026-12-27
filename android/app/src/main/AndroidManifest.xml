@@ -57,7 +57,7 @@
 
         <!-- Google Map -->
         <meta-data android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyDU6U1tIz6FnV_W9Lv93Y5gQutleTJ59iU" />
+            android:value="AIzaSyBhc14BoEhxamFKWnkw4wcuaX-DycbroSE" />
 
 
         <!-- Facebook SDK // START-->

@@ -41,6 +41,9 @@ class PaymentData {
     );
   }
 
+  /// Name to show: the built-in cash-on-delivery entry is translated.
+  String get displayName => uniqueCode == '-1' ? TR.current.cash_on_delivery : name;
+
   static PaymentData codPayment = PaymentData(
     percentCharge: 0,
     currency: Currency(uid: '', name: '', symbol: '', rate: 0),

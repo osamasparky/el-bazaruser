@@ -38,7 +38,7 @@ class CheckoutCtrlNotifier extends AutoDisposeNotifier<CheckoutModel> {
       settingsProvider.select((v) => v?.settings.cashOnDelivery ?? false),
     );
     if (payment.isCOD && !iCodActive) {
-      Toaster.showError('Cash on delivery is not available');
+      Toaster.showError(TR.current.cod_not_available);
       return;
     }
 
@@ -145,7 +145,7 @@ class CheckoutCtrlNotifier extends AutoDisposeNotifier<CheckoutModel> {
       ...formData,
     }.nonNull();
 
-    Toaster.showLoading('Loading...');
+    Toaster.showLoading(TR.current.loading_msg);
     final res = await _repo.submitDigitalOrder(data: data);
 
     res.fold(

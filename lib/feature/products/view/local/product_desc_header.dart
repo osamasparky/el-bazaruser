@@ -88,7 +88,7 @@ class ProductDescHeader extends ConsumerWidget {
                 ),
               ),
               Text(
-                'Weight: ${product.weight}',
+                '${TR.current.weight}: ${product.weight}',
                 style: context.textTheme.bodyLarge,
               ),
             ]

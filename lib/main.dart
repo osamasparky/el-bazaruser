@@ -73,10 +73,10 @@ class MyApp extends HookConsumerWidget {
         headerBuilder: () => WaterDropHeader(
           waterDropColor: context.colors.primary,
         ),
-        footerBuilder: () => const ClassicFooter(
+        footerBuilder: () => ClassicFooter(
           loadStyle: LoadStyle.ShowWhenLoading,
           loadingText: '',
-          noDataText: 'No more messages',
+          noDataText: TR.current.no_more_messages,
         ),
         child: MaterialApp.router(
           debugShowCheckedModeBanner: false,

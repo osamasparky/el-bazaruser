@@ -273,7 +273,7 @@ class AuthCtrlNotifier extends Notifier<bool> {
     required String confirmPass,
   }) async {
     if (!didAcceptTNC()) {
-      Toaster.showError('Please accept Terms & Conditions first to continue');
+      Toaster.showError(TR.current.accept_terms_first);
       return false;
     }
     final res = await _repo.signUp(name, email, phone, pass, confirmPass);

@@ -112,7 +112,7 @@ class ChatListCard extends ConsumerWidget {
                               vertical: 3,
                             ),
                             child: Text(
-                              'New',
+                              TR.current.newChat,
                               style: context.textTheme.bodyLarge!.copyWith(
                                 color: context.colors.primary,
                               ),

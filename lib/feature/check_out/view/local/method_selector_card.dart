@@ -37,7 +37,7 @@ class MethodSelectorCard extends StatelessWidget {
             : HostedImage.square(method.image, dimension: 60),
       ),
       title: Text(
-        method.name,
+        method.displayName,
         overflow: TextOverflow.ellipsis,
         textAlign: TextAlign.center,
       ),

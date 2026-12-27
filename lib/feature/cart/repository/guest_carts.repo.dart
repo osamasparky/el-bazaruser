@@ -47,15 +47,15 @@ class GuestCartRepo {
   ) async {
     final old = getCart();
     if (old.length >= _limit) {
-      return left(const Failure('Cart limit reached'));
+      return left(Failure(TR.current.cart_limit_reached));
     }
     if (old.listData.any((element) => element.uid == product.uid)) {
-      return left(const Failure('Product already in cart'));
+      return left(Failure(TR.current.already_in_cart));
     }
     final att = product.variantPrices[variant] ?? product.variantPrices.values.first;
 
     if (att.quantity <= 0) {
-      return left(const Failure('Product out of stock'));
+      return left(Failure(TR.current.product_out_of_stock));
     }
     final tax = product.totalAdditiveTax(att.baseDiscount);
 

@@ -23,7 +23,7 @@ class CheckoutPaymentView extends HookConsumerWidget {
     final checkout = ref.watch(checkoutCtrlProvider);
     final isLoggedIn = ref.watch(authCtrlProvider);
     final config = ref.watch(settingsProvider);
-    if (config == null) return ErrorView.withScaffold('Settings not found');
+    if (config == null) return ErrorView.withScaffold(TR.current.something_went_wrong);
 
     final ConfigModel(:settings, :paymentMethods, :offlinePaymentMethods) = config;
 
@@ -93,7 +93,7 @@ class CheckoutPaymentView extends HookConsumerWidget {
                         padding: defaultPaddingAll,
                         child: ListTile(
                           leading: Assets.logo.cod.image(height: 50, width: 50),
-                          title: Text(PaymentData.codPayment.name),
+                          title: Text(PaymentData.codPayment.displayName),
                           onTap: () => checkoutCtrl.setCodPayment(),
                         ),
                       ),

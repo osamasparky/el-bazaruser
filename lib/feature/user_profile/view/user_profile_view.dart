@@ -22,7 +22,7 @@ class UserProfileView extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(userProfileProvider);
     final userDash = ref.watch(userDashProvider);
-    if (userDash == null) return ErrorView.withScaffold('No User Found');
+    if (userDash == null) return ErrorView.withScaffold(TR.current.something_went_wrong);
     final authCtrl = useCallback(() => ref.read(authCtrlProvider.notifier));
     final orderCount = userDash.orders.listData.length + userDash.digitalOrders.listData.length;
     final digitalOrder = userDash.digitalOrders.listData.length;

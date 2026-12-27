@@ -12,7 +12,7 @@ class DepositMethodAppbar extends HookConsumerWidget {
     final settings = ref.watch(settingsProvider);
     if (settings == null) {
       return ErrorView(
-        'Settings not found',
+        TR.current.something_went_wrong,
         null,
         invalidate: settingsProvider,
       );

@@ -45,7 +45,7 @@ class WalletAppbar extends HookConsumerWidget {
               ),
               const Gap(Insets.lg),
               Text(
-                'Wallet',
+                TR.current.wallet,
                 style: context.textTheme.titleLarge!,
               ),
             ],
@@ -62,7 +62,7 @@ class WalletAppbar extends HookConsumerWidget {
                   ),
                 ),
                 Text(
-                  'Available Balance',
+                  TR.current.availableBalance,
                   style: context.textTheme.bodyLarge!.copyWith(),
                 ),
               ],

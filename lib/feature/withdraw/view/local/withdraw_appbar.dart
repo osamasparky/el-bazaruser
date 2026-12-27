@@ -45,7 +45,7 @@ class WithdrawAppbar extends ConsumerWidget {
                 icon: Icon(Icons.arrow_back, color: context.colors.onSurface),
               ),
               const Gap(Insets.lg),
-              Text('Withdraw', style: context.textTheme.titleLarge),
+              Text(TR.current.withdraw, style: context.textTheme.titleLarge),
             ],
           ),
           FilledButton.icon(
@@ -80,7 +80,7 @@ class WithdrawAppbar extends ConsumerWidget {
                         },
                         icon: const Icon(Icons.clear),
                       ),
-                      hintText: 'Search by trx number',
+                      hintText: TR.current.searchByTrxNumber,
                       border: const OutlineInputBorder(),
                     ),
                     onChanged: (value) => withdrawCtrl().search(value),

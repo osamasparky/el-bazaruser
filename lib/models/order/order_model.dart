@@ -121,7 +121,7 @@ class OrderModel {
   StatusLog? statusLogOf(OrderStatus status) {
     if (status == OrderStatus.placed) {
       return StatusLog(
-        note: 'Order was placed successfully',
+        note: TR.current.order_placed_note,
         statusInt: 1,
         date: orderDate,
       );

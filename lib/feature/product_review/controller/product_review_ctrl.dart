@@ -25,7 +25,7 @@ class ReviewNotifier extends StateNotifier<ReviewPostData> {
   }
 
   submitReview(BuildContext context) async {
-    Toaster.showLoading('Loading...');
+    Toaster.showLoading(TR.current.loading_msg);
     state = state.copyWith(review: reviewCtrl.text);
 
     final res = await _repo.submitReview(state.toMap());

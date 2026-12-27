@@ -118,7 +118,7 @@ class OrderPlacedPage extends ConsumerWidget {
               ),
               const Divider(),
               SpacedText(
-                left: 'In ${order.paymentLog.method.currency.name}',
+                left: '${TR.current.currency}: ${order.paymentLog.method.currency.name}',
                 right: order.paymentLog.finalAmount.currency(order.paymentLog.method.currency),
                 style: context.textTheme.titleLarge,
               ),

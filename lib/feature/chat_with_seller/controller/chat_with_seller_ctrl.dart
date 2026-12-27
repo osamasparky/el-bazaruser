@@ -39,7 +39,7 @@ class SellerChatDetailsNotifier extends AutoDisposeFamilyAsyncNotifier<SellerCha
 
   Future<void> sendReply(String massage, List<File> files) async {
     if (massage.isEmpty) {
-      Toaster.showError('Massage Filled Required');
+      Toaster.showError(TR.current.message_required);
       return;
     }
     final res = await _repo.sendReply(arg, massage, files);

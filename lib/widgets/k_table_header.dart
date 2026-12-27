@@ -21,7 +21,7 @@ class KTableHeader extends StatelessWidget {
               flex: 3,
               child: Center(
                 child: Text(
-                  'Date',
+                  TR.current.date,
                   style: context.onTab
                       ? context.textTheme.bodyLarge!.copyWith(color: context.colors.onPrimary)
                       : context.textTheme.labelMedium!.copyWith(
@@ -34,7 +34,7 @@ class KTableHeader extends StatelessWidget {
               flex: 4,
               child: Center(
                 child: Text(
-                  'Trx',
+                  TR.current.trx,
                   style: context.onTab
                       ? context.textTheme.bodyLarge!.copyWith(color: context.colors.onPrimary)
                       : context.textTheme.labelMedium!.copyWith(
@@ -46,7 +46,7 @@ class KTableHeader extends StatelessWidget {
             Expanded(
               flex: 3,
               child: Text(
-                'Receivable',
+                TR.current.receivable,
                 style: context.onTab
                     ? context.textTheme.bodyLarge!.copyWith(color: context.colors.onPrimary)
                     : context.textTheme.labelMedium!.copyWith(

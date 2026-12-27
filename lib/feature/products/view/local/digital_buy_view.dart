@@ -28,7 +28,7 @@ class DigitalBuyView extends HookConsumerWidget {
     final formKey = useMemoized(GlobalKey<FormBuilderState>.new);
 
     final config = ref.watch(settingsProvider);
-    if (config == null) return ErrorView.withScaffold('Settings not found');
+    if (config == null) return ErrorView.withScaffold(TR.current.something_went_wrong);
 
     final ConfigModel(:settings, :paymentMethods) = config;
 

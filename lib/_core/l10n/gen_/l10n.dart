@@ -3053,6 +3053,341 @@ class TR {
       args: [],
     );
   }
+
+  /// `Address saved`
+  String get address_saved {
+    return Intl.message(
+      'Address saved',
+      name: 'address_saved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Address updated`
+  String get address_updated {
+    return Intl.message(
+      'Address updated',
+      name: 'address_updated',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Address deleted`
+  String get address_deleted {
+    return Intl.message(
+      'Address deleted',
+      name: 'address_deleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please accept the Terms & Conditions first`
+  String get accept_terms_first {
+    return Intl.message(
+      'Please accept the Terms & Conditions first',
+      name: 'accept_terms_first',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Session expired, please log in again`
+  String get session_expired {
+    return Intl.message(
+      'Session expired, please log in again',
+      name: 'session_expired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Login failed, try again`
+  String get login_failed {
+    return Intl.message(
+      'Login failed, try again',
+      name: 'login_failed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cart limit reached`
+  String get cart_limit_reached {
+    return Intl.message(
+      'Cart limit reached',
+      name: 'cart_limit_reached',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Product already in cart`
+  String get already_in_cart {
+    return Intl.message(
+      'Product already in cart',
+      name: 'already_in_cart',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Product out of stock`
+  String get product_out_of_stock {
+    return Intl.message(
+      'Product out of stock',
+      name: 'product_out_of_stock',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write a message first`
+  String get message_required {
+    return Intl.message(
+      'Write a message first',
+      name: 'message_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cash on delivery is not available`
+  String get cod_not_available {
+    return Intl.message(
+      'Cash on delivery is not available',
+      name: 'cod_not_available',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Loading...`
+  String get loading_msg {
+    return Intl.message('Loading...', name: 'loading_msg', desc: '', args: []);
+  }
+
+  /// `Wallet payment`
+  String get wallet_payment {
+    return Intl.message(
+      'Wallet payment',
+      name: 'wallet_payment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Insufficient balance`
+  String get insufficient_balance {
+    return Intl.message(
+      'Insufficient balance',
+      name: 'insufficient_balance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All taxes`
+  String get all_taxes {
+    return Intl.message('All taxes', name: 'all_taxes', desc: '', args: []);
+  }
+
+  /// `Points earned`
+  String get points_earned {
+    return Intl.message(
+      'Points earned',
+      name: 'points_earned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please select a payment method`
+  String get select_payment_first {
+    return Intl.message(
+      'Please select a payment method',
+      name: 'select_payment_first',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Rate`
+  String get rate {
+    return Intl.message('Rate', name: 'rate', desc: '', args: []);
+  }
+
+  /// `Deposit amount`
+  String get deposit_amount {
+    return Intl.message(
+      'Deposit amount',
+      name: 'deposit_amount',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter amount`
+  String get enter_amount_hint {
+    return Intl.message(
+      'Enter amount',
+      name: 'enter_amount_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Weight`
+  String get weight {
+    return Intl.message('Weight', name: 'weight', desc: '', args: []);
+  }
+
+  /// `Type something to search`
+  String get nothing_to_search {
+    return Intl.message(
+      'Type something to search',
+      name: 'nothing_to_search',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Name is required`
+  String get name_required {
+    return Intl.message(
+      'Name is required',
+      name: 'name_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Email is required`
+  String get email_required {
+    return Intl.message(
+      'Email is required',
+      name: 'email_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Subject is required`
+  String get subject_required {
+    return Intl.message(
+      'Subject is required',
+      name: 'subject_required',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Creating ticket...`
+  String get creating_ticket {
+    return Intl.message(
+      'Creating ticket...',
+      name: 'creating_ticket',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Lat`
+  String get latitude {
+    return Intl.message('Lat', name: 'latitude', desc: '', args: []);
+  }
+
+  /// `Lng`
+  String get longitude {
+    return Intl.message('Lng', name: 'longitude', desc: '', args: []);
+  }
+
+  /// `Date`
+  String get date {
+    return Intl.message('Date', name: 'date', desc: '', args: []);
+  }
+
+  /// `Trx`
+  String get trx {
+    return Intl.message('Trx', name: 'trx', desc: '', args: []);
+  }
+
+  /// `No image selected`
+  String get no_image_selected {
+    return Intl.message(
+      'No image selected',
+      name: 'no_image_selected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No file selected`
+  String get no_file_selected {
+    return Intl.message(
+      'No file selected',
+      name: 'no_file_selected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Server problem, please try again later`
+  String get server_error {
+    return Intl.message(
+      'Server problem, please try again later',
+      name: 'server_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `by`
+  String get by_user {
+    return Intl.message('by', name: 'by_user', desc: '', args: []);
+  }
+
+  /// `Cash on delivery`
+  String get cash_on_delivery {
+    return Intl.message(
+      'Cash on delivery',
+      name: 'cash_on_delivery',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order was placed successfully`
+  String get order_placed_note {
+    return Intl.message(
+      'Order was placed successfully',
+      name: 'order_placed_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Download failed`
+  String get download_error {
+    return Intl.message(
+      'Download failed',
+      name: 'download_error',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No more messages`
+  String get no_more_messages {
+    return Intl.message(
+      'No more messages',
+      name: 'no_more_messages',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

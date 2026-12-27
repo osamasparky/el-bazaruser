@@ -16,7 +16,7 @@ class AllStoreView extends ConsumerWidget {
     final storeList = ref.watch(storeListProvider);
 
     if (storeList == null) {
-      return ErrorView.withScaffold('Something went wrong');
+      return ErrorView.withScaffold(TR.current.something_went_wrong);
     }
 
     return Scaffold(

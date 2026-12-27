@@ -158,23 +158,23 @@ class TicketCreationNotifier extends AutoDisposeNotifier<TicketCreateModel> {
 
   Future<String?> createTicket() async {
     if (state.name.isEmpty) {
-      Toaster.showError('Name is required');
+      Toaster.showError(TR.current.name_required);
       return null;
     }
     if (state.email.isEmpty) {
-      Toaster.showError('Email is required');
+      Toaster.showError(TR.current.email_required);
       return null;
     }
     if (state.subject.isEmpty) {
-      Toaster.showError('Subject is required');
+      Toaster.showError(TR.current.subject_required);
       return null;
     }
     if (state.message.isEmpty) {
-      Toaster.showError('Message is required');
+      Toaster.showError(TR.current.message_required);
       return null;
     }
 
-    Toaster.showLoading('Creating ticket...');
+    Toaster.showLoading(TR.current.creating_ticket);
     final res = await ref.read(supportTicketRepoProvider).createTicket(state);
     Toaster.remove();
     refreshList();

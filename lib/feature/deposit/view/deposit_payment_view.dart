@@ -25,7 +25,7 @@ class DepositPaymentView extends HookConsumerWidget {
 
     if (settings == null) {
       return ErrorView(
-        'Settings not found',
+        TR.current.something_went_wrong,
         null,
         invalidate: settingsProvider,
       );
@@ -150,7 +150,7 @@ class PaymentMethodTab extends HookConsumerWidget {
 
     if (settings == null) {
       return ErrorView(
-        'Settings not found',
+        TR.current.something_went_wrong,
         null,
         invalidate: settingsProvider,
       );
@@ -191,14 +191,14 @@ class PaymentMethodTab extends HookConsumerWidget {
                                 ),
                               if (depositMethod.percentCharge.formate().isNotEmpty)
                                 Text(
-                                  'Charge : ${depositMethod.percentCharge.formate()}%',
+                                  '${TR.current.charge}: ${depositMethod.percentCharge.formate()}%',
                                 ),
                               if (depositMethod.currency.name.isNotEmpty)
                                 Text(
-                                  'Currency : ${depositMethod.currency.name}',
+                                  '${TR.current.currency}: ${depositMethod.currency.name}',
                                 ),
                               Text(
-                                'Rate :  ${1.formate(useSymbol: false, useBase: true)} = ${depositMethod.rate}',
+                                '${TR.current.rate}: ${1.formate(useSymbol: false, useBase: true)} = ${depositMethod.rate}',
                               ),
                             ],
                           ),
@@ -219,7 +219,7 @@ class PaymentMethodTab extends HookConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Deposit amount',
+                    TR.current.deposit_amount,
                     style: context.textTheme.bodyMedium,
                   ).markAsRequired(),
                   const Gap(Insets.sm),
@@ -231,7 +231,7 @@ class PaymentMethodTab extends HookConsumerWidget {
                     textInputAction: TextInputAction.next,
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                      hintText: 'Enter amount',
+                      hintText: TR.current.enter_amount_hint,
                       prefixIcon: ConstrainedBox(
                         constraints: const BoxConstraints(
                           maxHeight: 20,
@@ -347,7 +347,7 @@ class MethodsSection extends HookConsumerWidget {
     final config = ref.watch(settingsProvider);
     final depositMethod = ref.watch(depositCtrlProvider);
 
-    if (config == null) return ErrorView.withScaffold('Settings not found');
+    if (config == null) return ErrorView.withScaffold(TR.current.something_went_wrong);
 
     final ConfigModel(:settings, :paymentMethods, :offlinePaymentMethods) = config;
 
@@ -388,7 +388,7 @@ class OfflinePayment extends HookConsumerWidget {
     final config = ref.watch(settingsProvider);
     final depositMethod = ref.watch(depositCtrlProvider);
 
-    if (config == null) return ErrorView.withScaffold('Settings not found');
+    if (config == null) return ErrorView.withScaffold(TR.current.something_went_wrong);
 
     final ConfigModel(:settings, :paymentMethods, :offlinePaymentMethods) = config;
 

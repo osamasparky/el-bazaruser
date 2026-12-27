@@ -275,7 +275,7 @@ class OrderDetailsView extends ConsumerWidget {
                                         id: order.orderId,
                                       ),
                                     ),
-                                    child: const Text('Review'),
+                                    child: Text(TR.current.review),
                                   ),
                               ],
                             )

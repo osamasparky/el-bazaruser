@@ -30,7 +30,7 @@ class FilePickerRepo {
     try {
       final result = await FilePicker.pickFile(type: FileType.image);
       if (result == null) {
-        return left(const Failure('No img selected'));
+        return left(Failure(TR.current.no_image_selected));
       }
       return right(await _toFile(result));
     } catch (e) {
@@ -44,7 +44,7 @@ class FilePickerRepo {
     final result = await imgPicker.pickImage(source: source);
 
     try {
-      if (result == null) return left(const Failure('No img selected'));
+      if (result == null) return left(Failure(TR.current.no_image_selected));
       final file = File(result.path);
 
       return right(file);
@@ -61,7 +61,7 @@ class FilePickerRepo {
       );
 
       if (result.isEmpty) {
-        return left(const Failure('No file selected'));
+        return left(Failure(TR.current.no_file_selected));
       }
 
       final files = await Future.wait(result.map(_toFile));

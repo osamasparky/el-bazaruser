@@ -56,7 +56,7 @@ final depositCtrlProvider = AutoDisposeNotifierProvider<DepositCtrlNotifier, Pay
 class DepositCtrlNotifier extends AutoDisposeNotifier<PaymentData?> {
   Future<PaymentLog?> makeDeposit(QMap formData) async {
     if (state == null) {
-      Toaster.showError('Please select payment method');
+      Toaster.showError(TR.current.select_payment_first);
       return null;
     }
 

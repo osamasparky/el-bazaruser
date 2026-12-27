@@ -18,7 +18,7 @@ class PaymentCtrl extends Notifier<PaymentState?> {
     String orderUid,
     PaymentData? method,
   ) async {
-    Toaster.showLoading('Loading...');
+    Toaster.showLoading(TR.current.loading_msg);
 
     final order = await _setPaymentLog(
       orderUid,

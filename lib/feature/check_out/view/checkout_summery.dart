@@ -17,7 +17,7 @@ class CheckoutSummeryView extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final config = ref.watch(settingsProvider.select((v) => v?.settings));
 
-    if (config == null) return ErrorView.withScaffold('Settings not found');
+    if (config == null) return ErrorView.withScaffold(TR.current.something_went_wrong);
 
     final userBalance = ref.watch(userDashProvider.select((value) => value?.user.balance));
 
@@ -148,15 +148,15 @@ class CheckoutSummeryView extends HookConsumerWidget {
                     style: context.textTheme.titleMedium,
                   ).removeIfEmpty(),
                   Text(
-                    'Country : ${checkout.billingAddress?.country?.name ?? '--'}',
+                    '${TR.current.country}: ${checkout.billingAddress?.country?.name ?? '--'}',
                     style: context.textTheme.bodyLarge,
                   ),
                   Text(
-                    'State :${checkout.billingAddress?.state?.name ?? '--'}',
+                    '${TR.current.state_name}: ${checkout.billingAddress?.state?.name ?? '--'}',
                     style: context.textTheme.bodyLarge,
                   ),
                   Text(
-                    'City :${checkout.billingAddress?.city?.name ?? '--'}',
+                    '${TR.current.city_name}: ${checkout.billingAddress?.city?.name ?? '--'}',
                     style: context.textTheme.bodyLarge,
                   ),
                   Text(
@@ -272,18 +272,18 @@ class CheckoutSummeryView extends HookConsumerWidget {
                         children: [
                           if (checkout.isWallet) ...[
                             Text(
-                              'Wallet Payment',
+                              TR.current.wallet_payment,
                               style: context.textTheme.titleMedium,
                             ),
                             Text(
-                              'Balance: ${userBalance?.formate() ?? 0}',
+                              '${TR.current.balance}: ${userBalance?.formate() ?? 0}',
                               style: context.textTheme.bodyMedium?.textColor(
                                 insufficientBallance() ? context.colors.error : null,
                               ),
                             ),
                           ] else ...[
                             Text(
-                              checkout.payment?.name ?? 'N/A',
+                              checkout.payment?.displayName ?? '--',
                               style: context.textTheme.titleMedium,
                             ),
                             Text(
@@ -316,7 +316,7 @@ class CheckoutSummeryView extends HookConsumerWidget {
                       ),
                       const Gap(Insets.med),
                       Text(
-                        'Insufficient Balance',
+                        TR.current.insufficient_balance,
                         style: context.textTheme.titleMedium?.textColor(context.colors.error),
                       ),
                       const Spacer(),
@@ -343,7 +343,7 @@ class CheckoutSummeryView extends HookConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Payment Information',
+                      TR.current.paymentInformation,
                       style: context.textTheme.titleLarge,
                     ),
                     const SizedBox(height: 10),
@@ -462,23 +462,23 @@ class CheckoutSummeryView extends HookConsumerWidget {
                   ),
                   const Gap(10),
                   SpacedText(
-                    left: 'Subtotal',
+                    left: TR.current.sub_total,
                     right: originalTotal.formate(),
                   ),
                   const Divider(),
                   const Gap(5),
                   SpacedText(
-                    left: 'All Taxes',
+                    left: TR.current.all_taxes,
                     right: allTax.formate(),
                   ),
                   if (isLoggedIn)
                     SpacedText(
-                      left: 'Discount',
+                      left: TR.current.discount,
                       right: totalDiscount.formate(),
                     ),
                   SpacedText(
                     left: tr.shipping_charge,
-                    right: ifFreeShipping ? 'Free' : shipping().formate(),
+                    right: ifFreeShipping ? TR.current.free : shipping().formate(),
                   ),
                   const Gap(5),
                 ],
@@ -502,7 +502,7 @@ class CheckoutSummeryView extends HookConsumerWidget {
                   if (canShowPoint) ...[
                     const Divider(),
                     SpacedText(
-                      left: 'Point Earned',
+                      left: TR.current.points_earned,
                       right: pointEarned().toString(),
                       style: context.textTheme.titleMedium,
                     ),

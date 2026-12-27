@@ -28,7 +28,7 @@ class AuthRepo {
     String authorizationCode = '',
   }) async {
     if (oAuthId.isEmpty && type == LoginType.oAuth) {
-      return left(const Failure('Error on OAuth id'));
+      return left(Failure(TR.current.login_failed));
     }
     try {
       final response = await _dio.post(
@@ -164,7 +164,7 @@ class AuthRepo {
     try {
       final token = getAccessToken();
       if (token == null) {
-        return left(const Failure('Access Token Invalid'));
+        return left(Failure(TR.current.session_expired));
       }
       final response = await _dio.post(
         Endpoints.logOut,
@@ -186,7 +186,7 @@ class AuthRepo {
     try {
       final token = getAccessToken();
       if (token == null) {
-        return left(const Failure('Access Token Invalid'));
+        return left(Failure(TR.current.session_expired));
       }
       final response = await _dio.post(
         Endpoints.deleteAccount,
@@ -206,7 +206,7 @@ class AuthRepo {
     try {
       final token = getAccessToken();
       if (token == null) {
-        return left(const Failure('Access Token Invalid'));
+        return left(Failure(TR.current.session_expired));
       }
       final response = await _dio.post(
         Endpoints.updatePass,

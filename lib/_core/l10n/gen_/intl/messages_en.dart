@@ -49,6 +49,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "acceptAndContinue": MessageLookupByLibrary.simpleMessage(
       "Accept and continue",
     ),
+    "accept_terms_first": MessageLookupByLibrary.simpleMessage(
+      "Please accept the Terms & Conditions first",
+    ),
     "addDeliveryAddressFirst": MessageLookupByLibrary.simpleMessage(
       "Add your delivery address to continue",
     ),
@@ -59,12 +62,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "addressDetailsHint": MessageLookupByLibrary.simpleMessage(
       "Street, building, floor, apartment",
     ),
+    "address_deleted": MessageLookupByLibrary.simpleMessage("Address deleted"),
     "address_name": MessageLookupByLibrary.simpleMessage("Address name"),
+    "address_saved": MessageLookupByLibrary.simpleMessage("Address saved"),
+    "address_updated": MessageLookupByLibrary.simpleMessage("Address updated"),
     "all": MessageLookupByLibrary.simpleMessage("See All"),
     "all_order": MessageLookupByLibrary.simpleMessage("All Order"),
     "all_product": MessageLookupByLibrary.simpleMessage("All Product"),
+    "all_taxes": MessageLookupByLibrary.simpleMessage("All taxes"),
     "already_have_account": MessageLookupByLibrary.simpleMessage(
       "Already have an account?  ",
+    ),
+    "already_in_cart": MessageLookupByLibrary.simpleMessage(
+      "Product already in cart",
     ),
     "amount": MessageLookupByLibrary.simpleMessage("Amount"),
     "apply": MessageLookupByLibrary.simpleMessage("Apply"),
@@ -90,6 +100,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Browse without an account",
     ),
     "buy_now": MessageLookupByLibrary.simpleMessage("Buy Now"),
+    "by_user": MessageLookupByLibrary.simpleMessage("by"),
     "campaign": MessageLookupByLibrary.simpleMessage("Campaign"),
     "can_be_empty": MessageLookupByLibrary.simpleMessage(
       "If you logged in using O-Auth, leave this field empty.",
@@ -97,6 +108,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "cant_be_empty": MessageLookupByLibrary.simpleMessage("Can not be empty"),
     "cart": MessageLookupByLibrary.simpleMessage("Cart"),
+    "cart_limit_reached": MessageLookupByLibrary.simpleMessage(
+      "Cart limit reached",
+    ),
+    "cash_on_delivery": MessageLookupByLibrary.simpleMessage(
+      "Cash on delivery",
+    ),
     "category": MessageLookupByLibrary.simpleMessage("Featured Categories"),
     "change": MessageLookupByLibrary.simpleMessage("Change"),
     "charge": MessageLookupByLibrary.simpleMessage("Charge"),
@@ -121,6 +138,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "claim": MessageLookupByLibrary.simpleMessage("Claim"),
     "close": MessageLookupByLibrary.simpleMessage("Close"),
     "close_ticket": MessageLookupByLibrary.simpleMessage("Close Ticket"),
+    "cod_not_available": MessageLookupByLibrary.simpleMessage(
+      "Cash on delivery is not available",
+    ),
     "codeSentTo": m0,
     "codeTitle": MessageLookupByLibrary.simpleMessage("Enter the code"),
     "complete_payment": MessageLookupByLibrary.simpleMessage(
@@ -156,6 +176,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Create Support Ticket",
     ),
     "createdAt": MessageLookupByLibrary.simpleMessage("Created at"),
+    "creating_ticket": MessageLookupByLibrary.simpleMessage(
+      "Creating ticket...",
+    ),
     "currency": MessageLookupByLibrary.simpleMessage("Currency"),
     "current_pass": MessageLookupByLibrary.simpleMessage("current password"),
     "customInformation": MessageLookupByLibrary.simpleMessage(
@@ -164,6 +187,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "customer_support": MessageLookupByLibrary.simpleMessage(
       "Customer Support",
     ),
+    "date": MessageLookupByLibrary.simpleMessage("Date"),
     "days": MessageLookupByLibrary.simpleMessage("days"),
     "deal_of_the_day": MessageLookupByLibrary.simpleMessage("Deal of the Day"),
     "delete_account": MessageLookupByLibrary.simpleMessage("Delete my account"),
@@ -187,6 +211,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Deposit Processing",
     ),
     "depositSuccess": MessageLookupByLibrary.simpleMessage("Deposit Success"),
+    "deposit_amount": MessageLookupByLibrary.simpleMessage("Deposit amount"),
     "description": MessageLookupByLibrary.simpleMessage("Description"),
     "details": MessageLookupByLibrary.simpleMessage("Details"),
     "digital_order": MessageLookupByLibrary.simpleMessage("Digital Orders"),
@@ -198,16 +223,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "donot_have_account": MessageLookupByLibrary.simpleMessage(
       "Do not have an account?  ",
     ),
+    "download_error": MessageLookupByLibrary.simpleMessage("Download failed"),
     "duration": MessageLookupByLibrary.simpleMessage("Duration"),
     "edit_profile": MessageLookupByLibrary.simpleMessage("Edit Profile"),
     "egHomeOffice": MessageLookupByLibrary.simpleMessage("e.g home, office"),
     "email": MessageLookupByLibrary.simpleMessage("E-Mail"),
+    "email_required": MessageLookupByLibrary.simpleMessage("Email is required"),
     "enableLocSer": MessageLookupByLibrary.simpleMessage(
       "Please enable location service",
     ),
     "enterEmail": MessageLookupByLibrary.simpleMessage("Enter Email address"),
     "enterFieldName": m3,
     "enterOtp": MessageLookupByLibrary.simpleMessage("Enter your otp"),
+    "enter_amount_hint": MessageLookupByLibrary.simpleMessage("Enter amount"),
     "enter_coupon": MessageLookupByLibrary.simpleMessage(
       "Enter coupon code here",
     ),
@@ -287,6 +315,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "inconvenience": MessageLookupByLibrary.simpleMessage(
       "We are sorry for the inconvenience. We will be back shortly",
     ),
+    "insufficient_balance": MessageLookupByLibrary.simpleMessage(
+      "Insufficient balance",
+    ),
     "invalid_email": MessageLookupByLibrary.simpleMessage(
       "Email address is not valid",
     ),
@@ -299,8 +330,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Language & Currency",
     ),
     "last_name": MessageLookupByLibrary.simpleMessage("Last name"),
+    "latitude": MessageLookupByLibrary.simpleMessage("Lat"),
+    "loading_msg": MessageLookupByLibrary.simpleMessage("Loading..."),
     "location": MessageLookupByLibrary.simpleMessage("Location"),
     "login": MessageLookupByLibrary.simpleMessage("Login"),
+    "login_failed": MessageLookupByLibrary.simpleMessage(
+      "Login failed, try again",
+    ),
     "login_now": MessageLookupByLibrary.simpleMessage("Login now"),
     "login_subtitle": MessageLookupByLibrary.simpleMessage(
       "Enter your email and password to get access your account",
@@ -315,10 +351,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please log in to order via WhatsApp",
     ),
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
+    "longitude": MessageLookupByLibrary.simpleMessage("Lng"),
     "low_to_high": MessageLookupByLibrary.simpleMessage("Low to high"),
     "maintenance": MessageLookupByLibrary.simpleMessage("Under Maintenance"),
     "max": MessageLookupByLibrary.simpleMessage("Max"),
     "message": MessageLookupByLibrary.simpleMessage("Message"),
+    "message_required": MessageLookupByLibrary.simpleMessage(
+      "Write a message first",
+    ),
     "min": MessageLookupByLibrary.simpleMessage("Min"),
     "moreToPlaceOrder": MessageLookupByLibrary.simpleMessage(
       "more to place order",
@@ -337,6 +377,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Something went wrong while requesting withdraw",
     ),
     "my_order": MessageLookupByLibrary.simpleMessage("My Order"),
+    "name_required": MessageLookupByLibrary.simpleMessage("Name is required"),
     "newChat": MessageLookupByLibrary.simpleMessage("New"),
     "newPassHint": MessageLookupByLibrary.simpleMessage(
       "Pick a password you do not use anywhere else",
@@ -353,7 +394,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "noThanks": MessageLookupByLibrary.simpleMessage("No thanks"),
     "no_attribute": MessageLookupByLibrary.simpleMessage("No attribute found"),
+    "no_file_selected": MessageLookupByLibrary.simpleMessage(
+      "No file selected",
+    ),
+    "no_image_selected": MessageLookupByLibrary.simpleMessage(
+      "No image selected",
+    ),
     "no_item_found": MessageLookupByLibrary.simpleMessage("No Item Found"),
+    "no_more_messages": MessageLookupByLibrary.simpleMessage(
+      "No more messages",
+    ),
     "no_thanks": MessageLookupByLibrary.simpleMessage("No, Thanks!"),
     "noon": MessageLookupByLibrary.simpleMessage("Good Afternoon"),
     "not_authorized": MessageLookupByLibrary.simpleMessage("Not Authorized"),
@@ -362,6 +412,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "not_logged_in_order_warn": MessageLookupByLibrary.simpleMessage(
       "It seems you are not Logged in.\nCopy your order ID to track your order later.",
+    ),
+    "nothing_to_search": MessageLookupByLibrary.simpleMessage(
+      "Type something to search",
     ),
     "nothing_to_show": MessageLookupByLibrary.simpleMessage("Nothing To Show"),
     "offlinePayment": MessageLookupByLibrary.simpleMessage("Offline Payment"),
@@ -376,6 +429,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "order_page": MessageLookupByLibrary.simpleMessage("Order Page"),
     "order_place_successfully": MessageLookupByLibrary.simpleMessage(
       "Your order has been placed successfully.",
+    ),
+    "order_placed_note": MessageLookupByLibrary.simpleMessage(
+      "Order was placed successfully",
     ),
     "order_placement": MessageLookupByLibrary.simpleMessage("Order Placement"),
     "order_successful": MessageLookupByLibrary.simpleMessage(
@@ -429,13 +485,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "pickOnMap": MessageLookupByLibrary.simpleMessage("Pick on the map"),
     "point": MessageLookupByLibrary.simpleMessage("Point"),
     "points": MessageLookupByLibrary.simpleMessage("points"),
+    "points_earned": MessageLookupByLibrary.simpleMessage("Points earned"),
     "postBalance": MessageLookupByLibrary.simpleMessage("Post Balance"),
     "previous": MessageLookupByLibrary.simpleMessage("Previous"),
     "product": MessageLookupByLibrary.simpleMessage("Product"),
     "productOptions": MessageLookupByLibrary.simpleMessage("Product Options"),
     "product_details": MessageLookupByLibrary.simpleMessage("Product Details"),
+    "product_out_of_stock": MessageLookupByLibrary.simpleMessage(
+      "Product out of stock",
+    ),
     "products": MessageLookupByLibrary.simpleMessage("Products"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
+    "rate": MessageLookupByLibrary.simpleMessage("Rate"),
     "ready_for_payment": MessageLookupByLibrary.simpleMessage(
       "Ready For Payment",
     ),
@@ -490,6 +551,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "select_item_digital": MessageLookupByLibrary.simpleMessage(
       "Select an item",
     ),
+    "select_payment_first": MessageLookupByLibrary.simpleMessage(
+      "Please select a payment method",
+    ),
     "select_payment_method": MessageLookupByLibrary.simpleMessage(
       "Select Payment Method",
     ),
@@ -497,6 +561,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "sendOTP": MessageLookupByLibrary.simpleMessage("Send OTP"),
     "sendToEmailText": MessageLookupByLibrary.simpleMessage(
       "Send OTP to this Email",
+    ),
+    "server_error": MessageLookupByLibrary.simpleMessage(
+      "Server problem, please try again later",
+    ),
+    "session_expired": MessageLookupByLibrary.simpleMessage(
+      "Session expired, please log in again",
     ),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "ship_n_bill": MessageLookupByLibrary.simpleMessage("Ship and Bill to"),
@@ -537,6 +607,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "streetName": MessageLookupByLibrary.simpleMessage("Street name"),
     "sub_total": MessageLookupByLibrary.simpleMessage("Sub Total"),
     "subject": MessageLookupByLibrary.simpleMessage("Subject"),
+    "subject_required": MessageLookupByLibrary.simpleMessage(
+      "Subject is required",
+    ),
     "submit": MessageLookupByLibrary.simpleMessage("Submit"),
     "submit_order": MessageLookupByLibrary.simpleMessage("Submit Order"),
     "submit_without_account_warn": MessageLookupByLibrary.simpleMessage(
@@ -582,6 +655,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tracking_info": MessageLookupByLibrary.simpleMessage("Tracking Info"),
     "traditional": MessageLookupByLibrary.simpleMessage("Traditional"),
     "transactions": MessageLookupByLibrary.simpleMessage("Transactions"),
+    "trx": MessageLookupByLibrary.simpleMessage("Trx"),
     "type_a_message": MessageLookupByLibrary.simpleMessage("Type a message"),
     "unfollow": MessageLookupByLibrary.simpleMessage("Unfollow"),
     "update": MessageLookupByLibrary.simpleMessage("Update"),
@@ -593,7 +667,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "visit_store": MessageLookupByLibrary.simpleMessage("Visit Store"),
     "waOrder": MessageLookupByLibrary.simpleMessage("Whatsapp Order"),
     "wallet": MessageLookupByLibrary.simpleMessage("Wallet"),
+    "wallet_payment": MessageLookupByLibrary.simpleMessage("Wallet payment"),
     "weDeliverIn": m6,
+    "weight": MessageLookupByLibrary.simpleMessage("Weight"),
     "welcomeToElBazar": MessageLookupByLibrary.simpleMessage(
       "Welcome to El-Bazar",
     ),

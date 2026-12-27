@@ -170,7 +170,7 @@ class BillingAddressFields extends HookConsumerWidget {
                         builder: (state) => Text.rich(
                           TextSpan(
                             children: [
-                              const TextSpan(text: 'Lat: '),
+                              TextSpan(text: '${TR.current.latitude}: '),
                               TextSpan(text: state.value ?? '--'),
                             ],
                           ),
@@ -191,7 +191,7 @@ class BillingAddressFields extends HookConsumerWidget {
                         builder: (state) => Text.rich(
                           TextSpan(
                             children: [
-                              const TextSpan(text: 'Lng: '),
+                              TextSpan(text: '${TR.current.longitude}: '),
                               TextSpan(text: state.value ?? '--'),
                             ],
                           ),

@@ -224,7 +224,7 @@ class UserProfileEditingView extends HookConsumerWidget {
                                 name: 'latitude',
                                 initialValue: user.address.lat,
                                 builder: (state) => Text(
-                                  'Lat: ${state.value ?? '--'}',
+                                  '${TR.current.latitude}: ${state.value ?? '--'}',
                                   style: context.textTheme.bodySmall,
                                   maxLines: 1,
                                 ),
@@ -241,7 +241,7 @@ class UserProfileEditingView extends HookConsumerWidget {
                                 name: 'longitude',
                                 initialValue: user.address.lng,
                                 builder: (state) => Text(
-                                  'Lng: ${state.value ?? '--'}',
+                                  '${TR.current.longitude}: ${state.value ?? '--'}',
                                   style: context.textTheme.bodySmall,
                                   maxLines: 1,
                                 ),

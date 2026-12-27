@@ -35,7 +35,7 @@ class RegistrationPage extends HookConsumerWidget {
     final showOTPBox = useState(false);
     if (config == null) {
       return ErrorView.reload(
-        'No config found',
+        TR.current.something_went_wrong,
         () => ref.read(settingsCtrlProvider.notifier).reload(),
         null,
       );

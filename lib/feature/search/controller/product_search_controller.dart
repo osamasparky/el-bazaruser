@@ -15,7 +15,7 @@ class SearchCtrlNotifier extends AsyncNotifier<List<ProductsData>> {
 
   Future<void> search(String text) async {
     if (text.isEmpty) {
-      Toaster.showInfo('Nothing to search');
+      Toaster.showInfo(TR.current.nothing_to_search);
       return;
     }
 

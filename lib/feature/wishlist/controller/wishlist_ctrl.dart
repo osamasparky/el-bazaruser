@@ -50,7 +50,7 @@ class WishlistCtrl extends AsyncNotifier<PagedItem<WishlistData>> {
 
   Future<void> addToWishlist(String? productUid) async {
     if (productUid == null) {
-      Toaster.showError('Something went Wrong');
+      Toaster.showError(TR.current.something_went_wrong);
       return;
     }
     final res = await _repo.addToWishlist(productUid);

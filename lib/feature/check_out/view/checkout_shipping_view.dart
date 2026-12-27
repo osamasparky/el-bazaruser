@@ -26,7 +26,7 @@ class CheckoutShippingView extends HookConsumerWidget {
     final contactKey = useMemoized(GlobalKey<FormBuilderState>.new);
 
     final isLoggedIn = ref.watch(authCtrlProvider);
-    if (settings == null) return ErrorView.withScaffold('Settings not found');
+    if (settings == null) return ErrorView.withScaffold(TR.current.something_went_wrong);
 
     final isCarrierSpecific = settings.settings.shippingConfig.type.isCarrierSpecific;
     final tr = context.tr;

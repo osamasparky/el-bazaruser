@@ -101,7 +101,7 @@ class SupportTicketListView extends ConsumerWidget {
                                       style: context.textTheme.bodyLarge!.copyWith(color: context.colors.primary),
                                       children: [
                                         TextSpan(
-                                          text: ' by ${user?.name ?? ''}',
+                                          text: ' ${TR.current.by_user} ${user?.name ?? ''}',
                                           style: context.textTheme.titleMedium,
                                         )
                                       ],

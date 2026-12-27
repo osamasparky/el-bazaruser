@@ -42,9 +42,9 @@ class AddressCtrlNotifier extends AutoDisposeFamilyNotifier<BillingAddress, Bill
       (r) async {
         await ref.read(userDashCtrlProvider.notifier).reload();
         if (state.id == null) {
-          Toaster.showSuccess('Address Saved Successfully');
+          Toaster.showSuccess(TR.current.address_saved);
         } else {
-          Toaster.showSuccess('Address Updated Successfully');
+          Toaster.showSuccess(TR.current.address_updated);
         }
       },
     );
@@ -59,7 +59,7 @@ class AddressCtrlNotifier extends AutoDisposeFamilyNotifier<BillingAddress, Bill
       (l) async => Toaster.showError(l),
       (r) async {
         await ref.read(userDashCtrlProvider.notifier).reload();
-        Toaster.showSuccess('Address Deleted Successfully');
+        Toaster.showSuccess(TR.current.address_deleted);
       },
     );
     return;

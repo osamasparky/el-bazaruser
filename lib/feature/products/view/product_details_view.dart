@@ -97,7 +97,10 @@ class ProductDetailsView extends HookConsumerWidget {
         if (product != null) {
           variantInit(product);
 
-          variantPrice.value = product.variantPrices[variantString()];
+          // Products without options (size, color, ...) have one stock row named
+          // "default", not "", so fall back to it or they always look sold out.
+          variantPrice.value = product.variantPrices[variantString()] ??
+              (product.variants.isEmpty ? product.variantPrices.values.firstOrNull : null);
         }
 
         final store = product?.store ?? digitalProduct?.store;

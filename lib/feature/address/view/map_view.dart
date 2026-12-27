@@ -74,7 +74,10 @@ class AddressMapViewState extends State<AddressMapView> {
 
   getAddressString(LatLng latlng) async {
     final LatLng(:latitude, :longitude) = latlng;
-    final place = await geo.Geocoding().placemarkFromCoordinates(latitude, longitude);
+    // Addresses follow the app's language, not the phone's.
+    final lang = Localizations.localeOf(context).languageCode;
+    final geocoder = geo.Geocoding(locale: lang == 'ar' ? const Locale('ar', 'EG') : const Locale('en', 'US'));
+    final place = await geocoder.placemarkFromCoordinates(latitude, longitude);
 
     final loc = place.firstOrNull;
 

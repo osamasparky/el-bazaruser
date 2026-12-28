@@ -242,7 +242,17 @@ class AuthCtrlNotifier extends Notifier<bool> {
 
   Future<void> facebookLogin() async {
     try {
-      final result = await FacebookAuth.instance.login();
+      // Classic login on iOS (the plugin's default is Limited Login, which
+      // always opens a web page and never the Facebook app). If iOS still
+      // hands back a limited token, the server checks it with this nonce.
+      final random = Random.secure();
+      const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      final rawNonce = List.generate(32, (_) => chars[random.nextInt(chars.length)]).join();
+
+      final result = await FacebookAuth.instance.login(
+        loginTracking: LoginTracking.enabled,
+        nonce: rawNonce,
+      );
       if (result.status != LoginStatus.success) {
         Toaster.showError(
           result.message ?? 'Login failed with status ${result.status}',
@@ -250,13 +260,15 @@ class AuthCtrlNotifier extends Notifier<bool> {
         return;
       }
       final accessToken = result.accessToken!;
-      final userData = await FacebookAuth.instance.getUserData();
+      final limited = accessToken.type == AccessTokenType.limited;
+      final userData = limited ? <String, dynamic>{} : await FacebookAuth.instance.getUserData();
 
       final res = await _repo.login(
-        email: userData['email'],
+        email: userData['email'] ?? '',
         type: LoginType.oAuth,
         oAuthId: accessToken.tokenString,
         provider: 'facebook',
+        nonce: limited ? rawNonce : '',
       );
 
       await _etherFold(res);

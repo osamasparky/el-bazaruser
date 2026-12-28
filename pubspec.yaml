@@ -4,7 +4,7 @@ description: A new Flutter project.
 # Remove this line if you wish to publish to pub.dev
 publish_to: "none"
 
-version: 1.9.3+17
+version: 1.9.3+18
 
 environment:
   sdk: ">=3.4.0 <4.0.0"

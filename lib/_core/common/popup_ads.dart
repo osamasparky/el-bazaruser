@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/locator.dart';
+import 'package:zeina/routes/go_route_name.dart';
 
 /// Popup ads set in the admin (Banner > Popup ads).
 ///
@@ -30,6 +31,8 @@ class PopupAd {
     required this.mediaUrl,
     required this.link,
     required this.placements,
+    this.linkType = 'url',
+    this.linkTarget,
   });
 
   final int id;
@@ -38,6 +41,12 @@ class PopupAd {
   final String mediaUrl;
   final String? link;
   final List<PopupAdPlacement> placements;
+
+  /// none | product | shop | category | url (older servers send only [link]).
+  final String linkType;
+
+  /// Seller id for a store, category uid for a category.
+  final String? linkTarget;
 
   static PopupAd? tryParse(Object? json) {
     if (json is! Map) return null;
@@ -61,6 +70,8 @@ class PopupAd {
       mediaUrl: url,
       link: (link == null || link.isEmpty) ? null : link,
       placements: places,
+      linkType: json['link_type']?.toString() ?? 'url',
+      linkTarget: json['link_target']?.toString(),
     );
   }
 }
@@ -177,6 +188,18 @@ class _PopupAdDialog extends StatelessWidget {
     if (uri == null) return;
     final router = GoRouter.of(context);
     Navigator.of(context).pop();
+
+    final target = ad.linkTarget;
+    if (target != null && target.isNotEmpty) {
+      if (ad.linkType == 'shop') {
+        unawaited(router.pushNamed(RouteNames.store.name, pathParameters: {'id': target}));
+        return;
+      }
+      if (ad.linkType == 'category') {
+        unawaited(router.pushNamed(RouteNames.categoryProducts.name, pathParameters: {'id': target}));
+        return;
+      }
+    }
 
     final host = uri.host.toLowerCase();
     final inApp = (host == 'el-bazar.net' || host == 'www.el-bazar.net') &&

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:crypto/crypto.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
@@ -248,6 +249,17 @@ class AuthCtrlNotifier extends Notifier<bool> {
       final random = Random.secure();
       const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
       final rawNonce = List.generate(32, (_) => chars[random.nextInt(chars.length)]).join();
+
+      // On iPhone, Facebook only switches to its own (already signed-in) app
+      // when the user allows tracking; otherwise it falls back to the web page.
+      if (Platform.isIOS) {
+        try {
+          var status = await AppTrackingTransparency.trackingAuthorizationStatus;
+          if (status == TrackingStatus.notDetermined) {
+            status = await AppTrackingTransparency.requestTrackingAuthorization();
+          }
+        } catch (_) {}
+      }
 
       final result = await FacebookAuth.instance.login(
         loginTracking: LoginTracking.enabled,

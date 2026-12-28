@@ -84,6 +84,8 @@
 		</array>
 		<key>LSSupportsOpeningDocumentsInPlace</key>
 		<true/>
+		<key>NSUserTrackingUsageDescription</key>
+	<string>Allow this so Facebook login can open your Facebook app, where you are already signed in. اسمح بده علشان تسجيل الدخول بفيسبوك يفتح تطبيق فيسبوك اللي إنت داخل عليه بالفعل.</string>
 		<key>NSCameraUsageDescription</key>
 	<string>ElBazar uses the camera so you can take a photo for your profile, a review or a support ticket. البازار بيستخدم الكاميرا علشان تصوّر صورة لحسابك أو تقييمك أو تذكرة الدعم.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

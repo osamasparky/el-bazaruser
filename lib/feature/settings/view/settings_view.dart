@@ -1,4 +1,5 @@
 import 'package:zeina/_core/_core.dart';
+import 'package:zeina/feature/auth/controller/auth_ctrl.dart';
 import 'package:zeina/feature/settings/controller/settings_ctrl.dart';
 import 'package:zeina/routes/routes.dart';
 import 'package:zeina/widgets/widgets.dart';
@@ -38,6 +39,12 @@ class SettingsView extends ConsumerWidget {
                         leading: const Icon(Icons.translate),
                         title: Text(context.tr.language_and_currency),
                       ),
+                      if (ref.watch(authCtrlProvider))
+                        ListTile(
+                          onTap: () => RouteNames.blockedList.goNamed(context),
+                          leading: const Icon(Icons.block_rounded),
+                          title: Text(context.tr.blocked_list),
+                        ),
                       ...config.extraPages.map(
                         (page) => ListTile(
                           onTap: () {

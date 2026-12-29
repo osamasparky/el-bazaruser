@@ -36,6 +36,8 @@ class Rating {
 
 class Review {
   Review({
+    this.id = 0,
+    this.isMine = false,
     required this.user,
     required this.profile,
     required this.rating,
@@ -46,6 +48,8 @@ class Review {
 
   factory Review.fromMap(Map<String, dynamic> map) {
     return Review(
+      id: intFromAny(map['id']),
+      isMine: map['is_mine'] == true,
       profile: map['profile'] ?? '',
       rating: intFromAny(map['rating']),
       review: map['review'] ?? '',
@@ -53,6 +57,9 @@ class Review {
     );
   }
 
+  /// 0 when the server is too old to send it.
+  final int id;
+  final bool isMine;
   final String profile;
   final int rating;
   final String review;
@@ -60,6 +67,8 @@ class Review {
 
   Map<String, dynamic> toMap() {
     return {
+      'id': id,
+      'is_mine': isMine,
       'user': user,
       'profile': profile,
       'rating': rating,

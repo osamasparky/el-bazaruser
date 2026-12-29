@@ -3413,6 +3413,161 @@ class TR {
   String get update_now {
     return Intl.message('Update now', name: 'update_now', desc: '', args: []);
   }
+
+  /// `Report review`
+  String get report_review {
+    return Intl.message(
+      'Report review',
+      name: 'report_review',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Report store`
+  String get report_store {
+    return Intl.message(
+      'Report store',
+      name: 'report_store',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Block`
+  String get block {
+    return Intl.message('Block', name: 'block', desc: '', args: []);
+  }
+
+  /// `Unblock`
+  String get unblock {
+    return Intl.message('Unblock', name: 'unblock', desc: '', args: []);
+  }
+
+  /// `Block this user`
+  String get block_user {
+    return Intl.message(
+      'Block this user',
+      name: 'block_user',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Block store`
+  String get block_store {
+    return Intl.message('Block store', name: 'block_store', desc: '', args: []);
+  }
+
+  /// `You will no longer see this person's reviews. You can undo this in Settings > Blocked.`
+  String get block_user_body {
+    return Intl.message(
+      'You will no longer see this person\'s reviews. You can undo this in Settings > Blocked.',
+      name: 'block_user_body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You and this store will not be able to message each other. You can undo this in Settings > Blocked.`
+  String get block_store_body {
+    return Intl.message(
+      'You and this store will not be able to message each other. You can undo this in Settings > Blocked.',
+      name: 'block_store_body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You blocked this store. Unblock it from the menu above to send messages.`
+  String get store_blocked_note {
+    return Intl.message(
+      'You blocked this store. Unblock it from the menu above to send messages.',
+      name: 'store_blocked_note',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Blocked`
+  String get blocked_list {
+    return Intl.message('Blocked', name: 'blocked_list', desc: '', args: []);
+  }
+
+  /// `You haven't blocked anyone`
+  String get blocked_empty {
+    return Intl.message(
+      'You haven\'t blocked anyone',
+      name: 'blocked_empty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offensive or inappropriate content`
+  String get reason_offensive {
+    return Intl.message(
+      'Offensive or inappropriate content',
+      name: 'reason_offensive',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Harassment or threats`
+  String get reason_harassment {
+    return Intl.message(
+      'Harassment or threats',
+      name: 'reason_harassment',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Spam or advertising`
+  String get reason_spam {
+    return Intl.message(
+      'Spam or advertising',
+      name: 'reason_spam',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fraud or misleading`
+  String get reason_fraud {
+    return Intl.message(
+      'Fraud or misleading',
+      name: 'reason_fraud',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something else`
+  String get reason_other {
+    return Intl.message(
+      'Something else',
+      name: 'reason_other',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `More details (optional)`
+  String get report_details_hint {
+    return Intl.message(
+      'More details (optional)',
+      name: 'report_details_hint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send report`
+  String get send_report {
+    return Intl.message('Send report', name: 'send_report', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

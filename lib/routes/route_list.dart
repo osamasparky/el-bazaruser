@@ -35,6 +35,7 @@ import 'package:zeina/feature/products/view/product_details_view.dart';
 import 'package:zeina/feature/products/view/product_link_page.dart';
 import 'package:zeina/feature/products/view/product_view.dart';
 import 'package:zeina/feature/region_settings/view/region_view.dart';
+import 'package:zeina/feature/safety/view/blocked_list_view.dart';
 import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/feature/settings/view/extra_page_view.dart';
 import 'package:zeina/feature/settings/view/settings_view.dart';
@@ -653,6 +654,17 @@ final routeListProvider = Provider.family.autoDispose<List<RouteBase>, GlobalKey
                     name: state.name,
                     key: state.pageKey,
                     child: (animation) => const RegionView(),
+                  ),
+                ),
+                GoRoute(
+                  parentNavigatorKey: rootKey,
+                  path: RouteNames.blockedList.path,
+                  name: RouteNames.blockedList.name,
+                  redirect: authRedirect,
+                  pageBuilder: (context, state) => AnimatePageRoute(
+                    name: state.name,
+                    key: state.pageKey,
+                    child: (animation) => const BlockedListView(),
                   ),
                 ),
                 GoRoute(

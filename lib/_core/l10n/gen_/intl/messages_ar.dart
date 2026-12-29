@@ -87,6 +87,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "balance": MessageLookupByLibrary.simpleMessage("الرصيد"),
     "basic_info": MessageLookupByLibrary.simpleMessage("بياناتك"),
     "billing_info": MessageLookupByLibrary.simpleMessage("بيانات الفاتورة"),
+    "block": MessageLookupByLibrary.simpleMessage("حظر"),
+    "block_store": MessageLookupByLibrary.simpleMessage("احظر المتجر"),
+    "block_store_body": MessageLookupByLibrary.simpleMessage(
+      "مش هتقدروا تبعتوا رسايل لبعض إنت والمتجر. تقدر تلغي الحظر من الإعدادات > المحظورين.",
+    ),
+    "block_user": MessageLookupByLibrary.simpleMessage("احظر المستخدم ده"),
+    "block_user_body": MessageLookupByLibrary.simpleMessage(
+      "مش هتشوف تقييمات الشخص ده تاني. تقدر تلغي الحظر من الإعدادات > المحظورين.",
+    ),
+    "blocked_empty": MessageLookupByLibrary.simpleMessage("مفيش حد محظور"),
+    "blocked_list": MessageLookupByLibrary.simpleMessage("المحظورين"),
     "brands": MessageLookupByLibrary.simpleMessage("الماركات"),
     "browseAsGuest": MessageLookupByLibrary.simpleMessage("اتفرّج من غير حساب"),
     "buy_now": MessageLookupByLibrary.simpleMessage("اشتري دلوقتي"),
@@ -440,6 +451,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "profile": MessageLookupByLibrary.simpleMessage("حسابي"),
     "rate": MessageLookupByLibrary.simpleMessage("سعر التحويل"),
     "ready_for_payment": MessageLookupByLibrary.simpleMessage("مستني الدفع"),
+    "reason_fraud": MessageLookupByLibrary.simpleMessage("نصب أو تضليل"),
+    "reason_harassment": MessageLookupByLibrary.simpleMessage(
+      "مضايقة أو تهديد",
+    ),
+    "reason_offensive": MessageLookupByLibrary.simpleMessage(
+      "محتوى مسيء أو غير لائق",
+    ),
+    "reason_other": MessageLookupByLibrary.simpleMessage("سبب تاني"),
+    "reason_spam": MessageLookupByLibrary.simpleMessage(
+      "إعلانات أو رسايل مزعجة",
+    ),
     "receivable": MessageLookupByLibrary.simpleMessage("هيوصلك"),
     "receiver": MessageLookupByLibrary.simpleMessage("المستلم"),
     "redeemPoint": MessageLookupByLibrary.simpleMessage("استبدل النقط"),
@@ -456,6 +478,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "registration": MessageLookupByLibrary.simpleMessage("حساب جديد"),
     "related_product": MessageLookupByLibrary.simpleMessage("منتجات شبهه"),
     "reload": MessageLookupByLibrary.simpleMessage("حمّل تاني"),
+    "report_details_hint": MessageLookupByLibrary.simpleMessage(
+      "تفاصيل أكتر (اختياري)",
+    ),
+    "report_review": MessageLookupByLibrary.simpleMessage("بلّغ عن التقييم"),
+    "report_store": MessageLookupByLibrary.simpleMessage("بلّغ عن المتجر"),
     "reset": MessageLookupByLibrary.simpleMessage("مسح"),
     "resetPass": MessageLookupByLibrary.simpleMessage("رجّع كلمة السر"),
     "retry": MessageLookupByLibrary.simpleMessage("جرّب تاني"),
@@ -498,6 +525,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sendToEmailText": MessageLookupByLibrary.simpleMessage(
       "هنبعتلك الكود على الإيميل ده",
     ),
+    "send_report": MessageLookupByLibrary.simpleMessage("ابعت البلاغ"),
     "server_error": MessageLookupByLibrary.simpleMessage(
       "في مشكلة في السيرفر، جرّب تاني بعد شوية",
     ),
@@ -532,6 +560,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "status": MessageLookupByLibrary.simpleMessage("الحالة"),
     "stock_out": MessageLookupByLibrary.simpleMessage("خلصان"),
     "store": MessageLookupByLibrary.simpleMessage("المتاجر"),
+    "store_blocked_note": MessageLookupByLibrary.simpleMessage(
+      "إنت حاظر المتجر ده. الغِ الحظر من القايمة فوق علشان تبعت رسايل.",
+    ),
     "streetName": MessageLookupByLibrary.simpleMessage("العنوان بالتفصيل"),
     "sub_total": MessageLookupByLibrary.simpleMessage("المجموع"),
     "subject": MessageLookupByLibrary.simpleMessage("الموضوع"),
@@ -577,6 +608,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "transactions": MessageLookupByLibrary.simpleMessage("المعاملات"),
     "trx": MessageLookupByLibrary.simpleMessage("رقم العملية"),
     "type_a_message": MessageLookupByLibrary.simpleMessage("اكتب رسالتك"),
+    "unblock": MessageLookupByLibrary.simpleMessage("إلغاء الحظر"),
     "unfollow": MessageLookupByLibrary.simpleMessage("بطّل متابعة"),
     "update": MessageLookupByLibrary.simpleMessage("احفظ"),
     "update_now": MessageLookupByLibrary.simpleMessage("حدّث دلوقتي"),

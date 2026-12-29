@@ -10,6 +10,9 @@ import 'package:grouped_list/sliver_grouped_list.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'package:zeina/feature/safety/repository/safety_repo.dart';
+import 'package:zeina/feature/safety/view/safety_menu.dart';
+
 import '../controller/chat_with_seller_ctrl.dart';
 import 'local/chat_selected_file.dart';
 
@@ -65,13 +68,19 @@ class SellerChatView extends HookConsumerWidget {
             ),
             title: selected.value.isEmpty ? Text(chat.seller.name) : Text('${selected.value.length}'),
             actions: [
-              if (selected.value.isEmpty)
+              if (selected.value.isEmpty) ...[
                 CircleAvatar(
                   backgroundImage: HostedImage.provider(
                     chat.seller.image,
                   ),
-                )
-              else ...[
+                ),
+                SafetyMenu(
+                  target: SafetyTarget.seller,
+                  id: chat.seller.id,
+                  isBlocked: chat.isBlocked,
+                  onChanged: () => ref.invalidate(sellerChatDetailsProvider(id)),
+                ),
+              ] else ...[
                 IconButton(
                   onPressed: () {
                     final msg = buildSelectedMSG();
@@ -168,85 +177,95 @@ class SellerChatView extends HookConsumerWidget {
                   ),
                 ),
               ),
-              Padding(
-                padding: defaultPadding,
-                child: Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () async {
-                        if (files.value.isEmpty) {
-                          files.value = await chatCtrl().pickFiles();
-                        } else {
-                          showModalBottomSheet(
-                            context: context,
-                            showDragHandle: true,
-                            isScrollControlled: true,
-                            builder: (_) => SelectedFilesSheetChat(files: files),
-                          );
-                        }
-                      },
-                      child: CircleAvatar(
-                        backgroundColor: context.colors.onSurface.withOpacity(.05),
-                        child: files.value.isEmpty
-                            ? RotationTransition(
-                                turns: const AlwaysStoppedAnimation(30 / 360),
-                                child: Icon(
-                                  Icons.attach_file,
-                                  color: context.colors.onSurface,
-                                ),
-                              )
-                            : CircleAvatar(
-                                backgroundColor: context.colors.primary,
-                                foregroundColor: context.colors.onSecondaryContainer,
-                                radius: 12,
-                                child: Text(
-                                  files.value.length.toString(),
-                                ),
-                              ),
-                      ),
-                    ),
-                    const Gap(Insets.med),
-                    Flexible(
-                      child: TextField(
-                        onTap: () {
-                          if (selected.value.isNotEmpty) selected.value = [];
+              if (chat.isBlocked)
+                Padding(
+                  padding: defaultPaddingAll,
+                  child: Text(
+                    context.tr.store_blocked_note,
+                    textAlign: TextAlign.center,
+                    style: context.textTheme.bodyLarge,
+                  ),
+                )
+              else
+                Padding(
+                  padding: defaultPadding,
+                  child: Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () async {
+                          if (files.value.isEmpty) {
+                            files.value = await chatCtrl().pickFiles();
+                          } else {
+                            showModalBottomSheet(
+                              context: context,
+                              showDragHandle: true,
+                              isScrollControlled: true,
+                              builder: (_) => SelectedFilesSheetChat(files: files),
+                            );
+                          }
                         },
-                        controller: msgCtrl,
-                        maxLines: null,
-                        textInputAction: TextInputAction.newline,
-                        keyboardType: TextInputType.multiline,
-                        decoration: InputDecoration(
-                          hintText: context.tr.type_a_message,
-                          constraints: BoxConstraints(
-                            maxHeight: context.height * 0.2,
+                        child: CircleAvatar(
+                          backgroundColor: context.colors.onSurface.withOpacity(.05),
+                          child: files.value.isEmpty
+                              ? RotationTransition(
+                                  turns: const AlwaysStoppedAnimation(30 / 360),
+                                  child: Icon(
+                                    Icons.attach_file,
+                                    color: context.colors.onSurface,
+                                  ),
+                                )
+                              : CircleAvatar(
+                                  backgroundColor: context.colors.primary,
+                                  foregroundColor: context.colors.onSecondaryContainer,
+                                  radius: 12,
+                                  child: Text(
+                                    files.value.length.toString(),
+                                  ),
+                                ),
+                        ),
+                      ),
+                      const Gap(Insets.med),
+                      Flexible(
+                        child: TextField(
+                          onTap: () {
+                            if (selected.value.isNotEmpty) selected.value = [];
+                          },
+                          controller: msgCtrl,
+                          maxLines: null,
+                          textInputAction: TextInputAction.newline,
+                          keyboardType: TextInputType.multiline,
+                          decoration: InputDecoration(
+                            hintText: context.tr.type_a_message,
+                            constraints: BoxConstraints(
+                              maxHeight: context.height * 0.2,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    IconButton.filled(
-                      onPressed: () async {
-                        isSending.value = true;
-                        await chatCtrl().sendReply(msgCtrl.text, files.value);
-                        msgCtrl.clear();
-                        files.value = [];
-                        isSending.value = false;
-                      },
-                      icon: isSending.value
-                          ? SizedBox.square(
-                              dimension: 20,
-                              child: CircularProgressIndicator(
-                                color: context.colors.onPrimary,
-                                strokeWidth: 3,
+                      IconButton.filled(
+                        onPressed: () async {
+                          isSending.value = true;
+                          await chatCtrl().sendReply(msgCtrl.text, files.value);
+                          msgCtrl.clear();
+                          files.value = [];
+                          isSending.value = false;
+                        },
+                        icon: isSending.value
+                            ? SizedBox.square(
+                                dimension: 20,
+                                child: CircularProgressIndicator(
+                                  color: context.colors.onPrimary,
+                                  strokeWidth: 3,
+                                ),
+                              )
+                            : Transform.rotate(
+                                angle: -math.pi / 5,
+                                child: const Icon(Icons.send_rounded),
                               ),
-                            )
-                          : Transform.rotate(
-                              angle: -math.pi / 5,
-                              child: const Icon(Icons.send_rounded),
-                            ),
-                    ),
-                  ],
+                      ),
+                    ],
+                  ),
                 ),
-              ),
             ],
           ),
         );

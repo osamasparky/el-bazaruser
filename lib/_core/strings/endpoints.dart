@@ -24,6 +24,10 @@ class Endpoints {
   static const String passwordReset = '/reset-password';
   static const String logOut = '/logout';
   static const String deleteAccount = '/account/delete';
+  static const String report = '/report';
+  static const String block = '/block';
+  static const String unblock = '/unblock';
+  static const String blocks = '/blocks';
   static const String updatePass = '/password/update';
   static const String home = '/home';
   static const String config = '/config';

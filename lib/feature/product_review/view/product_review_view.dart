@@ -1,5 +1,8 @@
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/product_review/controller/product_review_ctrl.dart';
+import 'package:zeina/feature/products/controller/product_ctrl.dart';
+import 'package:zeina/feature/safety/repository/safety_repo.dart';
+import 'package:zeina/feature/safety/view/safety_menu.dart';
 import 'package:zeina/models/models.dart';
 import 'package:zeina/models/product/rating.dart';
 import 'package:zeina/widgets/widgets.dart';
@@ -89,7 +92,8 @@ class ProductReview extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    Column(
+                    Expanded(
+                        child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
@@ -110,7 +114,13 @@ class ProductReview extends ConsumerWidget {
                           ],
                         ),
                       ],
-                    )
+                    )),
+                    if (review.id != 0 && !review.isMine)
+                      SafetyMenu(
+                        target: SafetyTarget.review,
+                        id: review.id,
+                        onChanged: () => ref.invalidate(productCtrlProvider),
+                      ),
                   ],
                 ),
                 const SizedBox(height: 5),

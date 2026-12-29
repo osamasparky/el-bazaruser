@@ -83,6 +83,7 @@ class RouteNames {
   static const RouteName settings = RouteName('settings');
   // subRoute of settings
   static const RouteName region = RouteName('region');
+  static const RouteName blockedList = RouteName('blocked');
 
   static const RouteName contactUs = RouteName('contact-us');
   static const RouteName sellerChatList = RouteName('seller-chat-list');

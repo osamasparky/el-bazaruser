@@ -95,6 +95,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "balance": MessageLookupByLibrary.simpleMessage("Balance"),
     "basic_info": MessageLookupByLibrary.simpleMessage("Basic Information"),
     "billing_info": MessageLookupByLibrary.simpleMessage("Billing Info"),
+    "block": MessageLookupByLibrary.simpleMessage("Block"),
+    "block_store": MessageLookupByLibrary.simpleMessage("Block store"),
+    "block_store_body": MessageLookupByLibrary.simpleMessage(
+      "You and this store will not be able to message each other. You can undo this in Settings > Blocked.",
+    ),
+    "block_user": MessageLookupByLibrary.simpleMessage("Block this user"),
+    "block_user_body": MessageLookupByLibrary.simpleMessage(
+      "You will no longer see this person\'s reviews. You can undo this in Settings > Blocked.",
+    ),
+    "blocked_empty": MessageLookupByLibrary.simpleMessage(
+      "You haven\'t blocked anyone",
+    ),
+    "blocked_list": MessageLookupByLibrary.simpleMessage("Blocked"),
     "brands": MessageLookupByLibrary.simpleMessage("Brands"),
     "browseAsGuest": MessageLookupByLibrary.simpleMessage(
       "Browse without an account",
@@ -500,6 +513,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "ready_for_payment": MessageLookupByLibrary.simpleMessage(
       "Ready For Payment",
     ),
+    "reason_fraud": MessageLookupByLibrary.simpleMessage("Fraud or misleading"),
+    "reason_harassment": MessageLookupByLibrary.simpleMessage(
+      "Harassment or threats",
+    ),
+    "reason_offensive": MessageLookupByLibrary.simpleMessage(
+      "Offensive or inappropriate content",
+    ),
+    "reason_other": MessageLookupByLibrary.simpleMessage("Something else"),
+    "reason_spam": MessageLookupByLibrary.simpleMessage("Spam or advertising"),
     "receivable": MessageLookupByLibrary.simpleMessage("Receivable"),
     "receiver": MessageLookupByLibrary.simpleMessage("Receiver"),
     "redeemPoint": MessageLookupByLibrary.simpleMessage("Redeem Point"),
@@ -516,6 +538,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "registration": MessageLookupByLibrary.simpleMessage("Registration"),
     "related_product": MessageLookupByLibrary.simpleMessage("Related Product"),
     "reload": MessageLookupByLibrary.simpleMessage("Reload"),
+    "report_details_hint": MessageLookupByLibrary.simpleMessage(
+      "More details (optional)",
+    ),
+    "report_review": MessageLookupByLibrary.simpleMessage("Report review"),
+    "report_store": MessageLookupByLibrary.simpleMessage("Report store"),
     "reset": MessageLookupByLibrary.simpleMessage("reset"),
     "resetPass": MessageLookupByLibrary.simpleMessage("Reset password"),
     "retry": MessageLookupByLibrary.simpleMessage("retry"),
@@ -562,6 +589,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sendToEmailText": MessageLookupByLibrary.simpleMessage(
       "Send OTP to this Email",
     ),
+    "send_report": MessageLookupByLibrary.simpleMessage("Send report"),
     "server_error": MessageLookupByLibrary.simpleMessage(
       "Server problem, please try again later",
     ),
@@ -604,6 +632,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "status": MessageLookupByLibrary.simpleMessage("Status"),
     "stock_out": MessageLookupByLibrary.simpleMessage("Stock out"),
     "store": MessageLookupByLibrary.simpleMessage("Store"),
+    "store_blocked_note": MessageLookupByLibrary.simpleMessage(
+      "You blocked this store. Unblock it from the menu above to send messages.",
+    ),
     "streetName": MessageLookupByLibrary.simpleMessage("Street name"),
     "sub_total": MessageLookupByLibrary.simpleMessage("Sub Total"),
     "subject": MessageLookupByLibrary.simpleMessage("Subject"),
@@ -657,6 +688,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "transactions": MessageLookupByLibrary.simpleMessage("Transactions"),
     "trx": MessageLookupByLibrary.simpleMessage("Trx"),
     "type_a_message": MessageLookupByLibrary.simpleMessage("Type a message"),
+    "unblock": MessageLookupByLibrary.simpleMessage("Unblock"),
     "unfollow": MessageLookupByLibrary.simpleMessage("Unfollow"),
     "update": MessageLookupByLibrary.simpleMessage("Update"),
     "update_now": MessageLookupByLibrary.simpleMessage("Update now"),

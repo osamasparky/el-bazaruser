@@ -1,6 +1,8 @@
 import 'package:zeina/_core/common/popup_ads.dart';
 import 'package:zeina/feature/auth/controller/auth_ctrl.dart';
 import 'package:zeina/feature/chat_with_seller/whatsapp_chat.dart';
+import 'package:zeina/feature/safety/repository/safety_repo.dart';
+import 'package:zeina/feature/safety/view/safety_menu.dart';
 import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/feature/products/view/local/product_card.dart';
 import 'package:zeina/feature/store/controller/shop_ctrl.dart';
@@ -48,7 +50,7 @@ class StoreView extends HookConsumerWidget {
                 },
                 icon: const Icon(Icons.share_rounded),
               ),
-              const SizedBox(width: 5)
+              SafetyMenu(target: SafetyTarget.seller, id: storeData.store.storeId),
             ],
           ),
           body: Padding(

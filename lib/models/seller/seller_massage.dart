@@ -5,6 +5,7 @@ class SellerChat {
   const SellerChat({
     required this.messages,
     required this.seller,
+    this.isBlocked = false,
   });
 
   factory SellerChat.fromMap(Map<String, dynamic> map) {
@@ -14,16 +15,19 @@ class SellerChat {
         (e) => SellerMassage.fromMap(e),
       ),
       seller: Seller.fromMap(map['seller']),
+      isBlocked: map['is_blocked'] == true,
     );
   }
 
   final PagedItem<SellerMassage> messages;
   final Seller seller;
+  final bool isBlocked;
 
   Map<String, dynamic> toMap() {
     return {
       'messages': messages.toMap((x) => x.toMap()),
       'seller': seller.toMap(),
+      'is_blocked': isBlocked,
     };
   }
 
@@ -33,6 +37,7 @@ class SellerChat {
     return SellerChat(
       messages: messages ?? this.messages,
       seller: seller,
+      isBlocked: isBlocked,
     );
   }
 }

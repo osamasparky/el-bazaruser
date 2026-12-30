@@ -73,7 +73,7 @@ class SuggestProductCard extends ConsumerWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      product.name * 5,
+                      product.name,
                       overflow: TextOverflow.ellipsis,
                       style: context.textTheme.bodyMedium!.copyWith(
                         fontWeight: FontWeight.bold,
@@ -135,7 +135,7 @@ class SuggestProductCard extends ConsumerWidget {
                     ),
                     const SizedBox(width: 3),
                     Text(
-                      product.rating.avgRating.toString(),
+                      product.rating.avgRating.toStringAsFixed(1),
                       style: context.textTheme.bodyMedium,
                     ),
                   ],

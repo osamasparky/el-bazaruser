@@ -24,11 +24,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(fieldText) => "Masukkan ${fieldText}";
 
-  static String m4(status) => "Paket Anda adalah ${status}.";
+  static String m5(status) => "Paket Anda adalah ${status}.";
 
-  static String m5(status) => "Paket adalah ${status} on";
+  static String m6(status) => "Paket adalah ${status} on";
 
-  static String m7(currency) => "Jumlah penarikan dalam ${currency}";
+  static String m9(currency) => "Jumlah penarikan dalam ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -362,8 +362,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("Jumlah asli"),
     "otp": MessageLookupByLibrary.simpleMessage("Kata sandi One Time (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Kemasan"),
-    "packageStatusName": m4,
-    "packageWasStatusOn": m5,
+    "packageStatusName": m5,
+    "packageWasStatusOn": m6,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "Kata sandi tidak cocok",
     ),
@@ -570,7 +570,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("Daftar Keinginan"),
     "withdraw": MessageLookupByLibrary.simpleMessage("Menarik"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("Jumlah penarikan"),
-    "withdrawAmountIn": m7,
+    "withdrawAmountIn": m9,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Menarik sejarah"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Menarik informasi",

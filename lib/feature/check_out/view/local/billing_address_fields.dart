@@ -142,7 +142,7 @@ class BillingAddressFields extends HookConsumerWidget {
                         onLocationSelect: (latLng, address, code) {
                           final state = formKey.currentState!;
                           state.patchValue({
-                            'address': address,
+                            if (address?.isNotEmpty ?? false) 'address': address,
                             if (latLng != null) ...{
                               'latitude': '${latLng.latitude}',
                               'longitude': '${latLng.longitude}',
@@ -171,7 +171,7 @@ class BillingAddressFields extends HookConsumerWidget {
                           TextSpan(
                             children: [
                               TextSpan(text: '${TR.current.latitude}: '),
-                              TextSpan(text: state.value ?? '--'),
+                              TextSpan(text: double.tryParse(state.value ?? '')?.toStringAsFixed(4) ?? '--'),
                             ],
                           ),
                           style: context.textTheme.bodySmall,
@@ -192,7 +192,7 @@ class BillingAddressFields extends HookConsumerWidget {
                           TextSpan(
                             children: [
                               TextSpan(text: '${TR.current.longitude}: '),
-                              TextSpan(text: state.value ?? '--'),
+                              TextSpan(text: double.tryParse(state.value ?? '')?.toStringAsFixed(4) ?? '--'),
                             ],
                           ),
                           style: context.textTheme.bodySmall,

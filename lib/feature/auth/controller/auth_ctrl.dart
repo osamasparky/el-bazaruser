@@ -72,9 +72,11 @@ class AuthCtrlNotifier extends Notifier<bool> {
     );
   }
 
-  Future<void> verifyOTP(String otp, {String? identifier}) async {
+  /// Returns [true] when the code was right and the person is signed in.
+  Future<bool> verifyOTP(String otp, {String? identifier}) async {
     final res = await _repo.verifyOTP(otp, identifier: identifier);
     await _etherFold(res);
+    return state;
   }
 
   Future<bool> forgetPassword(String email) async {
@@ -178,7 +180,7 @@ class AuthCtrlNotifier extends Notifier<bool> {
       // email from it, so a client cannot claim someone else's email.
       final idToken = googleAccount.authentication.idToken;
       if (idToken == null || idToken.isEmpty) {
-        Toaster.showError(context.mounted ? context.tr.something_went_wrong : 'Google sign-in failed');
+        Toaster.showError(TR.current.something_went_wrong);
         state = false;
         return;
       }
@@ -211,7 +213,7 @@ class AuthCtrlNotifier extends Notifier<bool> {
 
       final idToken = credential.identityToken;
       if (idToken == null || idToken.isEmpty) {
-        Toaster.showError(context.mounted ? context.tr.something_went_wrong : 'Apple sign-in failed');
+        Toaster.showError(TR.current.something_went_wrong);
         state = false;
         return;
       }
@@ -267,7 +269,7 @@ class AuthCtrlNotifier extends Notifier<bool> {
       );
       if (result.status != LoginStatus.success) {
         Toaster.showError(
-          result.message ?? 'Login failed with status ${result.status}',
+          TR.current.something_went_wrong,
         );
         return;
       }
@@ -311,6 +313,22 @@ class AuthCtrlNotifier extends Notifier<bool> {
 
   Future<void> _fbLogOut() async {
     await FacebookAuth.instance.logOut();
+  }
+
+  bool _expiring = false;
+
+  /// The server no longer accepts the saved session. Signs out on this device
+  /// only: asking the server to log out would be refused the same way, again
+  /// and again. Does nothing when nobody is signed in.
+  Future<void> sessionExpired() async {
+    if (_expiring || _repo.getAccessToken() == null) return;
+    _expiring = true;
+    try {
+      await _cleanUp();
+      Toaster.showError(TR.current.session_expired);
+    } finally {
+      _expiring = false;
+    }
   }
 
   Future<void> logOut() async {

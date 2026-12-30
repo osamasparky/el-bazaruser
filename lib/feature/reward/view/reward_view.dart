@@ -120,7 +120,7 @@ class RewardView extends HookConsumerWidget {
                               menuChildren: [
                                 ...RewardStatus.values.map(
                                   (e) => MenuItemButton(
-                                    child: Text(e.name.toTitleCase),
+                                    child: Text(e.name.trWord),
                                     onPressed: () {
                                       isFiltering.value = true;
                                       rewardLogCtrl().filter(status: e);
@@ -278,7 +278,7 @@ class RewardLogTile extends HookConsumerWidget {
                             padding: Insets.padSym(3, 6),
                             borderRadius: Corners.med,
                             child: Text(
-                              item.status.name.titleCaseSingle,
+                              item.status.name.trWord,
                               style: context.textTheme.bodyLarge!.textColor(item.status.color),
                             ),
                           ),
@@ -351,13 +351,13 @@ class RewardDetailsDialog extends ConsumerWidget {
           if (item.product != null)
             SpacedText(
               left: context.tr.product,
-              right: item.product?.product.fold((l) => l.name, (r) => r.name) ?? 'N/A',
+              right: item.product?.product.fold((l) => l.name, (r) => r.name) ?? '—',
               style: context.textTheme.bodyLarge,
             ),
           if (item.order != null)
             SpacedText(
               left: context.tr.order,
-              right: item.order?.orderId ?? 'N/A',
+              right: item.order?.orderId ?? '—',
               trailing: GestureDetector(
                 onTap: () {
                   RouteNames.orderDetails.pushNamed(

@@ -5,6 +5,7 @@ import 'package:zeina/feature/auth/controller/auth_ctrl.dart';
 import 'package:zeina/feature/auth/view/forget_pass_dialog.dart';
 import 'package:zeina/feature/auth/view/registration_page.dart';
 import 'package:zeina/feature/auth/view/social_login_buttons.dart';
+import 'package:zeina/feature/auth/view/tnc_accept_view.dart';
 import 'package:zeina/feature/settings/controller/settings_ctrl.dart';
 import 'package:zeina/routes/routes.dart';
 import 'package:zeina/themes/eb_tokens.dart';
@@ -66,8 +67,9 @@ class LoginPage extends HookConsumerWidget {
       if (!validateField()) return;
 
       loadingManual.value = true;
-      await authCtrl().verifyOTP(otpCtrl.text, identifier: emailCtrl.text);
-      showOTPBox.value = false;
+      final verified = await authCtrl().verifyOTP(otpCtrl.text, identifier: emailCtrl.text);
+      if (!context.mounted) return;
+      showOTPBox.value = !verified;
       loadingManual.value = false;
       otpCtrl.clear();
     }
@@ -228,6 +230,21 @@ class LoginPage extends HookConsumerWidget {
                   const OrDivider(height: 4),
                   const SizedBox(height: 12),
                   SocialLoginButtons(config),
+                  // These buttons also create new accounts.
+                  if (config.tncPage != null) ...[
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: () => showDialog<bool>(
+                        context: context,
+                        builder: (_) => AcceptTNCView(config.tncPage!, readOnly: true),
+                      ),
+                      child: Text(
+                        tr.social_terms_note,
+                        textAlign: TextAlign.center,
+                        style: context.textTheme.bodySmall,
+                      ),
+                    ),
+                  ],
                 ],
                 const SizedBox(height: 16),
                 Center(

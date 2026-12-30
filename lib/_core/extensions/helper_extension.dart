@@ -55,6 +55,37 @@ extension StringEx on String {
   String get titleCaseSingle => '${this[0].toUpperCase()}${substring(1)}';
   String get toTitleCase => split(' ').map((e) => e.titleCaseSingle).join(' ');
 
+  /// Keeps the "+" of a phone number on the left inside Arabic text.
+  String get asPhone => isEmpty ? this : '\u2066$this\u2069';
+
+  /// The server's word for a product with no sizes or colours; not for shoppers.
+  bool get isRealVariant => trim().isNotEmpty && trim().toLowerCase() != 'default';
+
+  /// The server sends states as English words. Unknown words come back as they are.
+  String get trWord {
+    final tr = TR.current;
+    return switch (trim().toLowerCase()) {
+      'paid' => tr.word_paid,
+      'unpaid' => tr.word_unpaid,
+      'cash on delivary' || 'cash on delivery' => tr.cash_on_delivery,
+      'pending' => tr.pending,
+      'success' => tr.status_success,
+      'cancel' || 'canceled' => tr.status_cancelled,
+      'accepted' => tr.word_accepted,
+      'rejected' => tr.word_rejected,
+      'expired' => tr.word_expired,
+      'redeemed' => tr.word_redeemed,
+      'running' => tr.word_open,
+      'answered' || 'replied' => tr.word_answered,
+      'closed' => tr.word_closed,
+      'low' => tr.word_low,
+      'medium' => tr.word_medium,
+      'high' => tr.word_high,
+      'all' => tr.word_all,
+      _ => this,
+    };
+  }
+
   Color? toColorK([Color? fallbackColor]) {
     String hexColor = replaceAll("#", "");
     final color = int.tryParse("0xFF$hexColor");
@@ -134,7 +165,10 @@ extension ConvertInt on num {
 extension DateTimeFormat on DateTime {
   String formatDate(BuildContext context, [String pattern = 'dd-MM-yyyy']) {
     final locale = Localizations.localeOf(context);
-    return DateFormat(pattern, locale.languageCode).format(this);
+    // Arabic month names, but the same 0-9 digits as the prices.
+    return DateFormat(pattern, locale.languageCode)
+        .format(this)
+        .replaceAllMapped(RegExp('[٠-٩]'), (m) => '${m[0]!.codeUnitAt(0) - 0x660}');
   }
 
   String formate([String pattern = 'dd-MM-yyyy']) {

@@ -30,7 +30,7 @@ class ProductCard extends HookConsumerWidget {
     num price = product.price;
     num discountPrice = product.discountAmount;
     if (price <= 0) return 0;
-    return (((price - discountPrice) / price) * 100).toInt();
+    return (((price - discountPrice) / price) * 100).round();
   }
 
   String percent() {
@@ -39,7 +39,7 @@ class ProductCard extends HookConsumerWidget {
     if (price <= 0) return '0 %';
     final total = ((price - discountPrice) / price) * 100;
 
-    final percentage = total.toInt();
+    final percentage = total.round();
     return '$percentage %';
   }
 

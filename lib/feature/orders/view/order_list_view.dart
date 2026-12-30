@@ -28,7 +28,7 @@ class OrderListView extends HookConsumerWidget {
           leading: SquareButton.backButton(
             onPressed: () => context.pop(),
           ),
-          title: statusQuery == null ? Text(tr.my_order) : Text('${tr.my_order} - $statusQuery'),
+          title: statusQuery == null ? Text(tr.my_order) : Text('${tr.my_order} - ${OrderStatus.values.byName(statusQuery).title}'),
           bottom: TabBar(
             tabs: [
               Tab(child: Text(tr.orders)),

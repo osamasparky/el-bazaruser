@@ -24,7 +24,7 @@ class Toaster {
   static ToastificationItem showLoading([String? msg, String? body]) {
     remove();
 
-    return _loadingBuilder(msg ?? 'Loading...', body);
+    return _loadingBuilder(msg ?? TR.current.loading_msg, body);
   }
 
   static ToastificationItem showSuccess(String? msg, [String? title]) {

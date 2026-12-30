@@ -34,11 +34,15 @@ class AddressCtrlNotifier extends AutoDisposeFamilyNotifier<BillingAddress, Bill
     state = state.copyWith(city: () => city);
   }
 
-  Future<void> submitAddress(Map<String, dynamic> formData) async {
+  /// Returns true when the server saved the address.
+  Future<bool> submitAddress(Map<String, dynamic> formData) async {
     final res = state.id == null ? await _repo.createAddress(formData) : await _repo.updateAddress(formData, state.id!);
 
-    await res.fold(
-      (l) async => Toaster.showError(l),
+    return await res.fold(
+      (l) async {
+        Toaster.showError(l);
+        return false;
+      },
       (r) async {
         await ref.read(userDashCtrlProvider.notifier).reload();
         if (state.id == null) {
@@ -46,9 +50,9 @@ class AddressCtrlNotifier extends AutoDisposeFamilyNotifier<BillingAddress, Bill
         } else {
           Toaster.showSuccess(TR.current.address_updated);
         }
+        return true;
       },
     );
-    return;
   }
 
   Future<void> deleteAddress() async {

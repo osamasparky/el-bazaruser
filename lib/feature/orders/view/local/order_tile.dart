@@ -14,7 +14,7 @@ class OrderTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tr = context.tr;
-    final borderColor = context.colors.secondary.withOpacity(context.isDark ? 0.8 : 0.2);
+    final borderColor = context.colors.secondary.withValues(alpha: context.isDark ? 0.8 : 0.2);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
@@ -55,13 +55,13 @@ class OrderTile extends ConsumerWidget {
                   Text(
                     ('${tr.order_placement}: '),
                     style: context.textTheme.titleMedium!.copyWith(
-                      color: context.colors.onSurface.withOpacity(0.5),
+                      color: context.colors.onSurface.withValues(alpha: 0.5),
                     ),
                   ),
                   Text(
                     order.orderDate.formatDate(context, 'dd MMM yyyy'),
                     style: context.textTheme.titleMedium!.copyWith(
-                      color: context.colors.onSurface.withOpacity(0.5),
+                      color: context.colors.onSurface.withValues(alpha: 0.5),
                     ),
                   ),
                 ],
@@ -72,11 +72,11 @@ class OrderTile extends ConsumerWidget {
                   Text(
                     order.status.title,
                     style: context.textTheme.titleMedium!.copyWith(
-                      color: context.colors.onSurface.withOpacity(0.5),
+                      color: context.colors.onSurface.withValues(alpha: 0.5),
                     ),
                   ),
                   Text(
-                    order.paymentStatus,
+                    order.paymentStatus.trWord,
                     style: context.textTheme.titleMedium!.copyWith(
                       color: order.isPaid ? context.colors.errorContainer : context.colors.error,
                     ),
@@ -113,7 +113,7 @@ class OrderTile extends ConsumerWidget {
                       )
                     else
                       Text(
-                        order.paymentType ?? 'N/A',
+                        order.paymentType?.trWord ?? '—',
                         style: context.textTheme.titleMedium,
                       ),
                 ],

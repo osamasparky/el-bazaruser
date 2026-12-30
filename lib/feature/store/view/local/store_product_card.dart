@@ -70,7 +70,7 @@ class StoreProductCard extends ConsumerWidget {
                     ),
                   ),
                   Text(
-                    '${store.totalProducts} ${context.tr.products}',
+                    context.tr.products_count(store.totalProducts),
                     style: context.textTheme.titleMedium!.copyWith(
                       color: context.colors.secondaryContainer,
                     ),

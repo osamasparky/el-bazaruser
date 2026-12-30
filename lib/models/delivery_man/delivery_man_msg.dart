@@ -68,7 +68,7 @@ class DeliveryManMessage {
   final QMap userData;
 
   DateTime get dateTime => DateTime.parse(createdAt);
-  String get readableTime => timeago.format(dateTime, locale: 'en_short');
+  String get readableTime => timeago.format(dateTime, locale: 'ar');
 
   String get userName {
     return (userData['username'] ?? userData['name']) ?? (isMine ? 'customer' : 'deliveryman');

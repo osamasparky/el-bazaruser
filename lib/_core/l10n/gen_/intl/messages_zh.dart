@@ -24,11 +24,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(fieldText) => "输入${fieldText}";
 
-  static String m4(status) => "您的软件包已经${status}。";
+  static String m5(status) => "您的软件包已经${status}。";
 
-  static String m5(status) => "软件包是${status} on";
+  static String m6(status) => "软件包是${status} on";
 
-  static String m7(currency) => "提取${currency}的金额";
+  static String m9(currency) => "提取${currency}的金额";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -252,8 +252,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("原始金额"),
     "otp": MessageLookupByLibrary.simpleMessage("一次密码（OTP）"),
     "package": MessageLookupByLibrary.simpleMessage("包裹"),
-    "packageStatusName": m4,
-    "packageWasStatusOn": m5,
+    "packageStatusName": m5,
+    "packageWasStatusOn": m6,
     "pass_not_match": MessageLookupByLibrary.simpleMessage("密码不匹配"),
     "password": MessageLookupByLibrary.simpleMessage("密码"),
     "pay_now": MessageLookupByLibrary.simpleMessage("立即付款"),
@@ -400,7 +400,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("愿望清单"),
     "withdraw": MessageLookupByLibrary.simpleMessage("提取"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("提取金额"),
-    "withdrawAmountIn": m7,
+    "withdrawAmountIn": m9,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("提取历史"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage("提取信息"),
     "withdrawLimit": MessageLookupByLibrary.simpleMessage("提取限制"),

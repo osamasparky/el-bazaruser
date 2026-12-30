@@ -24,11 +24,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(fieldText) => "${fieldText}を入力します";
 
-  static String m4(status) => "パッケージは${status}です。";
+  static String m5(status) => "パッケージは${status}です。";
 
-  static String m5(status) => "パッケージは${status}でした";
+  static String m6(status) => "パッケージは${status}でした";
 
-  static String m7(currency) => "${currency}の撤回金額";
+  static String m9(currency) => "${currency}の撤回金額";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -278,8 +278,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("元の金額"),
     "otp": MessageLookupByLibrary.simpleMessage("ワンタイムパスワード（OTP）"),
     "package": MessageLookupByLibrary.simpleMessage("パッケージ"),
-    "packageStatusName": m4,
-    "packageWasStatusOn": m5,
+    "packageStatusName": m5,
+    "packageWasStatusOn": m6,
     "pass_not_match": MessageLookupByLibrary.simpleMessage("パスワードは一致しませんでした"),
     "password": MessageLookupByLibrary.simpleMessage("パスワード"),
     "pay_now": MessageLookupByLibrary.simpleMessage("今すぐ支払います"),
@@ -438,7 +438,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("ウィッシュリスト"),
     "withdraw": MessageLookupByLibrary.simpleMessage("撤回する"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("撤回金額"),
-    "withdrawAmountIn": m7,
+    "withdrawAmountIn": m9,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("歴史を撤回します"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage("情報を撤回します"),
     "withdrawLimit": MessageLookupByLibrary.simpleMessage("引き渡し制限"),

@@ -23,7 +23,7 @@ class ContactUsView extends HookConsumerWidget {
       appBar: KAppBar(
         leading: SquareButton.backButton(onPressed: () => context.pop()),
         title: Text(
-          '${tr.support} & ${tr.contact}',
+          tr.support_contact,
         ),
       ),
       body: SingleChildScrollView(
@@ -74,7 +74,7 @@ class ContactUsView extends HookConsumerWidget {
                       child: ContactInfoCard(
                         onTap: () => URLHelper.call(config.settings.phone),
                         title: tr.phone,
-                        subTitle: config.settings.phone,
+                        subTitle: config.settings.phone.asPhone,
                         icon: Icons.phone,
                       ),
                     ),

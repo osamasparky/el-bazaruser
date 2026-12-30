@@ -76,6 +76,7 @@ class CartTile extends HookConsumerWidget {
                             style: context.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
                             maxLines: 1,
                           ),
+                          if (cart.variant.isRealVariant)
                           Container(
                             decoration: BoxDecoration(
                               color: context.colors.secondaryContainer.withOpacity(0.08),

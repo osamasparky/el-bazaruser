@@ -45,7 +45,8 @@ class ProductDesc extends StatelessWidget {
                 },
               ),
               const SizedBox(height: 30),
-              Text(
+              if (relatedProduct.isNotEmpty)
+                Text(
                 context.tr.related_product,
                 style: context.textTheme.titleLarge,
               ),

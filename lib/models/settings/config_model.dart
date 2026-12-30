@@ -118,7 +118,11 @@ class ConfigModel {
     return shippingData.where((x) => x.priceConfigs.isNotEmpty || x.isFreeShipping).toList();
   }
 
-  ExtraPagesModel? get tncPage => extraPages.where((x) => x.uid == '1dRR-7BkgK045-kV4k').firstOrNull;
+  /// The terms page people agree to. Found by name: its id changes when the
+  /// page is made again in the admin.
+  ExtraPagesModel? get tncPage => extraPages
+      .where((x) => x.name.contains('الشروط') || x.name.toLowerCase().contains('terms'))
+      .firstOrNull;
 
   Map<String, dynamic> toMap() {
     final data = {

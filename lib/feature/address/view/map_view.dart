@@ -20,9 +20,11 @@ class AddressMapViewState extends State<AddressMapView> {
   // String address = '';
   String? country;
 
+  /// Where the map opens before a place is chosen: Zagazig, the delivery area.
+  static const _start = LatLng(30.5877, 31.5020);
+
   LatLng? current;
   final markerId = const MarkerId('self');
-  bool mkLoad = false;
   final txCtrl = TextEditingController();
 
   final _controller = Completer<GoogleMapController>();
@@ -39,69 +41,84 @@ class AddressMapViewState extends State<AddressMapView> {
     getLocation();
   }
 
+  /// Moves the pin to where the phone is. The map works without this: people
+  /// who refuse the location permission tap the map or search instead.
   Future<void> getLocation() async {
     final location = Location();
-
-    bool service;
-    PermissionStatus permission;
-    LocationData loc;
-
-    service = await location.serviceEnabled();
-    if (!service) {
-      service = await location.requestService();
-      if (!service) {
+    try {
+      if (!await location.serviceEnabled() && !await location.requestService()) {
         Toaster.showError(TR.current.enableLocSer);
         return;
       }
-    }
 
-    permission = await location.hasPermission();
-    if (permission == PermissionStatus.denied) {
-      permission = await location.requestPermission();
-      if (permission != PermissionStatus.granted) {
-        Toaster.showError(TR.current.grantLocPermission);
+      var permission = await location.hasPermission();
+      if (permission == PermissionStatus.denied) permission = await location.requestPermission();
+      if (permission != PermissionStatus.granted && permission != PermissionStatus.grantedLimited) {
+        Toaster.showInfo(TR.current.msgSelectOnMap);
         return;
       }
-    }
 
-    loc = await location.getLocation();
-    final latLng = LatLng(loc.latitude!, loc.longitude!);
-    current = latLng;
-    await getAddressString(latLng);
-    if (mounted) setState(() {});
-    await animateToCurrent();
+      final loc = await location.getLocation().timeout(const Duration(seconds: 15));
+      if (!mounted) return;
+      await select(LatLng(loc.latitude, loc.longitude));
+    } on Exception catch (_) {
+      Toaster.showInfo(TR.current.msgSelectOnMap);
+    }
   }
 
-  getAddressString(LatLng latlng) async {
+  /// Puts the pin on [latLng] and fills in its address when there is one.
+  Future<void> select(LatLng latLng) async {
+    setState(() => current = latLng);
+    await animateToCurrent();
+    await getAddressString(latLng);
+  }
+
+  Future<void> getAddressString(LatLng latlng) async {
     final LatLng(:latitude, :longitude) = latlng;
     // Addresses follow the app's language, not the phone's.
     final lang = Localizations.localeOf(context).languageCode;
     final geocoder = geo.Geocoding(locale: lang == 'ar' ? const Locale('ar', 'EG') : const Locale('en', 'US'));
-    final place = await geocoder.placemarkFromCoordinates(latitude, longitude);
+    try {
+      final loc = (await geocoder.placemarkFromCoordinates(latitude, longitude)).firstOrNull;
+      // The page may be closed, or the pin moved again, while waiting.
+      if (loc == null || !mounted || current != latlng) return;
 
-    final loc = place.firstOrNull;
-
-    if (loc == null) return;
-
-    txCtrl.text = '${loc.street}, ${loc.subLocality}, ${loc.locality}, ${loc.country}';
-
-    country = loc.isoCountryCode;
+      // Google often repeats the area and starts with a map code (HGQ2+VWG),
+      // which means nothing to a courier.
+      final mapCode = RegExp(r'^[A-Z0-9]{4,}\+[A-Z0-9]{2,}$');
+      txCtrl.text = [loc.street, loc.subLocality, loc.locality, loc.country]
+          .expand((e) => (e ?? '').split(RegExp('[,،]')))
+          .map((e) => e.trim())
+          .where((e) => e.isNotEmpty && !mapCode.hasMatch(e))
+          .toSet()
+          .join('، ');
+      country = loc.isoCountryCode;
+    } on Exception catch (_) {
+      // No address for this point: the pin alone is enough.
+    }
   }
 
   Future<void> searchAddress() async {
-    final place = await geo.Geocoding().locationFromAddress(txCtrl.text);
-    final loc = place.firstOrNull;
-    if (loc == null) return;
-    Logger.json(place.map((e) => {'lat': e.latitude, 'lng': e.longitude}).toList());
-    current = LatLng(loc.latitude, loc.longitude);
-    setState(() {});
-    await animateToCurrent();
+    final text = txCtrl.text.trim();
+    if (text.isEmpty) return;
+    try {
+      final loc = (await geo.Geocoding().locationFromAddress(text)).firstOrNull;
+      if (!mounted) return;
+      if (loc != null) {
+        setState(() => current = LatLng(loc.latitude, loc.longitude));
+        await animateToCurrent();
+        return;
+      }
+    } on Exception catch (_) {
+      // Shown below.
+    }
+    Toaster.showError(TR.current.address_not_found);
   }
 
   Future<void> animateToCurrent() async {
     if (current == null) return;
     final ctrl = await _controller.future;
-    ctrl.animateCamera(CameraUpdate.newLatLng(current!));
+    await ctrl.animateCamera(CameraUpdate.newLatLngZoom(current!, 16));
   }
 
   @override
@@ -111,6 +128,10 @@ class AddressMapViewState extends State<AddressMapView> {
         title: Text(context.tr.selectLocation),
         leading: IconButton(
           onPressed: () {
+            if (current == null) {
+              Toaster.showInfo(context.tr.msgSelectOnMap);
+              return;
+            }
             widget.onLocationSelect(current, txCtrl.text, country);
             context.nPop();
           },
@@ -125,35 +146,26 @@ class AddressMapViewState extends State<AddressMapView> {
       ),
       body: Column(
         children: [
-          if (current == null)
-            const Expanded(child: Center(child: CircularProgressIndicator()))
-          else
-            Expanded(
-              child: GoogleMap(
-                mapType: MapType.normal,
-                initialCameraPosition: CameraPosition(target: current!, zoom: 14),
-                onMapCreated: (controller) {
-                  _controller.complete(controller);
-                },
-                onTap: (latLng) {
-                  current = latLng;
-                  getAddressString(latLng);
-                  setState(() {});
-                },
-                markers: {
+          Expanded(
+            child: GoogleMap(
+              mapType: MapType.normal,
+              initialCameraPosition: CameraPosition(target: current ?? _start, zoom: 13),
+              onMapCreated: (controller) {
+                _controller.complete(controller);
+              },
+              onTap: select,
+              markers: {
+                if (current != null)
                   Marker(
                     markerId: markerId,
                     position: current!,
                     flat: true,
                     draggable: true,
-                    onDragEnd: (value) => setState(() {
-                      current = value;
-                      getAddressString(value);
-                    }),
+                    onDragEnd: select,
                   ),
-                },
-              ),
+              },
             ),
+          ),
           Container(
             color: context.colors.surface,
             padding: defaultPaddingAll,
@@ -177,7 +189,7 @@ class AddressMapViewState extends State<AddressMapView> {
                   onPressed: () async {
                     setState(() => btLoad = true);
                     await getLocation();
-                    setState(() => btLoad = false);
+                    if (mounted) setState(() => btLoad = false);
                   },
                   icon: btLoad
                       ? SizedBox.square(

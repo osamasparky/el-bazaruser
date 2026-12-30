@@ -24,11 +24,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(fieldText) => "${fieldText} girin";
 
-  static String m4(status) => "Paketiniz ${status} olmuştur.";
+  static String m5(status) => "Paketiniz ${status} olmuştur.";
 
-  static String m5(status) => "Paket ${status}";
+  static String m6(status) => "Paket ${status}";
 
-  static String m7(currency) => "${currency}";
+  static String m9(currency) => "${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -350,8 +350,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("Orijinal Tutar"),
     "otp": MessageLookupByLibrary.simpleMessage("Bir kez şifre (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Paketi"),
-    "packageStatusName": m4,
-    "packageWasStatusOn": m5,
+    "packageStatusName": m5,
+    "packageWasStatusOn": m6,
     "pass_not_match": MessageLookupByLibrary.simpleMessage("Şifre eşleşmedi"),
     "password": MessageLookupByLibrary.simpleMessage("Şifre"),
     "pay_now": MessageLookupByLibrary.simpleMessage("Şimdi Öde"),
@@ -542,7 +542,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "withdrawAmount": MessageLookupByLibrary.simpleMessage(
       "Geri çekilme miktarı",
     ),
-    "withdrawAmountIn": m7,
+    "withdrawAmountIn": m9,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Tarihi Çektir"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Bilgileri Çektir",

@@ -25,11 +25,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(fieldText) => "Entrez ${fieldText}";
 
-  static String m4(status) => "Votre package a été ${status}.";
+  static String m5(status) => "Votre package a été ${status}.";
 
-  static String m5(status) => "Le package était ${status} sur";
+  static String m6(status) => "Le package était ${status} sur";
 
-  static String m7(currency) => "Retirer le montant en ${currency}";
+  static String m9(currency) => "Retirer le montant en ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -377,8 +377,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "otp": MessageLookupByLibrary.simpleMessage("Mot de passe unique (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Emballer"),
-    "packageStatusName": m4,
-    "packageWasStatusOn": m5,
+    "packageStatusName": m5,
+    "packageWasStatusOn": m6,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "Le mot de passe ne correspondait pas",
     ),
@@ -611,7 +611,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "withdrawAmount": MessageLookupByLibrary.simpleMessage(
       "Retirer le montant",
     ),
-    "withdrawAmountIn": m7,
+    "withdrawAmountIn": m9,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage(
       "Retirer l\'histoire",
     ),

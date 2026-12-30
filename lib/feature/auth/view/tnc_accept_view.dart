@@ -58,9 +58,12 @@ class TNCCheckWidget extends HookConsumerWidget {
 }
 
 class AcceptTNCView extends ConsumerWidget {
-  const AcceptTNCView(this.page, {super.key});
+  const AcceptTNCView(this.page, {this.readOnly = false, super.key});
 
   final ExtraPagesModel page;
+
+  /// Only shows the text, without the button to agree.
+  final bool readOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -114,7 +117,7 @@ class AcceptTNCView extends ConsumerWidget {
                 ),
               ),
             ),
-            if (!didAccept)
+            if (!didAccept && !readOnly)
               Padding(
                 padding: defaultPaddingAll,
                 child: SubmitButton(

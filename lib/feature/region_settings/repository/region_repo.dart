@@ -56,13 +56,13 @@ class RegionRepo {
   }
 
   String? getLanguage() {
-    final lang = ldb.getLanguage() ?? ldb.getDefLanguage();
-    return lang;
+    // Arabic only: the server answers in Arabic whatever was saved before.
+    return 'ar';
   }
 
   RegionModel getRegion() {
     final data = RegionModel.def.copyWith(
-      langCode: ldb.getLanguage(),
+      langCode: 'ar',
       currency: ldb.getCurrency(),
       defCurrency: ldb.getDefCurrency(),
       defLangCode: ldb.getDefLanguage(),

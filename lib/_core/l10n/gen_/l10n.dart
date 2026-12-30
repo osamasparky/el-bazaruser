@@ -369,6 +369,11 @@ class TR {
     );
   }
 
+  /// `Categories`
+  String get categories {
+    return Intl.message('Categories', name: 'categories', desc: '', args: []);
+  }
+
   /// `Featured Categories`
   String get category {
     return Intl.message(
@@ -1114,6 +1119,32 @@ class TR {
     return Intl.message('Buy Now', name: 'buy_now', desc: '', args: []);
   }
 
+  /// `{count, plural, =0{No orders yet} one{1 order} other{{count} orders}}`
+  String orders_count(num count) {
+    return Intl.plural(
+      count,
+      zero: 'No orders yet',
+      one: '1 order',
+      other: '$count orders',
+      name: 'orders_count',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, =0{No products} one{1 product} other{{count} products}}`
+  String products_count(num count) {
+    return Intl.plural(
+      count,
+      zero: 'No products',
+      one: '1 product',
+      other: '$count products',
+      name: 'products_count',
+      desc: '',
+      args: [count],
+    );
+  }
+
   /// `Products`
   String get products {
     return Intl.message('Products', name: 'products', desc: '', args: []);
@@ -1219,6 +1250,16 @@ class TR {
     return Intl.message(
       'Short Description',
       name: 'short_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Support and contact`
+  String get support_contact {
+    return Intl.message(
+      'Support and contact',
+      name: 'support_contact',
       desc: '',
       args: [],
     );
@@ -1589,6 +1630,16 @@ class TR {
     );
   }
 
+  /// `Edit address`
+  String get edit_address {
+    return Intl.message(
+      'Edit address',
+      name: 'edit_address',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Update Password`
   String get update_password {
     return Intl.message(
@@ -1817,6 +1868,16 @@ class TR {
   /// `I accept`
   String get i_accept {
     return Intl.message('I accept', name: 'i_accept', desc: '', args: []);
+  }
+
+  /// `By continuing with Google, Facebook or Apple you agree to the Terms and Conditions`
+  String get social_terms_note {
+    return Intl.message(
+      'By continuing with Google, Facebook or Apple you agree to the Terms and Conditions',
+      name: 'social_terms_note',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Terms and Conditions`
@@ -2082,6 +2143,16 @@ class TR {
   /// `Claim`
   String get claim {
     return Intl.message('Claim', name: 'claim', desc: '', args: []);
+  }
+
+  /// `Camera`
+  String get camera {
+    return Intl.message('Camera', name: 'camera', desc: '', args: []);
+  }
+
+  /// `Gallery`
+  String get gallery {
+    return Intl.message('Gallery', name: 'gallery', desc: '', args: []);
   }
 
   /// `Pick Image`
@@ -3064,6 +3135,16 @@ class TR {
     );
   }
 
+  /// `Address not found, pick it on the map`
+  String get address_not_found {
+    return Intl.message(
+      'Address not found, pick it on the map',
+      name: 'address_not_found',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Address updated`
   String get address_updated {
     return Intl.message(
@@ -3567,6 +3648,256 @@ class TR {
   /// `Send report`
   String get send_report {
     return Intl.message('Send report', name: 'send_report', desc: '', args: []);
+  }
+
+  /// `Confirmed`
+  String get status_confirmed {
+    return Intl.message(
+      'Confirmed',
+      name: 'status_confirmed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order placed`
+  String get status_placed {
+    return Intl.message(
+      'Order placed',
+      name: 'status_placed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Being prepared`
+  String get status_processing {
+    return Intl.message(
+      'Being prepared',
+      name: 'status_processing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `On the way`
+  String get status_shipped {
+    return Intl.message(
+      'On the way',
+      name: 'status_shipped',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delivered`
+  String get status_delivered {
+    return Intl.message(
+      'Delivered',
+      name: 'status_delivered',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Returned`
+  String get status_returned {
+    return Intl.message(
+      'Returned',
+      name: 'status_returned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancelled`
+  String get status_cancelled {
+    return Intl.message(
+      'Cancelled',
+      name: 'status_cancelled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Done`
+  String get status_success {
+    return Intl.message('Done', name: 'status_success', desc: '', args: []);
+  }
+
+  /// `Online payment`
+  String get online_payment_tab {
+    return Intl.message(
+      'Online payment',
+      name: 'online_payment_tab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Manual transfer`
+  String get offline_payment_tab {
+    return Intl.message(
+      'Manual transfer',
+      name: 'offline_payment_tab',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No order number`
+  String get no_order_id {
+    return Intl.message(
+      'No order number',
+      name: 'no_order_id',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Removed from cart`
+  String get cart_item_removed {
+    return Intl.message(
+      'Removed from cart',
+      name: 'cart_item_removed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Added to cart`
+  String get cart_item_added {
+    return Intl.message(
+      'Added to cart',
+      name: 'cart_item_added',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open order`
+  String get open_order {
+    return Intl.message('Open order', name: 'open_order', desc: '', args: []);
+  }
+
+  /// `Reply`
+  String get reply_label {
+    return Intl.message('Reply', name: 'reply_label', desc: '', args: []);
+  }
+
+  /// `Show product`
+  String get show_product {
+    return Intl.message(
+      'Show product',
+      name: 'show_product',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This image cannot be shown`
+  String get image_not_valid {
+    return Intl.message(
+      'This image cannot be shown',
+      name: 'image_not_valid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order not found`
+  String get order_not_found {
+    return Intl.message(
+      'Order not found',
+      name: 'order_not_found',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Page not found`
+  String get page_not_found {
+    return Intl.message(
+      'Page not found',
+      name: 'page_not_found',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Paid`
+  String get word_paid {
+    return Intl.message('Paid', name: 'word_paid', desc: '', args: []);
+  }
+
+  /// `Unpaid`
+  String get word_unpaid {
+    return Intl.message('Unpaid', name: 'word_unpaid', desc: '', args: []);
+  }
+
+  /// `Accepted`
+  String get word_accepted {
+    return Intl.message('Accepted', name: 'word_accepted', desc: '', args: []);
+  }
+
+  /// `Rejected`
+  String get word_rejected {
+    return Intl.message('Rejected', name: 'word_rejected', desc: '', args: []);
+  }
+
+  /// `Expired`
+  String get word_expired {
+    return Intl.message('Expired', name: 'word_expired', desc: '', args: []);
+  }
+
+  /// `Redeemed`
+  String get word_redeemed {
+    return Intl.message('Redeemed', name: 'word_redeemed', desc: '', args: []);
+  }
+
+  /// `Open`
+  String get word_open {
+    return Intl.message('Open', name: 'word_open', desc: '', args: []);
+  }
+
+  /// `Answered`
+  String get word_answered {
+    return Intl.message('Answered', name: 'word_answered', desc: '', args: []);
+  }
+
+  /// `Closed`
+  String get word_closed {
+    return Intl.message('Closed', name: 'word_closed', desc: '', args: []);
+  }
+
+  /// `All`
+  String get word_all {
+    return Intl.message('All', name: 'word_all', desc: '', args: []);
+  }
+
+  /// `Last update on`
+  String get last_update_on {
+    return Intl.message(
+      'Last update on',
+      name: 'last_update_on',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Low`
+  String get word_low {
+    return Intl.message('Low', name: 'word_low', desc: '', args: []);
+  }
+
+  /// `Medium`
+  String get word_medium {
+    return Intl.message('Medium', name: 'word_medium', desc: '', args: []);
+  }
+
+  /// `High`
+  String get word_high {
+    return Intl.message('High', name: 'word_high', desc: '', args: []);
   }
 }
 

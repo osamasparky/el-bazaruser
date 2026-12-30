@@ -17,7 +17,7 @@ mixin ApiHandler {
         var decode = data as Map<String, dynamic>;
         return right(mapper(decode));
       } else {
-        return failure('Call ended with code $statusCode', data);
+        return failure(TR.current.something_went_wrong, data);
       }
     } on SocketException catch (e, st) {
       return failure(e.message, e, st);
@@ -44,7 +44,7 @@ mixin ApiHandler {
 
         return right(response);
       } else {
-        return failure('Call ended with code $statusCode', data);
+        return failure(TR.current.something_went_wrong, data);
       }
     } on SocketException catch (e, st) {
       return failure(e.message, e, st);

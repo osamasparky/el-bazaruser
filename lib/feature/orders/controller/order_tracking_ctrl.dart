@@ -6,7 +6,7 @@ import 'package:zeina/models/order/order_model.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 final orderDetailsProvider = FutureProvider.family<OrderModel, String?>((ref, orderId) async {
-  if (orderId == null) return Future.error('No Order ID');
+  if (orderId == null) return Future.error(TR.current.no_order_id);
   final result = await ref.watch(orderRepoProvider).getOrderDetails(orderId: orderId);
 
   return result.fold(

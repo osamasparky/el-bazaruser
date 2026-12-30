@@ -53,11 +53,11 @@ class UserProfileEditingView extends HookConsumerWidget {
                         radius: 45,
                         backgroundImage: FileImage(user.imageFile!),
                       ),
-                    Positioned(
+                    PositionedDirectional(
                       bottom: -10,
-                      right: 0,
+                      end: -12,
                       child: CircularButton.filled(
-                        height: 40,
+                        height: 34,
                         onPressed: () {
                           showDialog(
                             context: context,
@@ -197,7 +197,7 @@ class UserProfileEditingView extends HookConsumerWidget {
                                   final state = formKey.currentState!;
                                   state.patchValue(
                                     {
-                                      'address': address,
+                                      if (address?.isNotEmpty ?? false) 'address': address,
                                       if (latLng != null) ...{
                                         'latitude': '${latLng.latitude}',
                                         'longitude': '${latLng.longitude}',
@@ -371,7 +371,7 @@ class ImagePickerDialog extends StatelessWidget {
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    e.name.toTitleCase,
+                    e == ImageSource.camera ? context.tr.camera : context.tr.gallery,
                     style: context.textTheme.labelMedium?.copyWith(
                       color: context.colors.secondary,
                     ),

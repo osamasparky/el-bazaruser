@@ -18,7 +18,7 @@ class NotFoundPage extends StatelessWidget {
                 style: context.textTheme.titleLarge?.copyWith(color: context.colors.error),
               ),
               TextSpan(
-                text: ' Not Found',
+                text: ' ${TR.current.page_not_found}',
                 style: context.textTheme.titleLarge,
               ),
             ],

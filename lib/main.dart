@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:timeago/timeago.dart' as timeago;
 
 import '_core/common/force_update.dart';
 import 'routes/routes.dart';
@@ -20,6 +21,7 @@ Future<void> _initFirebase() async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  timeago.setLocaleMessages('ar', timeago.ArMessages());
   await PaymentBrowser.setupBrowser();
 
   if (kDebugMode) HttpOverrides.global = MyHttpOverrides();
@@ -27,9 +29,9 @@ void main() async {
   await locatorSetUp();
 
   FileDownloader().configureNotification(
-    running: const TaskNotification('Downloading', 'file: {filename}'),
-    complete: const TaskNotification('Download finished', 'file: {filename}'),
-    error: const TaskNotification('Download error', 'file: {filename}'),
+    running: const TaskNotification('بينزّل', '{filename}'),
+    complete: const TaskNotification('نزل خلاص', '{filename}'),
+    error: const TaskNotification('التنزيل ما كملش', '{filename}'),
     progressBar: true,
     tapOpensFile: true,
   );

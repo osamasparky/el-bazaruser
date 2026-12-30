@@ -98,13 +98,13 @@ class ProductsData {
   String get category {
     final local = locate<RegionRepo>().getLanguage();
 
-    return categoryNames[local] ?? categoryNames.firstNoneNull() ?? 'N/A';
+    return categoryNames[local] ?? categoryNames.firstNoneNull() ?? '—';
   }
 
   String get brand {
     final local = locate<RegionRepo>().getLanguage();
 
-    return brandNames[local] ?? brandNames.firstNoneNull() ?? 'N/A';
+    return brandNames[local] ?? brandNames.firstNoneNull() ?? '—';
   }
 
   Map<String, dynamic> toMap() {

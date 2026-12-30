@@ -21,7 +21,7 @@ class AddressView extends ConsumerWidget {
         leading: SquareButton.backButton(
           onPressed: () => context.pop(),
         ),
-        title: Text(tr.streetName),
+        title: Text(tr.userAddress),
       ),
       body: RefreshIndicator(
         onRefresh: () async {
@@ -169,7 +169,7 @@ class AddressTile extends HookConsumerWidget {
                 style: context.textTheme.bodyLarge,
               ),
               Text(
-                address.phone ?? 'N/A',
+                address.phone?.asPhone ?? '—',
                 style: context.textTheme.bodyLarge,
               ),
               Text(

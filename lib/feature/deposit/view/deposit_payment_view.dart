@@ -81,7 +81,7 @@ class DepositPaymentView extends HookConsumerWidget {
               contentPadding: const EdgeInsets.symmetric(horizontal: 30),
               buttonMargin: Insets.padH.copyWith(top: 10),
               backgroundColor: context.colors.primary,
-              unselectedBackgroundColor: context.colors.onSurface.withOpacity(.1),
+              unselectedBackgroundColor: context.colors.onSurface.withValues(alpha: .1),
               unselectedLabelStyle: const TextStyle(color: Colors.grey),
               labelStyle: const TextStyle(
                 color: Colors.white,
@@ -91,11 +91,9 @@ class DepositPaymentView extends HookConsumerWidget {
                 ref.invalidate(depositCtrlProvider);
                 formKey.currentState?.reset();
               },
-              tabs: const [
-                Tab(
-                  text: "Payment Method",
-                ),
-                Tab(text: "Offline Payment"),
+              tabs: [
+                Tab(text: TR.current.online_payment_tab),
+                Tab(text: TR.current.offline_payment_tab),
               ],
             ),
             Expanded(

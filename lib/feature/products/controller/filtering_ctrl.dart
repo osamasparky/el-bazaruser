@@ -190,7 +190,7 @@ class FilteringCtrlZNotifier extends AutoDisposeFamilyAsyncNotifier<ProductFilte
     List<ProductsData> filtered = products.toList();
 
     if (query.isNotEmpty) {
-      filtered.retainWhere((e) => e.name.contains(query));
+      filtered.retainWhere((e) => _parser(e.name).contains(_parser(query)));
     }
 
     // comparing product 'b.price' with 'a.price'
@@ -239,7 +239,7 @@ class FilteringCtrlZNotifier extends AutoDisposeFamilyAsyncNotifier<ProductFilte
     List<DigitalProduct> filtered = products.toList();
 
     if (query.isNotEmpty) {
-      filtered.retainWhere((e) => e.name.contains(query));
+      filtered.retainWhere((e) => _parser(e.name).contains(_parser(query)));
     }
 
     filtered.sort((a, b) => b.price.compareTo(a.price));

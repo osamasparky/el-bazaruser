@@ -50,6 +50,7 @@ class UserAppbar extends StatelessWidget {
                     child: HostedImage(
                       user.image,
                       enablePreviewing: true,
+                      errorIcon: Icons.person_rounded,
                       fit: BoxFit.cover,
                       height: 100,
                       width: 100,
@@ -73,7 +74,7 @@ class UserAppbar extends StatelessWidget {
                       ),
                     if (user.phone.isNotEmpty)
                       Text(
-                        user.phone,
+                        user.phone.asPhone,
                         style: context.textTheme.bodyLarge!.copyWith(
                           fontWeight: FontWeight.bold,
                         ),

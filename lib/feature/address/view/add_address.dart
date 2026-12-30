@@ -45,11 +45,12 @@ class AddAddressView extends HookConsumerWidget {
       if (isValid) {
         isLoading.value = true;
 
-        await billAddressCtrl().submitAddress(data);
+        final saved = await billAddressCtrl().submitAddress(data);
 
+        if (!context.mounted) return;
         isLoading.value = false;
-        state.reset();
-        if (context.mounted) context.pop();
+        // Stay on the form when the server refuses, so nothing typed is lost.
+        if (saved) context.pop();
       }
     }
 
@@ -60,7 +61,7 @@ class AddAddressView extends HookConsumerWidget {
         leading: SquareButton.backButton(
           onPressed: () => context.pop(),
         ),
-        title: address == null ? Text(tr.create_billing) : Text(tr.update),
+        title: address == null ? Text(tr.create_billing) : Text(tr.edit_address),
       ),
       body: SingleChildScrollView(
         physics: defaultScrollPhysics,
@@ -141,7 +142,7 @@ class AddAddressView extends HookConsumerWidget {
                               onLocationSelect: (latLng, address, code) {
                                 final state = formKey.currentState!;
                                 state.patchValue({
-                                  'address': address,
+                                  if (address?.isNotEmpty ?? false) 'address': address,
                                   if (latLng != null) ...{
                                     'latitude': '${latLng.latitude}',
                                     'longitude': '${latLng.longitude}',
@@ -170,7 +171,7 @@ class AddAddressView extends HookConsumerWidget {
                               TextSpan(
                                 children: [
                                   TextSpan(text: '${TR.current.latitude}: '),
-                                  TextSpan(text: state.value ?? '--'),
+                                  TextSpan(text: double.tryParse(state.value ?? '')?.toStringAsFixed(4) ?? '--'),
                                 ],
                               ),
                               style: context.textTheme.bodySmall,
@@ -192,7 +193,7 @@ class AddAddressView extends HookConsumerWidget {
                               TextSpan(
                                 children: [
                                   TextSpan(text: '${TR.current.longitude}: '),
-                                  TextSpan(text: state.value ?? '--'),
+                                  TextSpan(text: double.tryParse(state.value ?? '')?.toStringAsFixed(4) ?? '--'),
                                 ],
                               ),
                               style: context.textTheme.bodySmall,

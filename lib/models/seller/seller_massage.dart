@@ -75,7 +75,7 @@ class SellerMassage {
 
   DateTime get dateTime => DateTime.parse(createdAt);
 
-  String get readableTime => timeago.format(dateTime, locale: 'en_short');
+  String get readableTime => timeago.format(dateTime, locale: 'ar');
 
   List<({String name, String url})> get files {
     final fileJoin = <String, String>{};

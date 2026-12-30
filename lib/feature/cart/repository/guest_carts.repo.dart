@@ -38,7 +38,7 @@ class GuestCartRepo {
 
     await _pref.setString(_key, data.toJson((x) => x.toMap()));
 
-    return 'Product deleted from cart';
+    return TR.current.cart_item_removed;
   }
 
   FutureEither<String> addToCart(
@@ -79,7 +79,7 @@ class GuestCartRepo {
       pagination: null,
     );
     await _pref.setString(_key, data.toJson((x) => x.toMap()));
-    return right('Product added to cart');
+    return right(TR.current.cart_item_added);
   }
 
   Future<void> updateQuantity(String cartUid, int quantity) async {

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:zeina/_core/l10n/gen_/l10n.dart';
 
 enum OrderStatus {
   pending,
@@ -37,14 +38,14 @@ enum OrderStatus {
       };
 
   String get title => switch (this) {
-        pending => 'Pending',
-        placed => 'Order Placed',
-        confirmed => 'Order Confirmed',
-        processing => 'Picked by courier',
-        shipped => 'On The Way',
-        delivered => 'Ready for pickup',
-        returned => 'Returned',
-        cancel => 'Order Canceled',
+        pending => TR.current.pending,
+        placed => TR.current.status_placed,
+        confirmed => TR.current.status_confirmed,
+        processing => TR.current.status_processing,
+        shipped => TR.current.status_shipped,
+        delivered => TR.current.status_delivered,
+        returned => TR.current.status_returned,
+        cancel => TR.current.status_cancelled,
       };
   int get ordered => switch (this) {
         pending => 0,

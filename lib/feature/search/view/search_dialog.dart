@@ -69,7 +69,7 @@ class SearchDialog extends HookConsumerWidget {
                       borderSide: BorderSide.none,
                     ),
                     filled: true,
-                    fillColor: context.colors.surface.withOpacity(0.8),
+                    fillColor: context.colors.surface,
                     suffixIcon: IconButton(
                       onPressed: () => searchProduct(),
                       icon: Icon(
@@ -79,7 +79,7 @@ class SearchDialog extends HookConsumerWidget {
                     ),
                     hintText: context.tr.search_for_product,
                     hintStyle: context.textTheme.titleSmall?.copyWith(
-                      color: context.colors.onSurface.withOpacity(0.8),
+                      color: context.colors.onSurface.withValues(alpha: 0.8),
                     ),
                   ),
                 ),
@@ -99,7 +99,7 @@ class SearchDialog extends HookConsumerWidget {
                             child: Container(
                               decoration: BoxDecoration(
                                 borderRadius: defaultRadius,
-                                color: context.colors.outline.withOpacity(0.8),
+                                color: context.colors.surface,
                               ),
                               child: InkWell(
                                 onTap: () {
@@ -125,7 +125,7 @@ class SearchDialog extends HookConsumerWidget {
                                       margin: const EdgeInsets.only(right: 8),
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(100),
-                                        color: context.colors.secondaryContainer.withOpacity(0.2),
+                                        color: context.colors.secondaryContainer.withValues(alpha: 0.2),
                                       ),
                                       child: IconButton(
                                         style: IconButton.styleFrom(iconSize: 15),
@@ -161,7 +161,7 @@ class SearchDialog extends HookConsumerWidget {
                         child: Container(
                           decoration: BoxDecoration(
                             borderRadius: defaultRadius,
-                            color: context.colors.outline.withOpacity(0.8),
+                            color: context.colors.surface,
                           ),
                           child: ListView.builder(
                             physics: defaultScrollPhysics,

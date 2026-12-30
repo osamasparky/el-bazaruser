@@ -152,9 +152,9 @@ class DeliveryManChatView extends HookConsumerWidget {
                           child: Padding(
                             padding: const EdgeInsets.symmetric(vertical: 10.0),
                             child: Text(
-                              value.formatDate(context, 'dd:MM:yyyy'),
+                              value.formatDate(context, 'dd/MM/yyyy'),
                               style: context.textTheme.labelMedium!.copyWith(
-                                color: context.colors.onSurface.withOpacity(.5),
+                                color: context.colors.onSurface.withValues(alpha: .5),
                               ),
                             ),
                           ),
@@ -182,7 +182,7 @@ class DeliveryManChatView extends HookConsumerWidget {
                         }
                       },
                       child: CircleAvatar(
-                        backgroundColor: context.colors.onSurface.withOpacity(.05),
+                        backgroundColor: context.colors.onSurface.withValues(alpha: .05),
                         child: files.value.isEmpty
                             ? RotationTransition(
                                 turns: const AlwaysStoppedAnimation(30 / 360),

@@ -22,7 +22,7 @@ class OrderDetailsView extends ConsumerWidget {
     final orderData = ref.watch(orderDetailsProvider(orderId));
     final config = ref.watch(settingsProvider.select((s) => s?.settings));
 
-    final borderColor = context.colors.secondary.withOpacity(context.isDark ? 0.8 : 0.2);
+    final borderColor = context.colors.secondary.withValues(alpha: context.isDark ? 0.8 : 0.2);
     final padding = Insets.padSym(10, 20);
     final fromTracking = context.query('from') == 'tracking';
     final tr = context.tr;
@@ -68,7 +68,7 @@ class OrderDetailsView extends ConsumerWidget {
                             Text(
                               tr.ship_n_bill,
                               style: context.textTheme.bodyLarge!.copyWith(
-                                color: context.colors.onSurface.withOpacity(0.8),
+                                color: context.colors.onSurface.withValues(alpha: 0.8),
                               ),
                             ),
                             if (!billing.isNamesEmpty)
@@ -78,7 +78,7 @@ class OrderDetailsView extends ConsumerWidget {
                               ),
                             if (billing.phone != null)
                               Text(
-                                '${tr.phone} : ${billing.phone}',
+                                '${tr.phone} : ${billing.phone?.asPhone}',
                                 style: context.textTheme.titleMedium,
                               ),
                             if (billing.email.isNotEmpty)
@@ -128,7 +128,7 @@ class OrderDetailsView extends ConsumerWidget {
                             Text(
                               tr.customInformation,
                               style: context.textTheme.bodyLarge!.copyWith(
-                                color: context.colors.onSurface.withOpacity(0.8),
+                                color: context.colors.onSurface.withValues(alpha: 0.8),
                               ),
                             ),
                             ...order.customInfo.entries.map((e) {
@@ -158,7 +158,7 @@ class OrderDetailsView extends ConsumerWidget {
                           Text(
                             tr.paymentInformation,
                             style: context.textTheme.bodyLarge!.copyWith(
-                              color: context.colors.onSurface.withOpacity(0.8),
+                              color: context.colors.onSurface.withValues(alpha: 0.8),
                             ),
                           ),
                           for (var MapEntry(:key, :value) in order.paymentDetails.entries)
@@ -216,7 +216,7 @@ class OrderDetailsView extends ConsumerWidget {
                       Container(
                         decoration: BoxDecoration(
                           borderRadius: defaultRadius,
-                          color: context.colors.secondary.withOpacity(0.07),
+                          color: context.colors.secondary.withValues(alpha: 0.07),
                         ),
                         padding: defaultPaddingAll,
                         margin: Insets.padOnly(top: Insets.med),
@@ -234,7 +234,7 @@ class OrderDetailsView extends ConsumerWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(order.deliveryMan!.firstName),
-                                    Text(order.deliveryMan!.phone),
+                                    Text(order.deliveryMan!.phone.asPhone),
                                   ],
                                 ),
                               ],
@@ -247,7 +247,7 @@ class OrderDetailsView extends ConsumerWidget {
                                     order.deliveryMan!.phone,
                                   ),
                                   child: CircleAvatar(
-                                    backgroundColor: context.colors.secondary.withOpacity(0.1),
+                                    backgroundColor: context.colors.secondary.withValues(alpha: 0.1),
                                     child: Assets.logo.phoneCall.image(height: 25),
                                   ),
                                 ),
@@ -258,7 +258,7 @@ class OrderDetailsView extends ConsumerWidget {
                                       'id': order.deliveryMan!.id.toString(),
                                     }),
                                     child: CircleAvatar(
-                                      backgroundColor: context.colors.secondary.withOpacity(0.1),
+                                      backgroundColor: context.colors.secondary.withValues(alpha: 0.1),
                                       child: Image.asset(
                                         Assets.logo.chat.path,
                                         height: 25,
@@ -290,7 +290,7 @@ class OrderDetailsView extends ConsumerWidget {
                       child: FilledButton(
                         style: ButtonStyle(
                           backgroundColor: WidgetStateProperty.all(
-                            context.colors.primary.withOpacity(.05),
+                            context.colors.primary.withValues(alpha: .05),
                           ),
                         ),
                         onPressed: () {
@@ -343,13 +343,13 @@ class OrderDetailsView extends ConsumerWidget {
                             Text(
                               '${tr.order_placement}: ',
                               style: context.textTheme.titleMedium!.copyWith(
-                                color: context.colors.onSurface.withOpacity(0.8),
+                                color: context.colors.onSurface.withValues(alpha: 0.8),
                               ),
                             ),
                             Text(
                               order.orderDate.formatDate(context, 'dd MMM yyyy'),
                               style: context.textTheme.titleMedium!.copyWith(
-                                color: context.colors.onSurface.withOpacity(0.8),
+                                color: context.colors.onSurface.withValues(alpha: 0.8),
                               ),
                             ),
                           ],
@@ -380,7 +380,7 @@ class OrderDetailsView extends ConsumerWidget {
                           SpacedText(
                             style: context.textTheme.titleMedium,
                             left: tr.payment_method,
-                            right: order.paymentType ?? 'N/A',
+                            right: order.paymentType?.trWord ?? '—',
                           ),
                         const SizedBox(height: 10),
                         SpacedText(
@@ -392,7 +392,7 @@ class OrderDetailsView extends ConsumerWidget {
                             )
                           ),
                           left: tr.payment_status,
-                          right: order.paymentStatus,
+                          right: order.paymentStatus.trWord,
                         ),
                         const Divider(height: 10),
                         SpacedText(

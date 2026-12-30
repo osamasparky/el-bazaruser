@@ -140,7 +140,7 @@ class CheckoutSummeryView extends HookConsumerWidget {
                     style: context.textTheme.titleMedium,
                   ),
                   Text(
-                    checkout.billingAddress?.phone ?? '',
+                    checkout.billingAddress?.phone?.asPhone ?? '',
                     style: context.textTheme.titleMedium,
                   ).removeIfEmpty(),
                   Text(
@@ -199,11 +199,11 @@ class CheckoutSummeryView extends HookConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              checkout.shipping?.methodName ?? 'N/A',
+                              checkout.shipping?.methodName ?? '—',
                               style: context.textTheme.titleMedium,
                             ),
                             Text(
-                              '${tr.estimate_time}: ${checkout.shipping?.duration ?? 'N/A'} days',
+                              '${tr.estimate_time}: ${checkout.shipping?.duration ?? '—'} ${tr.days}',
                             ),
                           ],
                         ),
@@ -286,6 +286,7 @@ class CheckoutSummeryView extends HookConsumerWidget {
                               checkout.payment?.displayName ?? '--',
                               style: context.textTheme.titleMedium,
                             ),
+                            if ((checkout.payment?.percentCharge ?? 0) > 0)
                             Text(
                               '${tr.charge}: ${checkout.payment?.percentCharge}%',
                             ),

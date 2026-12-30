@@ -218,7 +218,7 @@ final routeListProvider = Provider.family.autoDispose<List<RouteBase>, GlobalKey
           if (extra is String) {
             return extra.startsWith('assets') ? PhotoView.asset(extra) : PhotoView.network(extra);
           }
-          return const ErrorView('Invalid Image', null);
+          return ErrorView(TR.current.image_not_valid, null);
         },
       ),
     ),
@@ -772,7 +772,7 @@ final routeListProvider = Provider.family.autoDispose<List<RouteBase>, GlobalKey
                   if (s.extra is OrderBaseModel) {
                     return OrderPlacedPage(s.extra as OrderBaseModel);
                   }
-                  return const ErrorRoutePage(error: 'order not found');
+                  return ErrorRoutePage(error: TR.current.order_not_found);
                 },
               ),
             ),

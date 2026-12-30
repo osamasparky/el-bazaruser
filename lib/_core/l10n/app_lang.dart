@@ -1,6 +1,5 @@
 import 'package:zeina/main.export.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class AppLang {
   static const String en = 'en';
@@ -59,29 +58,7 @@ class AppLanguage {
 final localeProvider = NotifierProvider<LocaleNotifier, Locale>(LocaleNotifier.new);
 
 class LocaleNotifier extends Notifier<Locale> {
-  final _key = 'locale';
-
-  final _pref = locate<SharedPreferences>();
-
+  /// The app is Arabic only, so a language saved by an older version is ignored.
   @override
-  Locale build() {
-    final l = _pref.getString(_key);
-    return Locale.fromSubtags(
-      // El-Bazar is Arabic first: Arabic until the user picks another language.
-      languageCode: l ?? 'ar',
-    );
-  }
-
-  Future<void> setLocale(Locale locale) async {
-    state = locale;
-    await TR.load(locale);
-    await _pref.setString(_key, locale.languageCode);
-  }
-
-  Future<void> setFromCode(String code) async {
-    final locale = Locale.fromSubtags(languageCode: code);
-    state = locale;
-    await TR.load(locale);
-    await _pref.setString(_key, locale.languageCode);
-  }
+  Locale build() => const Locale('ar');
 }

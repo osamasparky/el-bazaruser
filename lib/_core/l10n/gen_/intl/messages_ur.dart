@@ -24,11 +24,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(fieldText) => "${fieldText} درج کریں";
 
-  static String m4(status) => "آپ کا پیکیج ${status} رہا ہے۔";
+  static String m5(status) => "آپ کا پیکیج ${status} رہا ہے۔";
 
-  static String m5(status) => "پیکیج ${status} آن تھا";
+  static String m6(status) => "پیکیج ${status} آن تھا";
 
-  static String m7(currency) => "${currency} میں رقم واپس لے لو";
+  static String m9(currency) => "${currency} میں رقم واپس لے لو";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -338,8 +338,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("اصل رقم"),
     "otp": MessageLookupByLibrary.simpleMessage("ایک وقت کا پاس ورڈ (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("پیکیج"),
-    "packageStatusName": m4,
-    "packageWasStatusOn": m5,
+    "packageStatusName": m5,
+    "packageWasStatusOn": m6,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "پاس ورڈ مماثل نہیں تھا",
     ),
@@ -548,7 +548,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("خواہش کی فہرست"),
     "withdraw": MessageLookupByLibrary.simpleMessage("واپس لے لو"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("رقم واپس لیتے ہیں"),
-    "withdrawAmountIn": m7,
+    "withdrawAmountIn": m9,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("تاریخ واپس لے لو"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "معلومات واپس لیں",

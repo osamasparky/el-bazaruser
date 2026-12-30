@@ -100,7 +100,7 @@ class TrackOrderView extends HookConsumerWidget {
                         ),
                         const SizedBox(height: 10),
                         Text(
-                          context.tr.packageWasStatusOn(order.status.name),
+                          context.tr.last_update_on,
                           style: context.textTheme.bodyMedium!.copyWith(
                             color: context.colors.onPrimary,
                           ),
@@ -119,7 +119,7 @@ class TrackOrderView extends HookConsumerWidget {
                   if (billing != null)
                     Container(
                       decoration: BoxDecoration(
-                        color: context.colors.secondaryContainer.withOpacity(0.1),
+                        color: context.colors.secondaryContainer.withValues(alpha: 0.1),
                         borderRadius: defaultRadius,
                       ),
                       padding: defaultPaddingAll,
@@ -131,7 +131,7 @@ class TrackOrderView extends HookConsumerWidget {
                             style: context.textTheme.titleMedium,
                           ),
                           Text(
-                            '${tr.phone} : ${billing.phone ?? 'N/A'}',
+                            '${tr.phone} : ${billing.phone?.asPhone ?? '—'}',
                             style: context.textTheme.titleMedium,
                           ),
                           if (billing.email.isNotEmpty)
@@ -192,7 +192,7 @@ class TrackOrderView extends HookConsumerWidget {
                     alignment: Alignment.centerRight,
                     child: TextButton(
                       style: TextButton.styleFrom(
-                        backgroundColor: context.colors.primary.withOpacity(.05),
+                        backgroundColor: context.colors.primary.withValues(alpha: .05),
                       ),
                       onPressed: () => RouteNames.orderDetails.pushNamed(
                         context,
@@ -322,12 +322,6 @@ class TimeLineViewWidget extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(status.title),
-            Text(
-              status.name,
-              style: context.textTheme.bodyMedium!.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-            ),
           ],
         ),
       ),
@@ -349,9 +343,9 @@ class TimeLineViewWidget extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Text(
-            date ?? 'DD/MMM/YYYY',
+            date ?? '',
             style: context.textTheme.bodyMedium!.copyWith(
-              color: date == null ? context.colors.onSurface.withOpacity(.7) : null,
+              color: date == null ? context.colors.onSurface.withValues(alpha: .7) : null,
               fontWeight: date == null ? null : FontWeight.bold,
             ),
           ),

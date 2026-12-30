@@ -107,7 +107,7 @@ enum TicketPriority {
 
   factory TicketPriority.fromValue(int value) => switch (value) { 1 => low, 2 => medium, 3 => high, _ => low };
 
-  String get title => name.titleCaseSingle;
+  String get title => name.trWord;
 
   Color get color {
     return switch (this) {
@@ -135,7 +135,7 @@ enum TicketStatus {
     };
   }
 
-  String get title => name.titleCaseSingle;
+  String get title => name.trWord;
 
   Color get color {
     return switch (this) {

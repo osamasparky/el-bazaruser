@@ -25,11 +25,11 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(fieldText) => "Enter ${fieldText}";
 
-  static String m4(status) => "Gói của bạn đã được ${status}.";
+  static String m5(status) => "Gói của bạn đã được ${status}.";
 
-  static String m5(status) => "Gói là ${status} trên";
+  static String m6(status) => "Gói là ${status} trên";
 
-  static String m7(currency) => "Rút số tiền trong ${currency}";
+  static String m9(currency) => "Rút số tiền trong ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -369,8 +369,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "originalAmount": MessageLookupByLibrary.simpleMessage("Số tiền ban đầu"),
     "otp": MessageLookupByLibrary.simpleMessage("Mật khẩu một lần (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Bưu kiện"),
-    "packageStatusName": m4,
-    "packageWasStatusOn": m5,
+    "packageStatusName": m5,
+    "packageWasStatusOn": m6,
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "Mật khẩu không khớp",
     ),
@@ -597,7 +597,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("Danh sách mong muốn"),
     "withdraw": MessageLookupByLibrary.simpleMessage("Rút"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("Rút tiền"),
-    "withdrawAmountIn": m7,
+    "withdrawAmountIn": m9,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Rút tiền lịch sử"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Rút thông tin",

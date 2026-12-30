@@ -15,13 +15,6 @@ class RegionCtrlNotifier extends Notifier<RegionModel> {
   @override
   RegionModel build() => _repo.getRegion();
 
-  Future<void> setLangCode(String code, {bool resetState = false}) async {
-    final region = state.copyWith(langCode: code);
-    _repo.setLanguage(code);
-    state = region;
-    if (resetState) _invalidate();
-  }
-
   setCurrencyCode(Currency currency, {bool resetState = false}) async {
     final region = state.copyWith(currency: currency);
     _repo.setCurrency(currency);

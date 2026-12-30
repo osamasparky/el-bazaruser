@@ -49,7 +49,7 @@ class BrandData {
   String get name {
     final local = locate<RegionRepo>().getLanguage();
 
-    return names[local] ?? names.firstNoneNull() ?? 'N/A';
+    return names[local] ?? names.firstNoneNull() ?? '—';
   }
 
   Map<String, dynamic> toMap() {

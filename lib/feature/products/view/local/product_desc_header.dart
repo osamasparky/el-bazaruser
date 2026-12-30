@@ -65,7 +65,7 @@ class ProductDescHeader extends ConsumerWidget {
               ),
             ),
             Text(
-              '${product.order} ${context.tr.orders}',
+              context.tr.orders_count(product.order),
             ),
           ],
         ),

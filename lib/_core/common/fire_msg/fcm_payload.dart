@@ -1,5 +1,6 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:zeina/_core/l10n/gen_/l10n.dart';
 
 enum NotificationType {
   order,
@@ -18,10 +19,10 @@ enum NotificationType {
   }
 
   String get btnLabel => switch (this) {
-        order => 'Open Order',
-        customerChat => 'Reply',
-        sellerChat => 'Reply',
-        productUpdate => 'Show Product',
+        order => TR.current.open_order,
+        customerChat => TR.current.reply_label,
+        sellerChat => TR.current.reply_label,
+        productUpdate => TR.current.show_product,
       };
 
   void action({

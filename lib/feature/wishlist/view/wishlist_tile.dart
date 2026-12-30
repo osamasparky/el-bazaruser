@@ -27,7 +27,7 @@ class WishlistTile extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final cartCtrl = ref.read(cartCtrlProvider.notifier);
-    final borderColor = context.colors.secondary.withOpacity(context.isDark ? 0.8 : 0.2);
+    final borderColor = context.colors.secondary.withValues(alpha: context.isDark ? 0.8 : 0.2);
     final isLoading = useState(false);
     final tr = context.tr;
     return Padding(
@@ -84,7 +84,7 @@ class WishlistTile extends HookConsumerWidget {
                                 Container(
                                   decoration: BoxDecoration(
                                     borderRadius: defaultRadius,
-                                    color: context.colors.secondaryContainer.withOpacity(0.1),
+                                    color: context.colors.secondaryContainer.withValues(alpha: 0.1),
                                   ),
                                   child: Padding(
                                     padding: const EdgeInsets.symmetric(
@@ -99,7 +99,7 @@ class WishlistTile extends HookConsumerWidget {
                                 ),
                                 const SizedBox(height: 10),
                                 Padding(
-                                  padding: const EdgeInsets.only(right: 10),
+                                  padding: const EdgeInsetsDirectional.only(end: 10),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,6 +151,14 @@ class WishlistTile extends HookConsumerWidget {
                       TextButton(
                         onPressed: product.availableAny
                             ? () async {
+                                // Nothing to choose: add it straight away.
+                                final options = product.variantPrices.keys;
+                                if (options.length == 1 && !options.first.isRealVariant) {
+                                  isLoading.value = true;
+                                  await cartCtrl.addToCart(product: product, attribute: options.first);
+                                  isLoading.value = false;
+                                  return;
+                                }
                                 await showModalBottomSheet(
                                   context: context,
                                   isScrollControlled: true,
@@ -182,8 +190,8 @@ class WishlistTile extends HookConsumerWidget {
                           width: 40,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(100),
-                            color: context.colors.secondaryContainer.withOpacity(
-                              context.isDark ? 0.1 : 0.05,
+                            color: context.colors.secondaryContainer.withValues(
+                              alpha: context.isDark ? 0.1 : 0.05,
                             ),
                           ),
                           child: Icon(
@@ -205,7 +213,7 @@ class WishlistTile extends HookConsumerWidget {
                     filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
                     child: Container(
                       decoration: BoxDecoration(
-                        color: context.colors.surface.withOpacity(0.5),
+                        color: context.colors.surface.withValues(alpha: 0.5),
                         borderRadius: defaultRadius,
                       ),
                       alignment: Alignment.center,
@@ -291,7 +299,7 @@ class VariantToCartSheet extends HookConsumerWidget {
                     return Padding(
                       padding: const EdgeInsets.symmetric(vertical: 5),
                       child: RadioListTile<String>(
-                        tileColor: context.colors.secondary.withOpacity(0.05),
+                        tileColor: context.colors.secondary.withValues(alpha: 0.05),
                         value: variant.key,
                         title: Text(
                           variant.key,

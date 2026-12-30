@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
+import 'package:dio/io.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/auth/controller/auth_ctrl.dart';
@@ -12,12 +15,19 @@ export 'package:dio/dio.dart' show DioException;
 
 class DioClient {
   DioClient(this._ref) {
-    _dio = Dio(_options);
+    _dio = Dio(_options)..httpClientAdapter = _adapter;
     _dio.interceptors.add(_interceptorsWrapper());
     // Debug builds only: in the store build it formatted every request body,
     // passwords included.
     if (kDebugMode) _dio.interceptors.add(talk.dioLogger);
   }
+
+  /// One adapter for the whole app. Each caller makes its own [DioClient], and
+  /// a new adapter each time meant a new secure connection for every request.
+  static final _adapter = IOHttpClientAdapter(
+    createHttpClient: () =>
+        HttpClient()..idleTimeout = const Duration(seconds: 30),
+  );
 
   late Dio _dio;
 
@@ -142,7 +152,7 @@ class DioClient {
         },
         onError: (DioException error, handler) async {
           if (error.response?.statusCode == 401) {
-            _ref.read(authCtrlProvider.notifier).logOut();
+            _ref.read(authCtrlProvider.notifier).sessionExpired();
           }
           final statusCtrl = _ref.read(serverStatusProvider.notifier);
           final data = error.response?.data;

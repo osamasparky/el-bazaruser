@@ -61,7 +61,14 @@ class ProductDetailsView extends HookConsumerWidget {
       return null;
     }, const []);
 
-    final tabController = useTabController(initialLength: 3, initialIndex: tabIndex.value);
+    // The shipping tab only shows when the product has shipping methods to list.
+    final hasShipping = productData.valueOrNull?.product?.shippingInfo.isNotEmpty ?? true;
+    final tabCount = hasShipping ? 3 : 2;
+    final tabController = useTabController(
+      initialLength: tabCount,
+      initialIndex: tabIndex.value.clamp(0, tabCount - 1),
+      keys: [tabCount],
+    );
     final tabControllerD = useTabController(initialLength: 1);
 
     final selectedVariant = useState<Map<String, String>>({});
@@ -205,7 +212,9 @@ class ProductDetailsView extends HookConsumerWidget {
                                               cUid: campaignId,
                                             );
                                         l.value = false;
-                                        if (context.mounted) {
+                                        // Nothing to pay for if the product could not be added.
+                                        final cart = await ref.read(cartCtrlProvider.future);
+                                        if (context.mounted && cart.listData.isNotEmpty) {
                                           RouteNames.shippingDetails.pushNamed(context);
                                         }
                                       },
@@ -237,7 +246,7 @@ class ProductDetailsView extends HookConsumerWidget {
                                         );
                                       },
                                       icon: const Icon(Icons.chat_outlined),
-                                      child: Text(context.tr.sellerChat),
+                                      child: Text(context.tr.chatWithSeller),
                                     ),
                                   ),
                               ],
@@ -308,7 +317,8 @@ class ProductDetailsView extends HookConsumerWidget {
                                       context.tr.review,
                                     ),
                                   ),
-                                  Tab(
+                                  if (hasShipping)
+                                    Tab(
                                     child: Text(
                                       context.tr.shipping_details,
                                     ),
@@ -342,7 +352,7 @@ class ProductDetailsView extends HookConsumerWidget {
                       productID: product.uid,
                     ),
                   ),
-                if (isProduct) ShippingTabView(product: product)
+                if (isProduct && hasShipping) ShippingTabView(product: product)
               ],
             ),
           ),
@@ -435,6 +445,7 @@ class _ProductDetailsAppBar extends ConsumerWidget implements PreferredSizeWidge
             icon: const Icon(Icons.share),
           ),
           badges.Badge(
+            showBadge: cartCount > 0,
             badgeContent: Text(
               cartCount.toString(),
               style: context.textTheme.bodyLarge?.copyWith(color: context.colors.surface),

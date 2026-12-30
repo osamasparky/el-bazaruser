@@ -55,6 +55,7 @@ class CheckoutProductCard extends ConsumerWidget {
                       TextSpan(
                         text: ' x ${cart.quantity}',
                       ),
+                      if (cart.variant.isRealVariant)
                       TextSpan(
                         text: ' (${cart.variant})',
                       ),
@@ -63,7 +64,8 @@ class CheckoutProductCard extends ConsumerWidget {
                   ),
                   maxLines: 2,
                 ),
-                Row(
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
                       '${tr.total}: ${cart.total.formate()}',

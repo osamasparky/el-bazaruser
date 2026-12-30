@@ -28,13 +28,19 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(fieldText) => "Enter ${fieldText}";
 
-  static String m4(status) => "Your package has been ${status}.";
+  static String m4(count) =>
+      "${Intl.plural(count, zero: 'No orders yet', one: '1 order', other: '${count} orders')}";
 
-  static String m5(status) => "Package was ${status} on";
+  static String m5(status) => "Your package has been ${status}.";
 
-  static String m6(state) => "We deliver in ${state}";
+  static String m6(status) => "Package was ${status} on";
 
-  static String m7(currency) => "Withdraw amount in ${currency}";
+  static String m7(count) =>
+      "${Intl.plural(count, zero: 'No products', one: '1 product', other: '${count} products')}";
+
+  static String m8(state) => "We deliver in ${state}";
+
+  static String m9(currency) => "Withdraw amount in ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -64,6 +70,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "address_deleted": MessageLookupByLibrary.simpleMessage("Address deleted"),
     "address_name": MessageLookupByLibrary.simpleMessage("Address name"),
+    "address_not_found": MessageLookupByLibrary.simpleMessage(
+      "Address not found, pick it on the map",
+    ),
     "address_saved": MessageLookupByLibrary.simpleMessage("Address saved"),
     "address_updated": MessageLookupByLibrary.simpleMessage("Address updated"),
     "all": MessageLookupByLibrary.simpleMessage("See All"),
@@ -114,6 +123,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "buy_now": MessageLookupByLibrary.simpleMessage("Buy Now"),
     "by_user": MessageLookupByLibrary.simpleMessage("by"),
+    "camera": MessageLookupByLibrary.simpleMessage("Camera"),
     "campaign": MessageLookupByLibrary.simpleMessage("Campaign"),
     "can_be_empty": MessageLookupByLibrary.simpleMessage(
       "If you logged in using O-Auth, leave this field empty.",
@@ -121,12 +131,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "cancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "cant_be_empty": MessageLookupByLibrary.simpleMessage("Can not be empty"),
     "cart": MessageLookupByLibrary.simpleMessage("Cart"),
+    "cart_item_added": MessageLookupByLibrary.simpleMessage("Added to cart"),
+    "cart_item_removed": MessageLookupByLibrary.simpleMessage(
+      "Removed from cart",
+    ),
     "cart_limit_reached": MessageLookupByLibrary.simpleMessage(
       "Cart limit reached",
     ),
     "cash_on_delivery": MessageLookupByLibrary.simpleMessage(
       "Cash on delivery",
     ),
+    "categories": MessageLookupByLibrary.simpleMessage("Categories"),
     "category": MessageLookupByLibrary.simpleMessage("Featured Categories"),
     "change": MessageLookupByLibrary.simpleMessage("Change"),
     "charge": MessageLookupByLibrary.simpleMessage("Charge"),
@@ -238,6 +253,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "download_error": MessageLookupByLibrary.simpleMessage("Download failed"),
     "duration": MessageLookupByLibrary.simpleMessage("Duration"),
+    "edit_address": MessageLookupByLibrary.simpleMessage("Edit address"),
     "edit_profile": MessageLookupByLibrary.simpleMessage("Edit Profile"),
     "egHomeOffice": MessageLookupByLibrary.simpleMessage("e.g home, office"),
     "email": MessageLookupByLibrary.simpleMessage("E-Mail"),
@@ -303,6 +319,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullName": MessageLookupByLibrary.simpleMessage("Full name"),
     "full_details": MessageLookupByLibrary.simpleMessage("Full Details"),
     "full_name": MessageLookupByLibrary.simpleMessage("Name"),
+    "gallery": MessageLookupByLibrary.simpleMessage("Gallery"),
     "getStarted": MessageLookupByLibrary.simpleMessage("Get started"),
     "get_in_touch": MessageLookupByLibrary.simpleMessage("Get In Touch"),
     "google": MessageLookupByLibrary.simpleMessage("Google"),
@@ -324,6 +341,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "high_to_low": MessageLookupByLibrary.simpleMessage("High to low"),
     "home": MessageLookupByLibrary.simpleMessage("Home"),
     "i_accept": MessageLookupByLibrary.simpleMessage("I accept"),
+    "image_not_valid": MessageLookupByLibrary.simpleMessage(
+      "This image cannot be shown",
+    ),
     "in_stock": MessageLookupByLibrary.simpleMessage("In stock"),
     "inconvenience": MessageLookupByLibrary.simpleMessage(
       "We are sorry for the inconvenience. We will be back shortly",
@@ -343,6 +363,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Language & Currency",
     ),
     "last_name": MessageLookupByLibrary.simpleMessage("Last name"),
+    "last_update_on": MessageLookupByLibrary.simpleMessage("Last update on"),
     "latitude": MessageLookupByLibrary.simpleMessage("Lat"),
     "loading_msg": MessageLookupByLibrary.simpleMessage("Loading..."),
     "location": MessageLookupByLibrary.simpleMessage("Location"),
@@ -417,6 +438,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "no_more_messages": MessageLookupByLibrary.simpleMessage(
       "No more messages",
     ),
+    "no_order_id": MessageLookupByLibrary.simpleMessage("No order number"),
     "no_thanks": MessageLookupByLibrary.simpleMessage("No, Thanks!"),
     "noon": MessageLookupByLibrary.simpleMessage("Good Afternoon"),
     "not_authorized": MessageLookupByLibrary.simpleMessage("Not Authorized"),
@@ -431,7 +453,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "nothing_to_show": MessageLookupByLibrary.simpleMessage("Nothing To Show"),
     "offlinePayment": MessageLookupByLibrary.simpleMessage("Offline Payment"),
+    "offline_payment_tab": MessageLookupByLibrary.simpleMessage(
+      "Manual transfer",
+    ),
     "ok": MessageLookupByLibrary.simpleMessage("OK"),
+    "online_payment_tab": MessageLookupByLibrary.simpleMessage(
+      "Online payment",
+    ),
+    "open_order": MessageLookupByLibrary.simpleMessage("Open order"),
     "or": MessageLookupByLibrary.simpleMessage("or"),
     "order": MessageLookupByLibrary.simpleMessage("Order"),
     "order_confirm": MessageLookupByLibrary.simpleMessage("Order Confirm"),
@@ -439,6 +468,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "order_history": MessageLookupByLibrary.simpleMessage("Order History"),
     "order_id": MessageLookupByLibrary.simpleMessage("Order Id"),
     "order_info": MessageLookupByLibrary.simpleMessage("Order Info"),
+    "order_not_found": MessageLookupByLibrary.simpleMessage("Order not found"),
     "order_page": MessageLookupByLibrary.simpleMessage("Order Page"),
     "order_place_successfully": MessageLookupByLibrary.simpleMessage(
       "Your order has been placed successfully.",
@@ -452,12 +482,14 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "order_timeline": MessageLookupByLibrary.simpleMessage("Order Timeline"),
     "orders": MessageLookupByLibrary.simpleMessage("Orders"),
+    "orders_count": m4,
     "original": MessageLookupByLibrary.simpleMessage("Original"),
     "originalAmount": MessageLookupByLibrary.simpleMessage("Original Amount"),
     "otp": MessageLookupByLibrary.simpleMessage("One time password (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Package"),
-    "packageStatusName": m4,
-    "packageWasStatusOn": m5,
+    "packageStatusName": m5,
+    "packageWasStatusOn": m6,
+    "page_not_found": MessageLookupByLibrary.simpleMessage("Page not found"),
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "Password did not match",
     ),
@@ -508,6 +540,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Product out of stock",
     ),
     "products": MessageLookupByLibrary.simpleMessage("Products"),
+    "products_count": m7,
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "rate": MessageLookupByLibrary.simpleMessage("Rate"),
     "ready_for_payment": MessageLookupByLibrary.simpleMessage(
@@ -538,6 +571,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "registration": MessageLookupByLibrary.simpleMessage("Registration"),
     "related_product": MessageLookupByLibrary.simpleMessage("Related Product"),
     "reload": MessageLookupByLibrary.simpleMessage("Reload"),
+    "reply_label": MessageLookupByLibrary.simpleMessage("Reply"),
     "report_details_hint": MessageLookupByLibrary.simpleMessage(
       "More details (optional)",
     ),
@@ -614,10 +648,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "short_description": MessageLookupByLibrary.simpleMessage(
       "Short Description",
     ),
+    "show_product": MessageLookupByLibrary.simpleMessage("Show product"),
     "sign_in_with_apple": MessageLookupByLibrary.simpleMessage(
       "Sign in with Apple",
     ),
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
+    "social_terms_note": MessageLookupByLibrary.simpleMessage(
+      "By continuing with Google, Facebook or Apple you agree to the Terms and Conditions",
+    ),
     "something_went_wrong": MessageLookupByLibrary.simpleMessage(
       "Something Went Wrong",
     ),
@@ -630,6 +668,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "state": MessageLookupByLibrary.simpleMessage("State"),
     "state_name": MessageLookupByLibrary.simpleMessage("State"),
     "status": MessageLookupByLibrary.simpleMessage("Status"),
+    "status_cancelled": MessageLookupByLibrary.simpleMessage("Cancelled"),
+    "status_confirmed": MessageLookupByLibrary.simpleMessage("Confirmed"),
+    "status_delivered": MessageLookupByLibrary.simpleMessage("Delivered"),
+    "status_placed": MessageLookupByLibrary.simpleMessage("Order placed"),
+    "status_processing": MessageLookupByLibrary.simpleMessage("Being prepared"),
+    "status_returned": MessageLookupByLibrary.simpleMessage("Returned"),
+    "status_shipped": MessageLookupByLibrary.simpleMessage("On the way"),
+    "status_success": MessageLookupByLibrary.simpleMessage("Done"),
     "stock_out": MessageLookupByLibrary.simpleMessage("Stock out"),
     "store": MessageLookupByLibrary.simpleMessage("Store"),
     "store_blocked_note": MessageLookupByLibrary.simpleMessage(
@@ -653,6 +699,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "summary": MessageLookupByLibrary.simpleMessage("Checkout Summary"),
     "support": MessageLookupByLibrary.simpleMessage("Support"),
+    "support_contact": MessageLookupByLibrary.simpleMessage(
+      "Support and contact",
+    ),
     "support_ticket": MessageLookupByLibrary.simpleMessage("Support Ticket"),
     "sure_to_exit": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to exit?",
@@ -707,7 +756,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waOrder": MessageLookupByLibrary.simpleMessage("Whatsapp Order"),
     "wallet": MessageLookupByLibrary.simpleMessage("Wallet"),
     "wallet_payment": MessageLookupByLibrary.simpleMessage("Wallet payment"),
-    "weDeliverIn": m6,
+    "weDeliverIn": m8,
     "weight": MessageLookupByLibrary.simpleMessage("Weight"),
     "welcomeToElBazar": MessageLookupByLibrary.simpleMessage(
       "Welcome to El-Bazar",
@@ -716,7 +765,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("Wishlist"),
     "withdraw": MessageLookupByLibrary.simpleMessage("Withdraw"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("Withdraw Amount"),
-    "withdrawAmountIn": m7,
+    "withdrawAmountIn": m9,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Withdraw History"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Withdraw Information",
@@ -727,6 +776,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "withdrawNow": MessageLookupByLibrary.simpleMessage("Withdraw now"),
     "withdrawPreview": MessageLookupByLibrary.simpleMessage("WITHDRAW PREVIEW"),
     "withdrawRequest": MessageLookupByLibrary.simpleMessage("Withdraw Request"),
+    "word_accepted": MessageLookupByLibrary.simpleMessage("Accepted"),
+    "word_all": MessageLookupByLibrary.simpleMessage("All"),
+    "word_answered": MessageLookupByLibrary.simpleMessage("Answered"),
+    "word_closed": MessageLookupByLibrary.simpleMessage("Closed"),
+    "word_expired": MessageLookupByLibrary.simpleMessage("Expired"),
+    "word_high": MessageLookupByLibrary.simpleMessage("High"),
+    "word_low": MessageLookupByLibrary.simpleMessage("Low"),
+    "word_medium": MessageLookupByLibrary.simpleMessage("Medium"),
+    "word_open": MessageLookupByLibrary.simpleMessage("Open"),
+    "word_paid": MessageLookupByLibrary.simpleMessage("Paid"),
+    "word_redeemed": MessageLookupByLibrary.simpleMessage("Redeemed"),
+    "word_rejected": MessageLookupByLibrary.simpleMessage("Rejected"),
+    "word_unpaid": MessageLookupByLibrary.simpleMessage("Unpaid"),
     "writeAReview": MessageLookupByLibrary.simpleMessage("Write A Review"),
     "write_a_review": MessageLookupByLibrary.simpleMessage("Write A Review"),
     "yes": MessageLookupByLibrary.simpleMessage("Yes"),

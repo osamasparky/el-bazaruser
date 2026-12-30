@@ -98,7 +98,7 @@ class AddressCard extends StatelessWidget {
                         children: [
                           TextSpan(text: '${tr.shipping_by}: '),
                           TextSpan(
-                            text: checkout.shipping?.methodName ?? 'N/A',
+                            text: checkout.shipping?.methodName ?? '—',
                             style: context.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
                           ),
                         ],

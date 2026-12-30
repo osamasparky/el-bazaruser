@@ -139,7 +139,7 @@ class DepositView extends HookConsumerWidget {
                                             ),
                                             padding: Insets.padSym(3, 8),
                                             child: Text(
-                                              item.status.name.titleCaseSingle,
+                                              item.status.name.trWord,
                                               style: tStyle?.textColor(item.status.color),
                                             ),
                                           ),

@@ -131,7 +131,7 @@ class ForgetPassDialog extends HookConsumerWidget {
                   const SizedBox(height: 16),
                   Text(tr.confirm_password, style: context.textTheme.titleSmall),
                   const SizedBox(height: 8),
-                  PassField(name: 'password_confirmation', ctrl: confirmPassCtrl),
+                  PassField(name: 'password_confirmation', ctrl: confirmPassCtrl, matchCtrl: passwordCtrl),
                 ],
                 const SizedBox(height: 24),
                 SubmitButton(

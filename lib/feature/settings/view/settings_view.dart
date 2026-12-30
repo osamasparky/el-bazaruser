@@ -32,13 +32,13 @@ class SettingsView extends ConsumerWidget {
                   child: ListView(
                     physics: defaultScrollPhysics,
                     children: [
-                      ListTile(
-                        onTap: () {
-                          RouteNames.region.goNamed(context);
-                        },
-                        leading: const Icon(Icons.translate),
-                        title: Text(context.tr.language_and_currency),
-                      ),
+                      // Nothing to choose while the site has one currency.
+                      if (config.currency.length > 1)
+                        ListTile(
+                          onTap: () => RouteNames.region.goNamed(context),
+                          leading: const Icon(Icons.payments_outlined),
+                          title: Text(context.tr.currency),
+                        ),
                       if (ref.watch(authCtrlProvider))
                         ListTile(
                           onTap: () => RouteNames.blockedList.goNamed(context),

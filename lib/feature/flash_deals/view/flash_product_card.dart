@@ -16,7 +16,7 @@ class FlashProductCard extends ConsumerWidget {
     num discountPrice = product.discountAmount;
     if (price <= 0) return '0 %';
     final total = ((price - discountPrice) / price) * 100;
-    int percentage = total.toInt();
+    int percentage = total.round();
     return '$percentage %';
   }
 

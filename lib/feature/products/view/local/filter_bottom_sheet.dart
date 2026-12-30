@@ -100,7 +100,7 @@ class FilterBottomSheet extends HookConsumerWidget {
                                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                                 controller: minPriceCtrl,
                                 decoration: InputDecoration(
-                                  hintText: '${tr.min} ${range?.start.formate()}',
+                                  hintText: '${tr.min} ${range?.start.toInt().formate()}',
                                   suffixIcon: IconButton(
                                     onPressed: () => minPriceCtrl.clear(),
                                     icon: const Icon(Icons.clear),
@@ -120,7 +120,7 @@ class FilterBottomSheet extends HookConsumerWidget {
                                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                                 controller: maxPriceCtrl,
                                 decoration: InputDecoration(
-                                  hintText: '${tr.max} ${range?.start.formate()}',
+                                  hintText: '${tr.max} ${range?.end.toInt().formate()}',
                                   suffixIcon: IconButton(
                                     onPressed: () => maxPriceCtrl.clear(),
                                     icon: const Icon(Icons.clear),
@@ -161,7 +161,7 @@ class FilterBottomSheet extends HookConsumerWidget {
                                       style: context.textTheme.titleSmall!.copyWith(
                                         color: e == filterData.sortType
                                             ? context.colors.onPrimary
-                                            : context.colors.secondary,
+                                            : context.colors.onSurface,
                                       ),
                                     ),
                                   ),
@@ -174,13 +174,13 @@ class FilterBottomSheet extends HookConsumerWidget {
                         Row(
                           children: [
                             Text(
-                              tr.category,
+                              tr.categories,
                               style: context.textTheme.titleMedium,
                             ),
                             const SizedBox(width: 10),
                             Container(
                               decoration: BoxDecoration(
-                                color: context.colors.secondaryContainer.withOpacity(0.1),
+                                color: context.colors.secondaryContainer.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(100),
                               ),
                               child: Padding(
@@ -201,7 +201,7 @@ class FilterBottomSheet extends HookConsumerWidget {
                           width: double.infinity,
                           decoration: BoxDecoration(
                             borderRadius: defaultRadius,
-                            color: context.colors.secondaryContainer.withOpacity(0.05),
+                            color: context.colors.secondaryContainer.withValues(alpha: 0.05),
                           ),
                           child: InkWell(
                             borderRadius: defaultRadius,
@@ -245,7 +245,7 @@ class FilterBottomSheet extends HookConsumerWidget {
                               const SizedBox(width: 10),
                               Container(
                                 decoration: BoxDecoration(
-                                  color: context.colors.secondaryContainer.withOpacity(0.1),
+                                  color: context.colors.secondaryContainer.withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(100),
                                 ),
                                 child: Padding(
@@ -266,7 +266,7 @@ class FilterBottomSheet extends HookConsumerWidget {
                             width: double.infinity,
                             decoration: BoxDecoration(
                               borderRadius: defaultRadius,
-                              color: context.colors.secondaryContainer.withOpacity(0.05),
+                              color: context.colors.secondaryContainer.withValues(alpha: 0.05),
                             ),
                             child: InkWell(
                               borderRadius: defaultRadius,
@@ -319,7 +319,7 @@ class FilterBottomSheet extends HookConsumerWidget {
                   Expanded(
                     child: FilledButton(
                       onPressed: () => onSubmit(),
-                      child: Text(tr.submit),
+                      child: Text(tr.apply),
                     ),
                   )
                 ],

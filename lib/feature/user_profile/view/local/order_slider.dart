@@ -84,13 +84,13 @@ class OrderSliderView extends ConsumerWidget {
                             ],
                           ),
                           Text(
-                            context.tr.packageStatusName(userDash.orders.listData[index].status),
+                            '${context.tr.order_id}: ${userDash.orders.listData[index].orderId}',
                             style: context.onMobile ? context.textTheme.bodyMedium : context.textTheme.titleLarge,
                           ),
                           Text.rich(
                             TextSpan(
                               children: [
-                                TextSpan(text: context.tr.tap_to),
+                                TextSpan(text: '${context.tr.tap_to} '),
                                 TextSpan(
                                   text: context.tr.see_details,
                                   style: TextStyle(

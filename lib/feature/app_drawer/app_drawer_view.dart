@@ -63,6 +63,7 @@ class KDrawerMenu extends HookConsumerWidget {
                                   child: HostedImage.square(
                                     user.image,
                                     dimension: 90,
+                                    errorIcon: Icons.person_rounded,
                                   ),
                                 )
                               else
@@ -74,14 +75,32 @@ class KDrawerMenu extends HookConsumerWidget {
                                     size: 45,
                                   ),
                                 ),
-                              Positioned(
-                                bottom: -3,
-                                right: 0,
-                                child: CircularButton.filled(
-                                  onPressed: () => onItemTap(RouteNames.userEditing),
-                                  fillColor: context.colors.primary,
-                                  iconColor: context.colors.onPrimary,
-                                  icon: const Icon(Icons.edit_rounded),
+                              // Small, so it doesn't cover the face. The whole picture is tappable.
+                              PositionedDirectional(
+                                bottom: -2,
+                                end: -2,
+                                child: CircleAvatar(
+                                  radius: 16,
+                                  backgroundColor: context.colors.surface,
+                                  child: CircleAvatar(
+                                    radius: 14,
+                                    backgroundColor: context.colors.primary,
+                                    child: Icon(
+                                      Icons.edit_rounded,
+                                      size: 16,
+                                      color: context.colors.onPrimary,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              Positioned.fill(
+                                child: Semantics(
+                                  button: true,
+                                  label: TR.of(context).edit_profile,
+                                  child: GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
+                                    onTap: () => onItemTap(RouteNames.userEditing),
+                                  ),
                                 ),
                               ),
                             ],

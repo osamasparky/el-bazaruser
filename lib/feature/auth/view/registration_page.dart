@@ -62,6 +62,7 @@ class RegistrationPage extends HookConsumerWidget {
         pass: passCtrl.text,
         confirmPass: confirmPassCtrl.text,
       );
+      if (!context.mounted) return;
       isLoading.value = false;
       showOTPBox.value = value;
       await scrollCtrl.animateTo(
@@ -75,11 +76,12 @@ class RegistrationPage extends HookConsumerWidget {
       if (!validateField()) return;
 
       isLoading.value = true;
-      await authCtrl().verifyOTP(
+      final verified = await authCtrl().verifyOTP(
         otpCtrl.text,
         identifier: emailCtrl.text.trim().isNotEmpty ? emailCtrl.text : phoneCtrl.text,
       );
-      showOTPBox.value = false;
+      if (!context.mounted) return;
+      showOTPBox.value = !verified;
       isLoading.value = false;
       otpCtrl.clear();
     }
@@ -172,7 +174,7 @@ class RegistrationPage extends HookConsumerWidget {
                 //! Confirm password field
                 Text(tr.confirm_password, style: context.textTheme.titleSmall),
                 labelGap,
-                PassField(name: 'confirm_password', ctrl: confirmPassCtrl),
+                PassField(name: 'confirm_password', ctrl: confirmPassCtrl, matchCtrl: passCtrl),
               ],
 
               //! OTP box
@@ -245,11 +247,13 @@ class PassField extends HookConsumerWidget {
     super.key,
     this.ctrl,
     required this.name,
-    this.matchPass,
+    this.matchCtrl,
   });
   final String name;
   final TextEditingController? ctrl;
-  final String? matchPass;
+
+  /// The first password field, when this one repeats it.
+  final TextEditingController? matchCtrl;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -276,9 +280,9 @@ class PassField extends HookConsumerWidget {
         [
           FormBuilderValidators.required(),
           FormBuilderValidators.minLength(6),
-          if (matchPass != null)
+          if (matchCtrl != null)
             (v) {
-              if (v != matchPass) return tr.pass_not_match;
+              if (v != matchCtrl!.text) return tr.pass_not_match;
               return null;
             }
         ],

@@ -42,7 +42,7 @@ class OrderPackagesSection extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                order.status.name,
+                order.status.title,
                 style: context.textTheme.titleLarge!.copyWith(
                   color: context.colors.errorContainer,
                 ),
@@ -89,6 +89,7 @@ class OrderPackagesSection extends StatelessWidget {
                       TextSpan(
                         text: ' x ${orderDetail.quantity}',
                       ),
+                      if ('${orderDetail.attribute}'.isRealVariant)
                       TextSpan(
                         text: ' (${orderDetail.attribute})',
                       ),
@@ -98,12 +99,15 @@ class OrderPackagesSection extends StatelessWidget {
                     ),
                   ),
                 ),
-                Row(
+                // Wraps: with large prices this ran over the picture.
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
                       '${context.tr.original}: ${orderDetail.originalTotalPrice.formate()}',
                       style: context.textTheme.bodyLarge!,
                     ),
+                    if (orderDetail.totalTax > 0) ...[
                     DecoratedContainer(
                       height: 10,
                       width: 1,
@@ -116,6 +120,7 @@ class OrderPackagesSection extends StatelessWidget {
                       '${context.tr.tax}: ${orderDetail.totalTax.formate()}',
                       style: context.textTheme.bodyLarge!,
                     ),
+                    ],
                   ],
                 ),
                 Text(

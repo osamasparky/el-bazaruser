@@ -232,7 +232,7 @@ class StoreHeader extends HookConsumerWidget {
                     const Icon(Icons.phone),
                     const SizedBox(width: 10),
                     SelectableText(
-                      storeData.store.phone,
+                      storeData.store.phone.asPhone,
                       style: context.textTheme.bodyLarge,
                     ),
                   ],
@@ -258,7 +258,7 @@ class StoreHeader extends HookConsumerWidget {
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
                       child: Text(
-                        '${storeData.store.totalProducts} ${tr.products}',
+                        tr.products_count(storeData.store.totalProducts),
                       ),
                     ),
                     const SizedBox(width: 5),

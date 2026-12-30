@@ -485,5 +485,9 @@
   "last_update_on": "Last update on",
   "word_low": "Low",
   "word_medium": "Medium",
-  "word_high": "High"
+  "word_high": "High",
+  "fb_tracking_title": "Open the Facebook app",
+  "fb_tracking_body": "To sign in with the Facebook app you already use, iPhone needs the tracking permission, which is off now.\n\nIn Settings: Privacy & Security > Tracking, turn on \"Allow Apps to Request to Track\", then turn on ElBazar.\n\nOr continue without it and sign in on the web page.",
+  "open_settings_btn": "Open Settings",
+  "continue_on_web": "Continue on the web"
 }

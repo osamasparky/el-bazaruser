@@ -3899,6 +3899,46 @@ class TR {
   String get word_high {
     return Intl.message('High', name: 'word_high', desc: '', args: []);
   }
+
+  /// `Open the Facebook app`
+  String get fb_tracking_title {
+    return Intl.message(
+      'Open the Facebook app',
+      name: 'fb_tracking_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `To sign in with the Facebook app you already use, iPhone needs the tracking permission, which is off now.\n\nIn Settings: Privacy & Security > Tracking, turn on "Allow Apps to Request to Track", then turn on ElBazar.\n\nOr continue without it and sign in on the web page.`
+  String get fb_tracking_body {
+    return Intl.message(
+      'To sign in with the Facebook app you already use, iPhone needs the tracking permission, which is off now.\n\nIn Settings: Privacy & Security > Tracking, turn on "Allow Apps to Request to Track", then turn on ElBazar.\n\nOr continue without it and sign in on the web page.',
+      name: 'fb_tracking_body',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open Settings`
+  String get open_settings_btn {
+    return Intl.message(
+      'Open Settings',
+      name: 'open_settings_btn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue on the web`
+  String get continue_on_web {
+    return Intl.message(
+      'Continue on the web',
+      name: 'continue_on_web',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

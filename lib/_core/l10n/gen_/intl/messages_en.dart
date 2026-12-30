@@ -187,6 +187,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "contact_provider": MessageLookupByLibrary.simpleMessage(
       "Please contact your provider",
     ),
+    "continue_on_web": MessageLookupByLibrary.simpleMessage(
+      "Continue on the web",
+    ),
     "continue_shopping": MessageLookupByLibrary.simpleMessage(
       "Continue Shopping",
     ),
@@ -286,6 +289,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "expireAt": MessageLookupByLibrary.simpleMessage("Expire at"),
     "expired": MessageLookupByLibrary.simpleMessage("Expired"),
     "facebook": MessageLookupByLibrary.simpleMessage("Facebook"),
+    "fb_tracking_body": MessageLookupByLibrary.simpleMessage(
+      "To sign in with the Facebook app you already use, iPhone needs the tracking permission, which is off now.\n\nIn Settings: Privacy & Security > Tracking, turn on \"Allow Apps to Request to Track\", then turn on ElBazar.\n\nOr continue without it and sign in on the web page.",
+    ),
+    "fb_tracking_title": MessageLookupByLibrary.simpleMessage(
+      "Open the Facebook app",
+    ),
     "featured_products": MessageLookupByLibrary.simpleMessage(
       "Featured Products",
     ),
@@ -461,6 +470,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Online payment",
     ),
     "open_order": MessageLookupByLibrary.simpleMessage("Open order"),
+    "open_settings_btn": MessageLookupByLibrary.simpleMessage("Open Settings"),
     "or": MessageLookupByLibrary.simpleMessage("or"),
     "order": MessageLookupByLibrary.simpleMessage("Order"),
     "order_confirm": MessageLookupByLibrary.simpleMessage("Order Confirm"),

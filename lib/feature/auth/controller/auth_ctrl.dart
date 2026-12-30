@@ -21,6 +21,7 @@ import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 final acceptedTNCProvider = Provider<bool>((ref) {
   return ref.watch(authRepoProvider).didAcceptedTNC() ?? false;
@@ -243,7 +244,31 @@ class AuthCtrlNotifier extends Notifier<bool> {
     }
   }
 
-  Future<void> facebookLogin() async {
+  /// The user chose the web page; don't ask again until the app restarts.
+  bool _fbWebAccepted = false;
+
+  /// [true]: open Settings, [false]: go on with the web page, null: closed.
+  Future<bool?> _askFacebookTracking(BuildContext context) {
+    return showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.tr.fb_tracking_title),
+        content: SingleChildScrollView(child: Text(context.tr.fb_tracking_body)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(context.tr.continue_on_web),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(context.tr.open_settings_btn),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> facebookLogin(BuildContext context) async {
     try {
       // Classic login on iOS (the plugin's default is Limited Login, which
       // always opens a web page and never the Facebook app). If iOS still
@@ -259,6 +284,19 @@ class AuthCtrlNotifier extends Notifier<bool> {
           var status = await AppTrackingTransparency.trackingAuthorizationStatus;
           if (status == TrackingStatus.notDetermined) {
             status = await AppTrackingTransparency.requestTrackingAuthorization();
+          }
+          // iOS asks only once, and never when tracking requests are off for the
+          // whole phone. Say why the web page would open and how to change it.
+          if (status == TrackingStatus.denied &&
+              !_fbWebAccepted &&
+              context.mounted) {
+            final choice = await _askFacebookTracking(context);
+            if (choice == null) return;
+            if (choice) {
+              await launchUrl(Uri.parse('app-settings:'));
+              return;
+            }
+            _fbWebAccepted = true;
           }
         } catch (_) {}
       }

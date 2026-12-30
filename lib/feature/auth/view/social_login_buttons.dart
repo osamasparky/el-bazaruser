@@ -74,7 +74,7 @@ class SocialLoginButtons extends HookConsumerWidget {
                     ),
                     onPressed: () async {
                       loadingFB.value = true;
-                      await authCtrl().facebookLogin();
+                      await authCtrl().facebookLogin(context);
                       loadingFB.value = false;
                     },
                     child: Row(

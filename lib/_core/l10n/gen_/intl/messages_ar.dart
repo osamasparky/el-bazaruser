@@ -173,6 +173,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "contact_provider": MessageLookupByLibrary.simpleMessage(
       "كلّم مزوّد الخدمة",
     ),
+    "continue_on_web": MessageLookupByLibrary.simpleMessage("كمّل من الويب"),
     "continue_shopping": MessageLookupByLibrary.simpleMessage("كمّل تسوق"),
     "conversionRate": MessageLookupByLibrary.simpleMessage("سعر التحويل"),
     "country": MessageLookupByLibrary.simpleMessage("الدولة"),
@@ -248,6 +249,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "expireAt": MessageLookupByLibrary.simpleMessage("بتخلص يوم"),
     "expired": MessageLookupByLibrary.simpleMessage("خلصت"),
     "facebook": MessageLookupByLibrary.simpleMessage("فيسبوك"),
+    "fb_tracking_body": MessageLookupByLibrary.simpleMessage(
+      "علشان الدخول يفتح تطبيق فيسبوك اللي إنت مسجّل فيه، الآيفون محتاج إذن التتبع، وهو مقفول دلوقتي.\n\nمن الإعدادات: الخصوصية والأمان > التتبع، شغّل «السماح للتطبيقات بطلب التتبع» وبعدها شغّل ElBazar.\n\nأو كمّل من غير الإذن، والدخول هيبقى من صفحة الويب.",
+    ),
+    "fb_tracking_title": MessageLookupByLibrary.simpleMessage(
+      "افتح تطبيق فيسبوك",
+    ),
     "featured_products": MessageLookupByLibrary.simpleMessage("منتجات مميزة"),
     "field_required": MessageLookupByLibrary.simpleMessage("الخانة دي مطلوبة"),
     "file": MessageLookupByLibrary.simpleMessage("ملف"),
@@ -407,6 +414,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "ok": MessageLookupByLibrary.simpleMessage("تمام"),
     "online_payment_tab": MessageLookupByLibrary.simpleMessage("دفع أونلاين"),
     "open_order": MessageLookupByLibrary.simpleMessage("افتح الطلب"),
+    "open_settings_btn": MessageLookupByLibrary.simpleMessage("افتح الإعدادات"),
     "or": MessageLookupByLibrary.simpleMessage("أو"),
     "order": MessageLookupByLibrary.simpleMessage("الطلب"),
     "order_confirm": MessageLookupByLibrary.simpleMessage("أكّد الطلب"),

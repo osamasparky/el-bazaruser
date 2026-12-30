@@ -1,5 +1,6 @@
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/orders/view/local/order_tile.dart';
+import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/feature/user_dash/controller/dash_ctrl.dart';
 import 'package:zeina/models/models.dart';
 import 'package:zeina/widgets/widgets.dart';
@@ -19,22 +20,29 @@ class OrderListView extends HookConsumerWidget {
     final userDash = ref.watch(userDashCtrlProvider);
     final userDashCtrl = useCallback(() => ref.read(userDashCtrlProvider.notifier));
     final tr = context.tr;
+    // People who already bought digital items keep seeing those orders.
+    final showDigital = (ref.watch(settingsProvider.select((s) => s?.settings.digitalProducts)) ?? false) ||
+        (userDash.valueOrNull?.digitalOrders.listData.isNotEmpty ?? false);
     return DefaultTabController(
-      initialIndex: tab == null ? 0 : tab.asInt,
-      length: 2,
+      initialIndex: tab == null || !showDigital ? 0 : tab.asInt,
+      length: showDigital ? 2 : 1,
       child: Scaffold(
         appBar: KAppBar(
           toolbarHeight: kToolbarHeight,
           leading: SquareButton.backButton(
             onPressed: () => context.pop(),
           ),
-          title: statusQuery == null ? Text(tr.my_order) : Text('${tr.my_order} - ${OrderStatus.values.byName(statusQuery).title}'),
-          bottom: TabBar(
-            tabs: [
-              Tab(child: Text(tr.orders)),
-              Tab(child: Text(tr.digital_order)),
-            ],
-          ),
+          title: statusQuery == null
+              ? Text(tr.my_order)
+              : Text('${tr.my_order} - ${OrderStatus.values.byName(statusQuery).title}'),
+          bottom: !showDigital
+              ? null
+              : TabBar(
+                  tabs: [
+                    Tab(child: Text(tr.orders)),
+                    Tab(child: Text(tr.digital_order)),
+                  ],
+                ),
         ),
         body: userDash.when(
           loading: () => Loader.list(),
@@ -72,24 +80,25 @@ class OrderListView extends HookConsumerWidget {
                     },
                   ),
                 ),
-                RefreshIndicator(
-                  onRefresh: () => userDashCtrl().reload(),
-                  child: ListViewWithFooter(
-                    physics: defaultScrollPhysics,
-                    onNext: () => userDashCtrl().orderPaginationHandler(true, true),
-                    onPrevious: () => userDashCtrl().orderPaginationHandler(false, true),
-                    pagination: digitalOrders.pagination,
-                    itemCount: digitalOrders.listData.length,
-                    emptyListWidget: const Center(child: NoItemsAnimationWithFooter()),
-                    itemBuilder: (context, index) {
-                      digitalOrders.listData.sort(
-                        (a, b) => b.orderDate.compareTo(a.orderDate),
-                      );
-                      final order = digitalOrders.listData[index];
-                      return OrderTile(order: order);
-                    },
+                if (showDigital)
+                  RefreshIndicator(
+                    onRefresh: () => userDashCtrl().reload(),
+                    child: ListViewWithFooter(
+                      physics: defaultScrollPhysics,
+                      onNext: () => userDashCtrl().orderPaginationHandler(true, true),
+                      onPrevious: () => userDashCtrl().orderPaginationHandler(false, true),
+                      pagination: digitalOrders.pagination,
+                      itemCount: digitalOrders.listData.length,
+                      emptyListWidget: const Center(child: NoItemsAnimationWithFooter()),
+                      itemBuilder: (context, index) {
+                        digitalOrders.listData.sort(
+                          (a, b) => b.orderDate.compareTo(a.orderDate),
+                        );
+                        final order = digitalOrders.listData[index];
+                        return OrderTile(order: order);
+                      },
+                    ),
                   ),
-                ),
               ],
             );
           },

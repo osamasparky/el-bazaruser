@@ -25,7 +25,8 @@ class StoreView extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final storeDetails = ref.watch(storeDetailsCtrlProvider(storeId));
     final storeCtrl = useCallback(() => ref.read(storeDetailsCtrlProvider(storeId).notifier));
-    final tabCtrl = useTabController(initialLength: 2);
+    final showDigital = ref.watch(settingsProvider.select((s) => s?.settings.digitalProducts)) ?? false;
+    final tabCtrl = useTabController(initialLength: showDigital ? 2 : 1, keys: [showDigital]);
     final tr = context.tr;
     return PopupAdGate(
       place: 'shop',
@@ -65,18 +66,19 @@ class StoreView extends HookConsumerWidget {
                   ),
                 ),
                 const SliverToBoxAdapter(child: SizedBox(height: 10)),
-                SliverToBoxAdapter(
-                  child: TabBar.secondary(
-                    padding: const EdgeInsets.all(0),
-                    isScrollable: true,
-                    tabAlignment: TabAlignment.start,
-                    controller: tabCtrl,
-                    tabs: [
-                      Tab(text: tr.products),
-                      Tab(text: tr.digital_products),
-                    ],
+                if (showDigital)
+                  SliverToBoxAdapter(
+                    child: TabBar.secondary(
+                      padding: const EdgeInsets.all(0),
+                      isScrollable: true,
+                      tabAlignment: TabAlignment.start,
+                      controller: tabCtrl,
+                      tabs: [
+                        Tab(text: tr.products),
+                        Tab(text: tr.digital_products),
+                      ],
+                    ),
                   ),
-                ),
               ],
               body: Padding(
                 padding: const EdgeInsets.only(top: 10),
@@ -100,21 +102,22 @@ class StoreView extends HookConsumerWidget {
                           type: CachedKeys.shops,
                         ),
                       ),
-                    if (storeData.digitalProducts.listData.isEmpty)
-                      const Center(child: NoItemsAnimation())
-                    else
-                      MGridViewWithFooter(
-                        crossAxisCount: context.onMobile ? 2 : 4,
-                        crossAxisSpacing: 10,
-                        mainAxisSpacing: 10,
-                        onNext: () => storeCtrl().next(false),
-                        onPrevious: () => storeCtrl().previous(false),
-                        pagination: storeData.products.pagination,
-                        itemCount: storeData.digitalProducts.listData.length,
-                        builder: (context, index) => DigitalProductCard(
-                          product: storeData.digitalProducts.listData[index],
+                    if (showDigital)
+                      if (storeData.digitalProducts.listData.isEmpty)
+                        const Center(child: NoItemsAnimation())
+                      else
+                        MGridViewWithFooter(
+                          crossAxisCount: context.onMobile ? 2 : 4,
+                          crossAxisSpacing: 10,
+                          mainAxisSpacing: 10,
+                          onNext: () => storeCtrl().next(false),
+                          onPrevious: () => storeCtrl().previous(false),
+                          pagination: storeData.products.pagination,
+                          itemCount: storeData.digitalProducts.listData.length,
+                          builder: (context, index) => DigitalProductCard(
+                            product: storeData.digitalProducts.listData[index],
+                          ),
                         ),
-                      ),
                   ],
                 ),
               ),

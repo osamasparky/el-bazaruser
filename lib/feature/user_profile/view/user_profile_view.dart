@@ -1,5 +1,6 @@
 import 'package:zeina/_core/_core.dart';
 import 'package:zeina/feature/auth/controller/auth_ctrl.dart';
+import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/feature/user_profile/controller/user_profile_ctrl.dart';
 import 'package:zeina/feature/user_profile/view/local/order_slider.dart';
 import 'package:zeina/feature/user_profile/view/local/user_appbar.dart';
@@ -26,6 +27,8 @@ class UserProfileView extends HookConsumerWidget {
     final authCtrl = useCallback(() => ref.read(authCtrlProvider.notifier));
     final orderCount = userDash.orders.listData.length + userDash.digitalOrders.listData.length;
     final digitalOrder = userDash.digitalOrders.listData.length;
+    final showDigital =
+        digitalOrder > 0 || (ref.watch(settingsProvider.select((s) => s?.settings.digitalProducts)) ?? false);
     final shippedOrder = userDash.orders.listData.where((e) => e.status == OrderStatus.shipped);
     final toReview = userDash.orders.listData.where((e) => e.status == OrderStatus.delivered);
 
@@ -101,17 +104,19 @@ class UserProfileView extends HookConsumerWidget {
             const SizedBox(height: 10),
             Row(
               children: [
-                Expanded(
-                  child: UserOrderCard(
-                    icon: Icons.account_balance_wallet_outlined,
-                    onTap: () {
-                      RouteNames.orders.pushNamed(context, query: {'tab': '1'});
-                    },
-                    title: tr.digital_order,
-                    subtitle: '${tr.total} : $digitalOrder',
+                if (showDigital) ...[
+                  Expanded(
+                    child: UserOrderCard(
+                      icon: Icons.account_balance_wallet_outlined,
+                      onTap: () {
+                        RouteNames.orders.pushNamed(context, query: {'tab': '1'});
+                      },
+                      title: tr.digital_order,
+                      subtitle: '${tr.total} : $digitalOrder',
+                    ),
                   ),
-                ),
-                const SizedBox(width: 10),
+                  const SizedBox(width: 10),
+                ],
                 Expanded(
                   child: UserOrderCard(
                     icon: Icons.rate_review_rounded,

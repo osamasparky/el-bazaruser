@@ -45,6 +45,7 @@ class SettingsModel {
     required this.deliveryChatEnabled,
     required this.deliveryManEnabled,
     this.sellerChatMode = 'app',
+    this.digitalProducts = false,
   });
 
   factory SettingsModel.fromJson(String source) => SettingsModel.fromMap(json.decode(source));
@@ -91,6 +92,7 @@ class SettingsModel {
       },
       deliveryChatEnabled: map.parseBool('chat_with_deliveryman'),
       deliveryManEnabled: map.parseBool('delivery_man_module'),
+      digitalProducts: map.parseBool('digital_products'),
       sellerChatMode: switch (map['seller_chat_mode']) {
         'whatsapp' => 'whatsapp',
         'off' => 'off',
@@ -142,6 +144,9 @@ class SettingsModel {
   bool get sellerChatInApp => sellerChatMode == 'app';
   bool get sellerChatOnWhatsapp => sellerChatMode == 'whatsapp';
 
+  /// Admin switch for digital products; off hides them everywhere in the app.
+  final bool digitalProducts;
+
   RangeValues get filterRange => RangeValues(filterMinRange.toDouble(), filterMaxRange.toDouble());
 
   Map<String, dynamic> toMap() => {
@@ -183,6 +188,7 @@ class SettingsModel {
         'delivery_man_module': deliveryManEnabled,
         'chat_with_deliveryman': deliveryChatEnabled,
         'seller_chat_mode': sellerChatMode,
+        'digital_products': digitalProducts,
       };
 
   String toJson() => json.encode(toMap());

@@ -11,11 +11,14 @@ import 'package:zeina/locator.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'retry_interceptor.dart';
+
 export 'package:dio/dio.dart' show DioException;
 
 class DioClient {
   DioClient(this._ref) {
     _dio = Dio(_options)..httpClientAdapter = _adapter;
+    _dio.interceptors.add(RetryInterceptor(_dio));
     _dio.interceptors.add(_interceptorsWrapper());
     // Debug builds only: in the store build it formatted every request body,
     // passwords included.

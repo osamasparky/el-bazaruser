@@ -3,6 +3,17 @@ import 'package:zeina/models/settings/region_model.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 class LocalDB extends LocalStorageBase {
+  static const _personal = {
+    PrefKeys.accessToken,
+    PrefKeys.isFirst,
+    PrefKeys.acceptedTNC,
+    PrefKeys.isLight,
+    PrefKeys.searchTerms,
+    PrefKeys.language,
+    PrefKeys.currency,
+    CachedKeys.guestCart,
+  };
+
   Future<void> resetIfNecessary([bool doNow = false]) async {
     if (doNow) {
       Logger('Cleared LocalDB');
@@ -14,7 +25,9 @@ class LocalDB extends LocalStorageBase {
     if (saved == null) {
       await save('app_version', current);
     } else if (saved != current) {
-      await clear();
+      // Pages saved by another version may not fit this one. What belongs to the
+      // person stays: an update must not sign them out or empty their cart.
+      await clear(except: _personal);
       await save('app_version', current);
     }
   }

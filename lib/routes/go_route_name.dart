@@ -30,6 +30,7 @@ class RouteNames {
   static const RouteName changePassword = RouteName('change-password');
   static const RouteName categories = RouteName('categories');
   static const RouteName store = RouteName('store/:id');
+  static const RouteName storeLinks = RouteName('links', name: 'store_links');
   static const RouteName allStore = RouteName('all-store');
   static const RouteName test = RouteName('test');
   static const RouteName address = RouteName('address');

@@ -3939,6 +3939,256 @@ class TR {
       args: [],
     );
   }
+
+  /// `WhatsApp`
+  String get links_whatsapp {
+    return Intl.message('WhatsApp', name: 'links_whatsapp', desc: '', args: []);
+  }
+
+  /// `Call`
+  String get links_call {
+    return Intl.message('Call', name: 'links_call', desc: '', args: []);
+  }
+
+  /// `Message`
+  String get links_message {
+    return Intl.message('Message', name: 'links_message', desc: '', args: []);
+  }
+
+  /// `Verified store`
+  String get links_verified {
+    return Intl.message(
+      'Verified store',
+      name: 'links_verified',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show the code bigger`
+  String get links_bigger_code {
+    return Intl.message(
+      'Show the code bigger',
+      name: 'links_bigger_code',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All the store pages in one code`
+  String get links_card_title {
+    return Intl.message(
+      'All the store pages in one code',
+      name: 'links_card_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{first}, and {last}`
+  String links_names(Object first, Object last) {
+    return Intl.message(
+      '$first, and $last',
+      name: 'links_names',
+      desc: '',
+      args: [first, last],
+    );
+  }
+
+  /// `Open the links`
+  String get links_open {
+    return Intl.message(
+      'Open the links',
+      name: 'links_open',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Share`
+  String get links_share {
+    return Intl.message('Share', name: 'links_share', desc: '', args: []);
+  }
+
+  /// `Talk to the store`
+  String get links_contact_title {
+    return Intl.message(
+      'Talk to the store',
+      name: 'links_contact_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Message`
+  String get links_send {
+    return Intl.message('Message', name: 'links_send', desc: '', args: []);
+  }
+
+  /// `Call`
+  String get links_call_now {
+    return Intl.message('Call', name: 'links_call_now', desc: '', args: []);
+  }
+
+  /// `Close`
+  String get links_close {
+    return Intl.message('Close', name: 'links_close', desc: '', args: []);
+  }
+
+  /// `Copy the number`
+  String get links_copy_number {
+    return Intl.message(
+      'Copy the number',
+      name: 'links_copy_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Number copied`
+  String get links_number_copied {
+    return Intl.message(
+      'Number copied',
+      name: 'links_number_copied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Store code`
+  String get links_code {
+    return Intl.message('Store code', name: 'links_code', desc: '', args: []);
+  }
+
+  /// `Scan the code and follow us everywhere`
+  String get links_scan {
+    return Intl.message(
+      'Scan the code and follow us everywhere',
+      name: 'links_scan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scan the code from another phone, or send the link.`
+  String get links_scan_other {
+    return Intl.message(
+      'Scan the code from another phone, or send the link.',
+      name: 'links_scan_other',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Copy`
+  String get links_copy {
+    return Intl.message('Copy', name: 'links_copy', desc: '', args: []);
+  }
+
+  /// `Link copied`
+  String get links_copied {
+    return Intl.message(
+      'Link copied',
+      name: 'links_copied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save picture`
+  String get links_save_picture {
+    return Intl.message(
+      'Save picture',
+      name: 'links_save_picture',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The picture is in your photos`
+  String get links_picture_saved {
+    return Intl.message(
+      'The picture is in your photos',
+      name: 'links_picture_saved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The picture was not saved. Allow the app to add photos, then try again.`
+  String get links_picture_not_saved {
+    return Intl.message(
+      'The picture was not saved. Allow the app to add photos, then try again.',
+      name: 'links_picture_not_saved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open the links on this phone`
+  String get links_open_here {
+    return Intl.message(
+      'Open the links on this phone',
+      name: 'links_open_here',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Store links`
+  String get links_page_title {
+    return Intl.message(
+      'Store links',
+      name: 'links_page_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Social media`
+  String get links_social {
+    return Intl.message(
+      'Social media',
+      name: 'links_social',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Google and email`
+  String get links_google_email {
+    return Intl.message(
+      'Google and email',
+      name: 'links_google_email',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Other sites`
+  String get links_sites {
+    return Intl.message('Other sites', name: 'links_sites', desc: '', args: []);
+  }
+
+  /// `This store has no links yet.`
+  String get links_none {
+    return Intl.message(
+      'This store has no links yet.',
+      name: 'links_none',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The link did not open. Try again.`
+  String get links_cannot_open {
+    return Intl.message(
+      'The link did not open. Try again.',
+      name: 'links_cannot_open',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<TR> {

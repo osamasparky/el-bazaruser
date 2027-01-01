@@ -56,7 +56,13 @@ abstract class LocalStorageBase {
 
   Future<bool> delete(String key) async => _sp.remove(key);
 
-  Future<bool> clear() async => _sp.clear();
+  Future<bool> clear({Set<String> except = const {}}) async {
+    if (except.isEmpty) return _sp.clear();
+    for (final key in _sp.getKeys().difference(except)) {
+      await _sp.remove(key);
+    }
+    return true;
+  }
 
   bool containsKey(String key) => _sp.containsKey(key);
 

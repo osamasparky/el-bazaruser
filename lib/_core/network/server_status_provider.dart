@@ -1,33 +1,45 @@
-import 'package:zeina/_core/strings/endpoints.dart';
+import 'dart:io';
+
+import 'package:zeina/_core/_core.dart';
+import 'package:zeina/locator.dart';
 import 'package:zeina/feature/settings/controller/settings_ctrl.dart';
 import 'package:zeina/routes/go_route_name.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-// The package's default probes are public demo APIs (dummyapi.online,
-// jsonplaceholder, fakestoreapi) that are often unreachable, which showed the
-// "no internet" page on working connections. Probe our own server first, then
-// two well-known hosts; any HTTP answer from any of them means we are online.
-final _connectionChecker = InternetConnectionChecker.createInstance(
-  addresses: [
-    AddressCheckOption(uri: Uri.parse(Endpoints.baseUrl)),
-    AddressCheckOption(uri: Uri.parse('https://www.google.com/generate_204')),
-    AddressCheckOption(uri: Uri.parse('https://one.one.one.one')),
-  ],
-);
+// One small file of our own first, then a well-known host; any HTTP answer from
+// either means we are online. (The package asks its own list every 5 seconds,
+// which used the person's internet and battery all day.)
+Future<bool> _isOnline() async {
+  final ours = Uri.parse(Endpoints.baseUrl).replace(path: '/robots.txt');
+  for (final uri in [ours, Uri.parse('https://www.google.com/generate_204')]) {
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 6);
+    try {
+      final request = await client.headUrl(uri).timeout(const Duration(seconds: 8));
+      await request.close().timeout(const Duration(seconds: 8));
+      return true;
+    } catch (_) {
+      // Try the next one.
+    } finally {
+      client.close(force: true);
+    }
+  }
+  return false;
+}
 
 final connectionProvider = StreamProvider<bool>((ref) async* {
-  yield* _connectionChecker.onStatusChange.asyncMap((event) async {
-    // "slow" is still a working connection.
-    if (event != InternetConnectionStatus.disconnected) return true;
+  while (true) {
+    var online = await _isOnline();
     // Right after the app returns from the background the network can need a
     // moment to wake up, so one failed probe is not proof of being offline.
     for (final wait in const [Duration(seconds: 2), Duration(seconds: 4)]) {
+      if (online) break;
       await Future<void>.delayed(wait);
-      if (await _connectionChecker.hasConnection) return true;
+      online = await _isOnline();
     }
-    return false;
-  });
+    yield online;
+    await Future<void>.delayed(online ? const Duration(seconds: 60) : const Duration(seconds: 5));
+  }
 });
 
 /// Checks the connection again now (used by the "retry" button).
@@ -59,7 +71,13 @@ class ServerStatusNotifier extends AutoDisposeNotifier<ServerStatus> {
     final connected = ref.watch(connectionProvider);
 
     connected.whenData((isConnected) {
-      if (!isConnected) status = ServerStatus.noInternet;
+      if (isConnected) return;
+      // With a saved home page the app stays open on it and only says so.
+      if (locate<SharedPreferences>().containsKey(CachedKeys.home)) {
+        Future.microtask(() => Toaster.showError(TR.current.check_internet));
+      } else {
+        status = ServerStatus.noInternet;
+      }
     });
 
     return status;

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:zeina/_core/_core.dart';
+import 'package:zeina/feature/store/view/local/store_links_kit.dart';
 import 'package:zeina/models/models.dart';
 
 class StoreDetailsModel {
@@ -66,6 +67,10 @@ class StoreModel {
     required this.link,
     required this.whatsappNumber,
     required this.whatsappActive,
+    this.publicUrl,
+    this.isVerified = false,
+    this.numbers = const [],
+    this.links = const [],
   });
 
   factory StoreModel.fromJson(String source) => StoreModel.fromMap(json.decode(source));
@@ -87,6 +92,10 @@ class StoreModel {
       link: map['link'] ?? '',
       whatsappNumber: map['whatsapp_number'],
       whatsappActive: map.parseBool('is_whatsapp_order_active'),
+      publicUrl: map['public_url'] as String?,
+      isVerified: map['is_verified'] == true,
+      numbers: storeItems(map['numbers'], StoreNumber.fromMap),
+      links: storeItems(map['links'], StoreLink.fromMap),
     );
   }
 
@@ -106,6 +115,12 @@ class StoreModel {
   final String? whatsappNumber;
   final bool whatsappActive;
 
+  /// Only on the store page: the page of all links, which the code opens.
+  final String? publicUrl;
+  final bool isVerified;
+  final List<StoreNumber> numbers;
+  final List<StoreLink> links;
+
   Map<String, dynamic> toMap() {
     final result = <String, dynamic>{};
 
@@ -124,6 +139,10 @@ class StoreModel {
     result.addAll({'link': link});
     result.addAll({'is_whatsapp_order_active': whatsappActive});
     result.addAll({'whatsapp_number': whatsappNumber});
+    result.addAll({'public_url': publicUrl});
+    result.addAll({'is_verified': isVerified});
+    result.addAll({'numbers': numbers.map((x) => x.toMap()).toList()});
+    result.addAll({'links': links.map((x) => x.toMap()).toList()});
 
     return result;
   }

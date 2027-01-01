@@ -28,19 +28,21 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(fieldText) => "اكتب ${fieldText}";
 
-  static String m4(count) =>
+  static String m4(first, last) => "${first}، و${last}";
+
+  static String m5(count) =>
       "${Intl.plural(count, zero: 'مفيش طلبات لسه', one: 'طلب واحد', two: 'طلبين', few: '${count} طلبات', other: '${count} طلب')}";
 
-  static String m5(status) => "شحنتك ${status}.";
+  static String m6(status) => "شحنتك ${status}.";
 
-  static String m6(status) => "الشحنة ${status} يوم";
+  static String m7(status) => "الشحنة ${status} يوم";
 
-  static String m7(count) =>
+  static String m8(count) =>
       "${Intl.plural(count, zero: 'مفيش منتجات', one: 'منتج واحد', two: 'منتجين', few: '${count} منتجات', other: '${count} منتج')}";
 
-  static String m8(state) => "بنوصّل حاليًا في ${state}";
+  static String m9(state) => "بنوصّل حاليًا في ${state}";
 
-  static String m9(currency) => "المبلغ بالـ ${currency}";
+  static String m10(currency) => "المبلغ بالـ ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -328,6 +330,52 @@ class MessageLookup extends MessageLookupByLibrary {
     "last_name": MessageLookupByLibrary.simpleMessage("اسم العيلة"),
     "last_update_on": MessageLookupByLibrary.simpleMessage("آخر تحديث يوم"),
     "latitude": MessageLookupByLibrary.simpleMessage("خط العرض"),
+    "links_bigger_code": MessageLookupByLibrary.simpleMessage("كبّر الكود"),
+    "links_call": MessageLookupByLibrary.simpleMessage("اتصال"),
+    "links_call_now": MessageLookupByLibrary.simpleMessage("اتصل"),
+    "links_cannot_open": MessageLookupByLibrary.simpleMessage(
+      "اللينك مافتحش، جرّب تاني.",
+    ),
+    "links_card_title": MessageLookupByLibrary.simpleMessage(
+      "كل صفحات المتجر في كود واحد",
+    ),
+    "links_close": MessageLookupByLibrary.simpleMessage("اقفل"),
+    "links_code": MessageLookupByLibrary.simpleMessage("كود المتجر"),
+    "links_contact_title": MessageLookupByLibrary.simpleMessage("كلّم المتجر"),
+    "links_copied": MessageLookupByLibrary.simpleMessage("اللينك اتنسخ"),
+    "links_copy": MessageLookupByLibrary.simpleMessage("انسخ"),
+    "links_copy_number": MessageLookupByLibrary.simpleMessage("انسخ الرقم"),
+    "links_google_email": MessageLookupByLibrary.simpleMessage("جوجل والإيميل"),
+    "links_message": MessageLookupByLibrary.simpleMessage("مراسلة"),
+    "links_names": m4,
+    "links_none": MessageLookupByLibrary.simpleMessage(
+      "المتجر ده لسه ماضافش روابط.",
+    ),
+    "links_number_copied": MessageLookupByLibrary.simpleMessage("الرقم اتنسخ"),
+    "links_open": MessageLookupByLibrary.simpleMessage("افتح الروابط"),
+    "links_open_here": MessageLookupByLibrary.simpleMessage(
+      "افتح الروابط على الموبايل ده",
+    ),
+    "links_page_title": MessageLookupByLibrary.simpleMessage("روابط المتجر"),
+    "links_picture_not_saved": MessageLookupByLibrary.simpleMessage(
+      "الصورة ماتحفظتش. اسمح للتطبيق يضيف صور، وجرّب تاني.",
+    ),
+    "links_picture_saved": MessageLookupByLibrary.simpleMessage(
+      "الصورة اتحفظت في صورك",
+    ),
+    "links_save_picture": MessageLookupByLibrary.simpleMessage("احفظ الصورة"),
+    "links_scan": MessageLookupByLibrary.simpleMessage(
+      "صوّر الكود وتابعنا في كل مكان",
+    ),
+    "links_scan_other": MessageLookupByLibrary.simpleMessage(
+      "صوّر الكود من موبايل تاني، أو ابعت اللينك.",
+    ),
+    "links_send": MessageLookupByLibrary.simpleMessage("راسل"),
+    "links_share": MessageLookupByLibrary.simpleMessage("مشاركة"),
+    "links_sites": MessageLookupByLibrary.simpleMessage("مواقع تانية"),
+    "links_social": MessageLookupByLibrary.simpleMessage("السوشيال ميديا"),
+    "links_verified": MessageLookupByLibrary.simpleMessage("متجر موثّق"),
+    "links_whatsapp": MessageLookupByLibrary.simpleMessage("واتساب"),
     "loading_msg": MessageLookupByLibrary.simpleMessage("ثانية واحدة..."),
     "location": MessageLookupByLibrary.simpleMessage("العنوان"),
     "login": MessageLookupByLibrary.simpleMessage("دخول"),
@@ -436,13 +484,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "order_successful": MessageLookupByLibrary.simpleMessage("طلبك اتسجّل"),
     "order_timeline": MessageLookupByLibrary.simpleMessage("الطلب وصل لفين"),
     "orders": MessageLookupByLibrary.simpleMessage("الطلبات"),
-    "orders_count": m4,
+    "orders_count": m5,
     "original": MessageLookupByLibrary.simpleMessage("السعر الأصلي"),
     "originalAmount": MessageLookupByLibrary.simpleMessage("المبلغ الأصلي"),
     "otp": MessageLookupByLibrary.simpleMessage("كود التأكيد"),
     "package": MessageLookupByLibrary.simpleMessage("الشحنة"),
-    "packageStatusName": m5,
-    "packageWasStatusOn": m6,
+    "packageStatusName": m6,
+    "packageWasStatusOn": m7,
     "page_not_found": MessageLookupByLibrary.simpleMessage(
       "الصفحة دي مش موجودة",
     ),
@@ -490,7 +538,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "المنتج خلص من المخزن",
     ),
     "products": MessageLookupByLibrary.simpleMessage("المنتجات"),
-    "products_count": m7,
+    "products_count": m8,
     "profile": MessageLookupByLibrary.simpleMessage("حسابي"),
     "rate": MessageLookupByLibrary.simpleMessage("سعر التحويل"),
     "ready_for_payment": MessageLookupByLibrary.simpleMessage("مستني الدفع"),
@@ -684,7 +732,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waOrder": MessageLookupByLibrary.simpleMessage("اطلب على واتساب"),
     "wallet": MessageLookupByLibrary.simpleMessage("المحفظة"),
     "wallet_payment": MessageLookupByLibrary.simpleMessage("الدفع من المحفظة"),
-    "weDeliverIn": m8,
+    "weDeliverIn": m9,
     "weight": MessageLookupByLibrary.simpleMessage("الوزن"),
     "welcomeToElBazar": MessageLookupByLibrary.simpleMessage(
       "أهلًا بيك في البازار",
@@ -693,7 +741,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("المفضلة"),
     "withdraw": MessageLookupByLibrary.simpleMessage("اسحب"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("مبلغ السحب"),
-    "withdrawAmountIn": m9,
+    "withdrawAmountIn": m10,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("عمليات السحب"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage("بيانات السحب"),
     "withdrawLimit": MessageLookupByLibrary.simpleMessage("حدود السحب"),

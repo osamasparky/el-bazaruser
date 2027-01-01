@@ -28,19 +28,21 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m3(fieldText) => "Enter ${fieldText}";
 
-  static String m4(count) =>
+  static String m4(first, last) => "${first}, and ${last}";
+
+  static String m5(count) =>
       "${Intl.plural(count, zero: 'No orders yet', one: '1 order', other: '${count} orders')}";
 
-  static String m5(status) => "Your package has been ${status}.";
+  static String m6(status) => "Your package has been ${status}.";
 
-  static String m6(status) => "Package was ${status} on";
+  static String m7(status) => "Package was ${status} on";
 
-  static String m7(count) =>
+  static String m8(count) =>
       "${Intl.plural(count, zero: 'No products', one: '1 product', other: '${count} products')}";
 
-  static String m8(state) => "We deliver in ${state}";
+  static String m9(state) => "We deliver in ${state}";
 
-  static String m9(currency) => "Withdraw amount in ${currency}";
+  static String m10(currency) => "Withdraw amount in ${currency}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -374,6 +376,62 @@ class MessageLookup extends MessageLookupByLibrary {
     "last_name": MessageLookupByLibrary.simpleMessage("Last name"),
     "last_update_on": MessageLookupByLibrary.simpleMessage("Last update on"),
     "latitude": MessageLookupByLibrary.simpleMessage("Lat"),
+    "links_bigger_code": MessageLookupByLibrary.simpleMessage(
+      "Show the code bigger",
+    ),
+    "links_call": MessageLookupByLibrary.simpleMessage("Call"),
+    "links_call_now": MessageLookupByLibrary.simpleMessage("Call"),
+    "links_cannot_open": MessageLookupByLibrary.simpleMessage(
+      "The link did not open. Try again.",
+    ),
+    "links_card_title": MessageLookupByLibrary.simpleMessage(
+      "All the store pages in one code",
+    ),
+    "links_close": MessageLookupByLibrary.simpleMessage("Close"),
+    "links_code": MessageLookupByLibrary.simpleMessage("Store code"),
+    "links_contact_title": MessageLookupByLibrary.simpleMessage(
+      "Talk to the store",
+    ),
+    "links_copied": MessageLookupByLibrary.simpleMessage("Link copied"),
+    "links_copy": MessageLookupByLibrary.simpleMessage("Copy"),
+    "links_copy_number": MessageLookupByLibrary.simpleMessage(
+      "Copy the number",
+    ),
+    "links_google_email": MessageLookupByLibrary.simpleMessage(
+      "Google and email",
+    ),
+    "links_message": MessageLookupByLibrary.simpleMessage("Message"),
+    "links_names": m4,
+    "links_none": MessageLookupByLibrary.simpleMessage(
+      "This store has no links yet.",
+    ),
+    "links_number_copied": MessageLookupByLibrary.simpleMessage(
+      "Number copied",
+    ),
+    "links_open": MessageLookupByLibrary.simpleMessage("Open the links"),
+    "links_open_here": MessageLookupByLibrary.simpleMessage(
+      "Open the links on this phone",
+    ),
+    "links_page_title": MessageLookupByLibrary.simpleMessage("Store links"),
+    "links_picture_not_saved": MessageLookupByLibrary.simpleMessage(
+      "The picture was not saved. Allow the app to add photos, then try again.",
+    ),
+    "links_picture_saved": MessageLookupByLibrary.simpleMessage(
+      "The picture is in your photos",
+    ),
+    "links_save_picture": MessageLookupByLibrary.simpleMessage("Save picture"),
+    "links_scan": MessageLookupByLibrary.simpleMessage(
+      "Scan the code and follow us everywhere",
+    ),
+    "links_scan_other": MessageLookupByLibrary.simpleMessage(
+      "Scan the code from another phone, or send the link.",
+    ),
+    "links_send": MessageLookupByLibrary.simpleMessage("Message"),
+    "links_share": MessageLookupByLibrary.simpleMessage("Share"),
+    "links_sites": MessageLookupByLibrary.simpleMessage("Other sites"),
+    "links_social": MessageLookupByLibrary.simpleMessage("Social media"),
+    "links_verified": MessageLookupByLibrary.simpleMessage("Verified store"),
+    "links_whatsapp": MessageLookupByLibrary.simpleMessage("WhatsApp"),
     "loading_msg": MessageLookupByLibrary.simpleMessage("Loading..."),
     "location": MessageLookupByLibrary.simpleMessage("Location"),
     "login": MessageLookupByLibrary.simpleMessage("Login"),
@@ -492,13 +550,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "order_timeline": MessageLookupByLibrary.simpleMessage("Order Timeline"),
     "orders": MessageLookupByLibrary.simpleMessage("Orders"),
-    "orders_count": m4,
+    "orders_count": m5,
     "original": MessageLookupByLibrary.simpleMessage("Original"),
     "originalAmount": MessageLookupByLibrary.simpleMessage("Original Amount"),
     "otp": MessageLookupByLibrary.simpleMessage("One time password (OTP)"),
     "package": MessageLookupByLibrary.simpleMessage("Package"),
-    "packageStatusName": m5,
-    "packageWasStatusOn": m6,
+    "packageStatusName": m6,
+    "packageWasStatusOn": m7,
     "page_not_found": MessageLookupByLibrary.simpleMessage("Page not found"),
     "pass_not_match": MessageLookupByLibrary.simpleMessage(
       "Password did not match",
@@ -550,7 +608,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Product out of stock",
     ),
     "products": MessageLookupByLibrary.simpleMessage("Products"),
-    "products_count": m7,
+    "products_count": m8,
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "rate": MessageLookupByLibrary.simpleMessage("Rate"),
     "ready_for_payment": MessageLookupByLibrary.simpleMessage(
@@ -766,7 +824,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waOrder": MessageLookupByLibrary.simpleMessage("Whatsapp Order"),
     "wallet": MessageLookupByLibrary.simpleMessage("Wallet"),
     "wallet_payment": MessageLookupByLibrary.simpleMessage("Wallet payment"),
-    "weDeliverIn": m8,
+    "weDeliverIn": m9,
     "weight": MessageLookupByLibrary.simpleMessage("Weight"),
     "welcomeToElBazar": MessageLookupByLibrary.simpleMessage(
       "Welcome to El-Bazar",
@@ -775,7 +833,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "wishlist": MessageLookupByLibrary.simpleMessage("Wishlist"),
     "withdraw": MessageLookupByLibrary.simpleMessage("Withdraw"),
     "withdrawAmount": MessageLookupByLibrary.simpleMessage("Withdraw Amount"),
-    "withdrawAmountIn": m9,
+    "withdrawAmountIn": m10,
     "withdrawHistory": MessageLookupByLibrary.simpleMessage("Withdraw History"),
     "withdrawInformation": MessageLookupByLibrary.simpleMessage(
       "Withdraw Information",

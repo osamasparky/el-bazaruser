@@ -88,6 +88,8 @@
 	<string>Allow this so Facebook login can open your Facebook app, where you are already signed in. اسمح بده علشان تسجيل الدخول بفيسبوك يفتح تطبيق فيسبوك اللي إنت داخل عليه بالفعل.</string>
 		<key>NSCameraUsageDescription</key>
 	<string>ElBazar uses the camera so you can take a photo for your profile, a review or a support ticket. البازار بيستخدم الكاميرا علشان تصوّر صورة لحسابك أو تقييمك أو تذكرة الدعم.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>ElBazar adds the picture of a store code to your photos when you tap save. البازار بيحفظ صورة كود المتجر في صورك لما تضغط احفظ.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>ElBazar opens your photos so you can choose a picture for your profile, a review or a support ticket. البازار بيفتح صورك علشان تختار صورة لحسابك أو تقييمك أو تذكرة الدعم.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

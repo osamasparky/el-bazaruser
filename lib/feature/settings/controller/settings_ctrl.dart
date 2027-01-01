@@ -27,7 +27,8 @@ class SettingsCtrlNotifier extends AsyncNotifier<ConfigModel> {
     final res = await _repo.getConfig();
 
     return await res.fold(
-      (l) => Future.error(l.message, l.stackTrace),
+      // No internet: the settings of the last visit are enough to open the app.
+      (l) => ref.read(settingsProvider) ?? Future<ConfigModel>.error(l.message, l.stackTrace),
       (r) async {
         await _setConfigState(r.data);
         final regionRepo = locate<RegionRepo>();

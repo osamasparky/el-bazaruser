@@ -40,6 +40,7 @@ import 'package:zeina/feature/settings/provider/settings_provider.dart';
 import 'package:zeina/feature/settings/view/extra_page_view.dart';
 import 'package:zeina/feature/settings/view/settings_view.dart';
 import 'package:zeina/feature/store/view/all_store.dart';
+import 'package:zeina/feature/store/view/store_links_view.dart';
 import 'package:zeina/feature/store/view/store_view.dart';
 import 'package:zeina/feature/support_ticket/view/create_ticket_view.dart';
 import 'package:zeina/feature/support_ticket/view/support_ticket_list_view.dart';
@@ -375,6 +376,18 @@ final routeListProvider = Provider.family.autoDispose<List<RouteBase>, GlobalKey
                     key: state.pageKey,
                     child: (animation) => StoreView(state.pathParameters['id']!),
                   ),
+                  routes: [
+                    GoRoute(
+                      parentNavigatorKey: rootKey,
+                      path: RouteNames.storeLinks.path,
+                      name: RouteNames.storeLinks.name,
+                      pageBuilder: (context, state) => AnimatePageRoute(
+                        name: state.name,
+                        key: state.pageKey,
+                        child: (animation) => StoreLinksView(state.pathParameters['id']!),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),

@@ -29,6 +29,8 @@ class CachedKeys {
   static const String shops = 'shops';
   static const String allProducts = 'all';
 
+  /// The whole home answer, as it came; one per language and currency.
+  static const String home = 'home_page';
   static const String config = 'config';
   // static const String orderBase = 'orderBase';
   static const String userDash = 'dash';

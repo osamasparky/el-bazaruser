@@ -100,6 +100,7 @@
                 <data android:host="www.el-bazar.net" />
                 <data android:pathPrefix="/product/" />
                 <data android:pathPrefix="/digital/product/" />
+                <data android:pathPrefix="/user/track/order/" />
             </intent-filter>
         </activity>
 

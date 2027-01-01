@@ -97,6 +97,14 @@ final routeListProvider = Provider.family.autoDispose<List<RouteBase>, GlobalKey
           ),
         ),
       ),
+    // The order link in WhatsApp messages opens the tracking page.
+    GoRoute(
+      path: '/user/track/order/:orderNumber',
+      redirect: (context, state) => state.namedLocation(
+        RouteNames.trackOrder.name,
+        queryParameters: {'id': state.pathParameters['orderNumber']!},
+      ),
+    ),
     GoRoute(
       path: RouteNames.splash.path,
       name: RouteNames.splash.name,

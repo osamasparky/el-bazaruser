@@ -23,7 +23,7 @@ class KRatingBar extends StatelessWidget {
         itemSize: itemSize,
         initialRating: rating,
         allowHalfRating: false,
-        ratingWidget: RatingWidget(
+        items: RatingWidget(
           full: const Icon(Icons.star, color: EbColors.gold),
           half: const Icon(Icons.star, color: EbColors.gold),
           empty: const Icon(Icons.star_border, color: EbColors.gold),

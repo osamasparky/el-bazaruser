@@ -68,7 +68,7 @@ class WithdrawNowView extends HookConsumerWidget {
                                 width: double.infinity,
                                 padding: const EdgeInsets.all(Insets.med),
                                 borderRadius: Corners.med,
-                                color: context.colors.secondary.withOpacity(.1),
+                                color: context.colors.secondary.withValues(alpha: .1),
                                 child: Column(
                                   children: [
                                     Row(
@@ -171,7 +171,7 @@ class WithdrawNowView extends HookConsumerWidget {
                               )
                             else
                               DecoratedContainer(
-                                color: context.colors.errorContainer.withOpacity(.05),
+                                color: context.colors.errorContainer.withValues(alpha: .05),
                                 padding: Insets.padAll,
                                 borderRadius: Corners.med,
                                 alignment: Alignment.center,

@@ -256,14 +256,14 @@ class BlurredLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderColor = context.colors.secondary.withOpacity(context.isDark ? 0.8 : 0.2);
+    final borderColor = context.colors.secondary.withValues(alpha: context.isDark ? 0.8 : 0.2);
 
     return ClipRRect(
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
         child: Container(
           decoration: BoxDecoration(
-            color: context.colors.surface.withOpacity(0.5),
+            color: context.colors.surface.withValues(alpha: 0.5),
             borderRadius: defaultRadius,
             border: Border.all(color: borderColor),
           ),

@@ -79,7 +79,7 @@ class OrderPlacedPage extends ConsumerWidget {
                 decoration: BoxDecoration(
                   borderRadius: defaultRadius,
                   border: Border.all(color: context.colors.error),
-                  color: context.colors.error.withOpacity(.1),
+                  color: context.colors.error.withValues(alpha: .1),
                 ),
                 child: Row(
                   children: [
@@ -151,9 +151,9 @@ class OrderPlacedPage extends ConsumerWidget {
             FilledButton(
               style: OutlinedButton.styleFrom(
                 fixedSize: Size(context.width, 50),
-                backgroundColor: context.colors.secondary.withOpacity(.05),
+                backgroundColor: context.colors.secondary.withValues(alpha: .05),
                 foregroundColor: context.colors.secondary,
-                side: BorderSide(color: context.colors.secondary.withOpacity(.4)),
+                side: BorderSide(color: context.colors.secondary.withValues(alpha: .4)),
               ),
               onPressed: () {
                 RouteNames.trackOrder.goNamed(
@@ -167,9 +167,9 @@ class OrderPlacedPage extends ConsumerWidget {
             OutlinedButton(
               style: OutlinedButton.styleFrom(
                 fixedSize: Size(context.width, 50),
-                backgroundColor: context.colors.secondary.withOpacity(.05),
+                backgroundColor: context.colors.secondary.withValues(alpha: .05),
                 foregroundColor: context.colors.secondary,
-                side: BorderSide(color: context.colors.secondary.withOpacity(.4)),
+                side: BorderSide(color: context.colors.secondary.withValues(alpha: .4)),
               ),
               onPressed: () => RouteNames.home.goNamed(context),
               child: Text(tr.Back_to_home),

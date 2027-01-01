@@ -94,7 +94,7 @@ class AfterPaymentView extends HookConsumerWidget {
                   const SizedBox(height: 20),
                   Container(
                     decoration: BoxDecoration(
-                      color: color.withOpacity(0.2),
+                      color: color.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(100),
                     ),
                     child: Padding(

@@ -1,4 +1,4 @@
-library animated_onboard;
+library;
 
 export './src/circle_progress_ber.dart';
 export './src/introduction.dart';
